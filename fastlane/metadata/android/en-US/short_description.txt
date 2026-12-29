@@ -1,0 +1,1 @@
+Zero-knowledge open-source password, 2FA (TOTP/HOTP), Passkey & card manager.

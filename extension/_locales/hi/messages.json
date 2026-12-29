@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — पासवर्ड, 2FA और Passkey"
+  },
+  "extDescription": {
+    "message": "ऑटोफिल, QR स्कैनर और Windows Hello के साथ स्थानीय एन्क्रिप्टेड पासवर्ड, 2FA (TOTP) और Passkey (WebAuthn) मैनेजर।"
+  },
+  "setupTitle": {
+    "message": "वॉल्ट बनाएं"
+  },
+  "setupSubtitle": {
+    "message": "आपका मास्टर पासवर्ड डेटा को स्थानीय रूप से एन्क्रिप्ट करता है (AES-256-GCM)। खोने पर इसे पुनर्प्राप्त नहीं किया जा सकता।"
+  },
+  "masterPassLabel": {
+    "message": "मास्टर पासवर्ड (कम से कम 8 अक्षर)"
+  },
+  "masterPassPlaceholder": {
+    "message": "मजबूत पासवर्ड बनाएं"
+  },
+  "confirmPassLabel": {
+    "message": "मास्टर पासवर्ड दोहराएं"
+  },
+  "confirmPassPlaceholder": {
+    "message": "पासवर्ड दोहराएं"
+  },
+  "createAndOpen": {
+    "message": "बनाएं और खोलें"
+  },
+  "orDivider": {
+    "message": "या"
+  },
+  "restoreFromBackup": {
+    "message": "बैकअप से पुनर्स्थापित करें (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey लॉक है"
+  },
+  "unlockSubtitle": {
+    "message": "अपना मास्टर पासवर्ड दर्ज करें या फ़िंगरप्रिंट का उपयोग करें।"
+  },
+  "masterPassShort": {
+    "message": "मास्टर पासवर्ड"
+  },
+  "enterMasterPass": {
+    "message": "मास्टर पासवर्ड दर्ज करें"
+  },
+  "unlockBtn": {
+    "message": "अनलॉक करें"
+  },
+  "unlockBioBtn": {
+    "message": "फ़िंगरप्रिंट से साइन इन करें (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "नए टैब में खोलें"
+  },
+  "settingsTitle": {
+    "message": "सेटिंग्स, फ़िंगरप्रिंट, आयात और बैकअप"
+  },
+  "lockTitle": {
+    "message": "वॉल्ट लॉक करें"
+  },
+  "addBtn": {
+    "message": "+ जोड़ें"
+  },
+  "searchPlaceholder": {
+    "message": "साइट, नाम या लॉगिन खोजें..."
+  },
+  "tabAll": {
+    "message": "सभी"
+  },
+  "tabSite": {
+    "message": "साइट"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← वापस"
+  },
+  "newItemTitle": {
+    "message": "नई प्रविष्टि"
+  },
+  "editItemTitle": {
+    "message": "प्रविष्टि संपादित करें"
+  },
+  "deleteBtn": {
+    "message": "हटाएं"
+  },
+  "fieldName": {
+    "message": "नाम"
+  },
+  "fieldNamePlaceholder": {
+    "message": "जैसे: Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "डोमेन / URL (प्रति पंक्ति एक)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ वर्तमान साइट"
+  },
+  "fieldUsername": {
+    "message": "लॉगिन / ईमेल"
+  },
+  "fieldPassword": {
+    "message": "पासवर्ड"
+  },
+  "showBtn": {
+    "message": "दिखाएं"
+  },
+  "hideBtn": {
+    "message": "छिपाएं"
+  },
+  "generateBtn": {
+    "message": "बनाएं"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "खाता पासवर्ड"
+  },
+  "fieldTotp": {
+    "message": "2FA गुप्त कुंजी (Base32 या QR)"
+  },
+  "scanScreenBtn": {
+    "message": "स्क्रीन से"
+  },
+  "scanImageBtn": {
+    "message": "चित्र से"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "कुंजी, otpauth:// या QR पेस्ट करें (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "2FA कोड पूर्वावलोकन:"
+  },
+  "attachedPasskeys": {
+    "message": "जुड़े हुए Passkey"
+  },
+  "fieldNotes": {
+    "message": "नोट्स"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "बैकअप कोड या टिप्पणी"
+  },
+  "saveItemBtn": {
+    "message": "सहेजें"
+  },
+  "settingsHeader": {
+    "message": "सेटिंग्स और आयात"
+  },
+  "popupFileNotice": {
+    "message": "Firefox में फ़ाइल चुनने या Windows Hello सेट करने के लिए इस पेज को नए टैब में खोलें। आप यहां Ctrl+V से QR पेस्ट कर सकते हैं।"
+  },
+  "openSettingsTabBtn": {
+    "message": "नए टैब में खोलें"
+  },
+  "appearanceCardTitle": {
+    "message": "थीम और भाषा"
+  },
+  "themeLabel": {
+    "message": "थीम"
+  },
+  "themeAuto": {
+    "message": "सिस्टम (ऑटो)"
+  },
+  "themeDark": {
+    "message": "डार्क"
+  },
+  "themeLight": {
+    "message": "लाइट"
+  },
+  "languageLabel": {
+    "message": "भाषा"
+  },
+  "languageAuto": {
+    "message": "ऑटो (ब्राउज़र)"
+  },
+  "bioCardTitle": {
+    "message": "फ़िंगरप्रिंट (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Windows Hello समर्थन जांचा जा रहा है..."
+  },
+  "bioEnabledDesc": {
+    "message": "फ़िंगरप्रिंट साइन-इन चालू है। बैकअप के लिए मास्टर पासवर्ड आवश्यक रहेगा।"
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello उपलब्ध है। बिना पासवर्ड अनलॉक करने के लिए फ़िंगरप्रिंट जोड़ें।"
+  },
+  "bioUnavailableDesc": {
+    "message": "इस ब्राउज़र में Windows Hello उपलब्ध नहीं है। मास्टर पासवर्ड का उपयोग करें।"
+  },
+  "bioEnableBtn": {
+    "message": "फ़िंगरप्रिंट चालू करें"
+  },
+  "bioRelinkBtn": {
+    "message": "पुनः जोड़ें"
+  },
+  "bioUnavailableBtn": {
+    "message": "उपलब्ध नहीं"
+  },
+  "bioDisableBtn": {
+    "message": "बंद करें"
+  },
+  "autofillCardTitle": {
+    "message": "ऑटोफिल और Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "लॉगिन और पासवर्ड अपने आप भरें"
+  },
+  "optAutofillTotp": {
+    "message": "2FA कोड अपने आप भरें (एक्सचेंज के लिए बंद रखें — 2FA बटन उपयोग करें)"
+  },
+  "optInlineWidget": {
+    "message": "इनपुट फ़ील्ड में SovKey बटन दिखाएं"
+  },
+  "optEquivDomains": {
+    "message": "आधिकारिक मिरर और क्षेत्रीय डोमेन पहचानें"
+  },
+  "optEnablePasskeys": {
+    "message": "Passkey सहेजें और उपयोग करें (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "साइट पर Passkey बनाते समय, SovKey इसे मौजूदा प्रविष्टि से जोड़ने या Windows Hello उपयोग करने का विकल्प देगा।"
+  },
+  "qrCardTitle": {
+    "message": "QR और Google Authenticator से 2FA आयात"
+  },
+  "qrCardDesc": {
+    "message": "otpauth:// QR और Google Authenticator निर्यात (otpauth-migration://) समर्थित। QR पेस्ट करने के लिए Ctrl+V दबाएं।"
+  },
+  "qrFromTabBtn": {
+    "message": "टैब से QR"
+  },
+  "qrFromImgBtn": {
+    "message": "चित्र से QR"
+  },
+  "qrUriPlaceholder": {
+    "message": "या otpauth-migration://offline?data=... पेस्ट करें"
+  },
+  "importUriBtn": {
+    "message": "2FA लिंक आयात करें"
+  },
+  "importFileCardTitle": {
+    "message": "फ़ाइल से आयात करें"
+  },
+  "importFileCardDesc": {
+    "message": "Brave/Chrome/Firefox CSV, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// और otpauth-migration://।"
+  },
+  "chooseFileBtn": {
+    "message": "फ़ाइल चुनें (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "एन्क्रिप्टेड बैकअप (ब्राउज़र ट्रांसफर)"
+  },
+  "backupCardDesc": {
+    "message": "Brave और Firefox के बीच स्थानांतरण के लिए पासवर्ड, 2FA और Passkey को एक एन्क्रिप्टेड फ़ाइल में सहेजता है।"
+  },
+  "exportBackupBtn": {
+    "message": "बैकअप डाउनलोड करें"
+  },
+  "restoreBackupBtn": {
+    "message": "पुनर्स्थापित करें"
+  },
+  "securityCardTitle": {
+    "message": "सुरक्षा"
+  },
+  "autoLockLabel": {
+    "message": "ऑटो-लॉक"
+  },
+  "lock5m": {
+    "message": "5 मिनट बाद"
+  },
+  "lock15m": {
+    "message": "15 मिनट बाद"
+  },
+  "lock30m": {
+    "message": "30 मिनट बाद"
+  },
+  "lock60m": {
+    "message": "1 घंटे बाद"
+  },
+  "lockNever": {
+    "message": "केवल ब्राउज़र बंद करने पर"
+  },
+  "dangerCardTitle": {
+    "message": "वॉल्ट रीसेट करें"
+  },
+  "dangerCardDesc": {
+    "message": "इस ब्राउज़र से सभी स्थानीय डेटा (पासवर्ड, 2FA और Passkey) स्थायी रूप से हटा देता है।"
+  },
+  "wipeVaultBtn": {
+    "message": "सभी डेटा हटाएं"
+  },
+  "emptyVault": {
+    "message": "आपका वॉल्ट खाली है। नई प्रविष्टि जोड़ें या सेटिंग्स से आयात करें।"
+  },
+  "emptyCurrent": {
+    "message": "इस डोमेन के लिए कोई प्रविष्टि नहीं। «सभी» खोलें और साइट जोड़ने के लिए 🔗 क्लिक करें।"
+  },
+  "emptyPasskey": {
+    "message": "अभी कोई Passkey सहेजा नहीं गया है। किसी भी साइट पर Passkey बनाएं।"
+  },
+  "emptySearch": {
+    "message": "कोई मिलान नहीं मिला।"
+  },
+  "untitled": {
+    "message": "बिना शीर्षक"
+  },
+  "noLogin": {
+    "message": "कोई लॉगिन नहीं"
+  },
+  "secSuffix": {
+    "message": "से"
+  },
+  "errorWord": {
+    "message": "त्रुटि"
+  },
+  "tipLinkSite": {
+    "message": "{host} जोड़ें और भरें"
+  },
+  "tipFillPage": {
+    "message": "वर्तमान साइट पर भरें"
+  },
+  "tipCopyUser": {
+    "message": "लॉगिन कॉपी करें"
+  },
+  "tipCopyPass": {
+    "message": "पासवर्ड कॉपी करें"
+  },
+  "tipEdit": {
+    "message": "संपादित करें"
+  },
+  "tipCopyTotp": {
+    "message": "2FA कोड कॉपी करने के लिए क्लिक करें"
+  },
+  "toastLoginCopied": {
+    "message": "लॉगिन कॉपी किया गया"
+  },
+  "toastPassCopied": {
+    "message": "पासवर्ड कॉपी किया गया"
+  },
+  "toastTotpCopied": {
+    "message": "2FA कोड ({code}) कॉपी किया गया"
+  },
+  "toastImportSummary": {
+    "message": "{format}: {added} जोड़े गए, {skipped} डुप्लिकेट छोड़े गए।"
+  },
+  "toastAddedCount": {
+    "message": "प्रविष्टियाँ जोड़ी गईं: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "लक्ष्य पृष्ठ पर SovKey आइकन क्लिक करके खोलें"
+  },
+  "toastQrNoTotp": {
+    "message": "QR कोड में 2FA कुंजी नहीं मिली"
+  },
+  "toastQrLoaded": {
+    "message": "QR कोड से 2FA कुंजी पढ़ी गई"
+  },
+  "toastFilled": {
+    "message": "पृष्ठ पर विवरण भरे गए"
+  },
+  "toastNoFields": {
+    "message": "लॉगिन या 2FA फ़ील्ड नहीं मिले"
+  },
+  "toastReloadPage": {
+    "message": "पृष्ठ रीलोड करें (F5) और पुनः प्रयास करें"
+  },
+  "toastLinkedSite": {
+    "message": "{host} प्रविष्टि से जुड़ गया"
+  },
+  "toastImportErr": {
+    "message": "आयात त्रुटि: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "वैध SovKey बैकअप नहीं है"
+  },
+  "confirmRestoreBackup": {
+    "message": "वर्तमान वॉल्ट को इस बैकअप से बदलें? बैकअप का मास्टर पासवर्ड आवश्यक होगा।"
+  },
+  "toastBackupLoaded": {
+    "message": "बैकअप लोड हो गया। मास्टर पासवर्ड दर्ज करें।"
+  },
+  "toastVaultEmpty": {
+    "message": "वॉल्ट खाली है"
+  },
+  "toastBackupDownloaded": {
+    "message": "एन्क्रिप्टेड बैकअप डाउनलोड हुआ"
+  },
+  "toastMin8Chars": {
+    "message": "न्यूनतम 8 अक्षर"
+  },
+  "toastPassMismatch": {
+    "message": "पासवर्ड मेल नहीं खाते"
+  },
+  "toastVaultCreated": {
+    "message": "वॉल्ट बन गया"
+  },
+  "toastWrongPass": {
+    "message": "गलत मास्टर पासवर्ड"
+  },
+  "toastVaultOpened": {
+    "message": "वॉल्ट अनलॉक हो गया!"
+  },
+  "toastBioOpened": {
+    "message": "फ़िंगरप्रिंट से अनलॉक हुआ"
+  },
+  "toastBioLinked": {
+    "message": "फ़िंगरप्रिंट (Windows Hello) चालू हुआ"
+  },
+  "toastBioDisabled": {
+    "message": "फ़िंगरप्रिंट लॉगिन बंद किया गया"
+  },
+  "toastLocked": {
+    "message": "वॉल्ट लॉक किया गया"
+  },
+  "toastDomainAdded": {
+    "message": "डोमेन {host} जोड़ा गया"
+  },
+  "toastDomainExists": {
+    "message": "यह साइट पहले से सूची में है"
+  },
+  "toastPassGenerated": {
+    "message": "मजबूत पासवर्ड बनाया गया"
+  },
+  "toastInvalidTotp": {
+    "message": "अमान्य 2FA कुंजी प्रारूप (Base32 या otpauth://)"
+  },
+  "toastSaved": {
+    "message": "प्रविष्टि सहेजी गई"
+  },
+  "confirmDeleteItem": {
+    "message": "इस प्रविष्टि (2FA और Passkey सहित) को हटाएं?"
+  },
+  "toastDeleted": {
+    "message": "प्रविष्टि हटाई गई"
+  },
+  "confirmDeletePasskey": {
+    "message": "{rpId} के लिए Passkey हटाएं? अन्य विकल्प न होने पर एक्सेस खो सकता है।"
+  },
+  "toastPasteOtpUri": {
+    "message": "otpauth:// या otpauth-migration:// लिंक पेस्ट करें"
+  },
+  "toastSettingSaved": {
+    "message": "सेटिंग सहेजी गई"
+  },
+  "confirmWipeVault": {
+    "message": "सभी पासवर्ड, 2FA और Passkey स्थायी रूप से हटाएं?"
+  },
+  "toastWiped": {
+    "message": "वॉल्ट साफ़ हो गया"
+  },
+  "bioErrCancelled": {
+    "message": "फ़िंगरप्रिंट साइन-इन रद्द या समय समाप्त"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox ने WebAuthn ब्लॉक किया: Firefox 150+ अपडेट करें और about:addons → SovKey में अनुमतियाँ चालू करें"
+  },
+  "bioErrSecurity": {
+    "message": "ब्राउज़र ने एक्सटेंशन पेज पर WebAuthn ब्लॉक किया"
+  },
+  "bioErrNoPrf": {
+    "message": "इस संस्करण में Windows Hello PRF कुंजी समर्थित नहीं है"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / फ़िंगरप्रिंट उपलब्ध नहीं है"
+  },
+  "bioErrDecrypt": {
+    "message": "डिक्रिप्ट विफल। मास्टर पासवर्ड से अनलॉक कर फ़िंगरप्रिंट फिर से जोड़ें।"
+  },
+  "qrErrNotFound": {
+    "message": "चित्र में कोई QR कोड नहीं मिला"
+  },
+  "impErrBadFile": {
+    "message": "असमर्थित या खाली आयात फ़ाइल"
+  },
+  "widgetPassword": {
+    "message": "पासवर्ड"
+  },
+  "widgetLockedInfo": {
+    "message": "वॉल्ट लॉक है। ब्राउज़र टूलबार पर SovKey आइकन क्लिक करें।"
+  },
+  "pkLockedDesc": {
+    "message": "SovKey लॉक है। टूलबार से अनलॉक करें और जारी रखें पर क्लिक करें।"
+  },
+  "pkSite": {
+    "message": "साइट"
+  },
+  "pkDomain": {
+    "message": "डोमेन"
+  },
+  "pkAccount": {
+    "message": "खाता"
+  },
+  "pkUnnamed": {
+    "message": "बेनाम"
+  },
+  "pkContinueUnlocked": {
+    "message": "अनलॉक कर दिया — जारी रखें"
+  },
+  "pkCancel": {
+    "message": "रद्द करें"
+  },
+  "pkSavePrompt": {
+    "message": "SovKey में Passkey सहेजें?"
+  },
+  "pkCreateTitle": {
+    "message": "SovKey में Passkey बनाएं?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "इस खाते के लिए SovKey में पहले से Passkey है। आप Windows Hello उपयोग कर सकते हैं या नई कुंजी बना सकते हैं।"
+  },
+  "pkWhereToSave": {
+    "message": "कुंजी कहाँ सहेजें"
+  },
+  "pkAttachTo": {
+    "message": "इससे जोड़ें: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ नई प्रविष्टि बनाएं"
+  },
+  "pkSaveBtn": {
+    "message": "SovKey में Passkey सहेजें"
+  },
+  "pkLoginPrompt": {
+    "message": "SovKey Passkey से साइन इन करें?"
+  },
+  "pkConfirmTitle": {
+    "message": "साइन इन / क्रिया की पुष्टि करें (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "पुष्टि करें"
+  },
+  "cmdAutofillDesc": {
+    "message": "वर्तमान पृष्ठ पर लॉगिन या 2FA ऑटोफिल करें"
+  },
+  "typeLogin": {
+    "message": "लॉगिन"
+  },
+  "typeNote": {
+    "message": "सुरक्षित नोट"
+  },
+  "noteTag": {
+    "message": "नोट"
+  },
+  "tipFavorite": {
+    "message": "पसंदीदा में पिन करें"
+  },
+  "tipCopyNote": {
+    "message": "नोट कॉपी करें"
+  },
+  "toastNoteCopied": {
+    "message": "नोट कॉपी किया गया"
+  },
+  "toastClipboardCleared": {
+    "message": "क्लिपबोर्ड साफ़ किया गया"
+  },
+  "toastFavAdded": {
+    "message": "पसंदीदा में जोड़ा गया"
+  },
+  "toastFavRemoved": {
+    "message": "पसंदीदा से हटाया गया"
+  },
+  "genOptionsTitle": {
+    "message": "जनरेटर सेटिंग्स"
+  },
+  "genModePassword": {
+    "message": "पासवर्ड"
+  },
+  "genModePassphrase": {
+    "message": "पासफ़्रेज़"
+  },
+  "genLength": {
+    "message": "लंबाई"
+  },
+  "genWords": {
+    "message": "शब्द"
+  },
+  "genSeparator": {
+    "message": "विभाजक"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "बिना 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "बड़े अक्षर"
+  },
+  "genAddNumber": {
+    "message": "अंक"
+  },
+  "genHistoryTitle": {
+    "message": "हाल ही में बनाए गए (सत्र)"
+  },
+  "genHistoryEmpty": {
+    "message": "अभी कोई इतिहास नहीं"
+  },
+  "genUseBtn": {
+    "message": "उपयोग"
+  },
+  "strengthWeak": {
+    "message": "कमज़ोर"
+  },
+  "strengthFair": {
+    "message": "ठीक"
+  },
+  "strengthGood": {
+    "message": "अच्छा"
+  },
+  "strengthStrong": {
+    "message": "मज़बूत"
+  },
+  "optPromptSave": {
+    "message": "नए पासवर्ड सहेजने या अपडेट करने का सुझाव दें"
+  },
+  "hotkeyHint": {
+    "message": "शॉर्टकट: Ctrl+Shift+L सक्रिय पेज पर विवरण भरता है।"
+  },
+  "clipboardClearLabel": {
+    "message": "क्लिपबोर्ड ऑटो-क्लीयर"
+  },
+  "clipOff": {
+    "message": "बंद"
+  },
+  "clip15s": {
+    "message": "15 सेकंड बाद"
+  },
+  "clip30s": {
+    "message": "30 सेकंड बाद"
+  },
+  "clip60s": {
+    "message": "60 सेकंड बाद"
+  },
+  "changeMasterBtn": {
+    "message": "मास्टर पासवर्ड बदलें"
+  },
+  "currentPassLabel": {
+    "message": "वर्तमान मास्टर पासवर्ड"
+  },
+  "newPassLabel": {
+    "message": "नया मास्टर पासवर्ड (न्यूनतम 8 अक्षर)"
+  },
+  "confirmNewPassLabel": {
+    "message": "नया मास्टर पासवर्ड दोहराएं"
+  },
+  "saveNewMasterBtn": {
+    "message": "मास्टर पासवर्ड अपडेट करें"
+  },
+  "toastMasterChanged": {
+    "message": "मास्टर पासवर्ड अपडेट हो गया!"
+  },
+  "toastMasterChangedBio": {
+    "message": "पासवर्ड अपडेट हुआ। कृपया Windows Hello पुनः जोड़ें।"
+  },
+  "toastCurrentPassWrong": {
+    "message": "वर्तमान मास्टर पासवर्ड गलत है"
+  },
+  "healthCardTitle": {
+    "message": "पासवर्ड जांच (ऑफ़लाइन)"
+  },
+  "healthAllGood": {
+    "message": "सभी पासवर्ड मज़बूत और अनूठे हैं!"
+  },
+  "healthSummary": {
+    "message": "कमज़ोर: {weak} • दोहराए गए: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "कमज़ोर"
+  },
+  "healthReusedTag": {
+    "message": "दोहराया ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "जांच के लिए कोई पासवर्ड नहीं है।"
+  },
+  "trashCardTitle": {
+    "message": "ट्रैश (30 दिन)"
+  },
+  "trashCardDesc": {
+    "message": "हटाई गई प्रविष्टियां स्थायी रूप से मिटने से पहले 30 दिन सुरक्षित रहती हैं।"
+  },
+  "openTrashBtn": {
+    "message": "ट्रैश खोलें ({count})"
+  },
+  "trashTitle": {
+    "message": "ट्रैश"
+  },
+  "emptyTrashBtn": {
+    "message": "खाली करें"
+  },
+  "trashEmpty": {
+    "message": "ट्रैश खाली है।"
+  },
+  "trashDaysLeft": {
+    "message": "{days} दिन शेष"
+  },
+  "restoreBtn": {
+    "message": "पुनर्स्थापित करें"
+  },
+  "deleteForeverBtn": {
+    "message": "स्थायी हटाएं"
+  },
+  "toastMovedToTrash": {
+    "message": "ट्रैश में ले जाया गया (30 दिन)"
+  },
+  "toastRestored": {
+    "message": "प्रविष्टि पुनर्स्थापित हुई"
+  },
+  "confirmDeleteForever": {
+    "message": "इसे स्थायी रूप से हटाएं? यह वापस नहीं आएगा।"
+  },
+  "confirmEmptyTrash": {
+    "message": "ट्रैश की सभी प्रविष्टियां स्थायी रूप से हटाएं?"
+  },
+  "toastTrashEmptied": {
+    "message": "ट्रैश खाली हो गया"
+  },
+  "plainExportTitle": {
+    "message": "असुरक्षित निर्यात (माइग्रेशन)"
+  },
+  "plainExportWarn": {
+    "message": "चेतावनी: CSV/JSON एन्क्रिप्टेड नहीं है! उपयोग के बाद फ़ाइल हटा दें।"
+  },
+  "exportCsvBtn": {
+    "message": "CSV निर्यात"
+  },
+  "exportJsonBtn": {
+    "message": "JSON निर्यात"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "निर्यात के लिए मास्टर पासवर्ड पुष्टि करें"
+  },
+  "toastPlainExported": {
+    "message": "निर्यात किया गया ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "SovKey में लॉगिन सहेजें?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "SovKey में पासवर्ड अपडेट करें?"
+  },
+  "saveBarSaveBtn": {
+    "message": "सहेजें"
+  },
+  "saveBarUpdateBtn": {
+    "message": "अपडेट करें"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "नए रूप में"
+  },
+  "saveBarDismissBtn": {
+    "message": "अभी नहीं"
+  },
+  "saveBarSavedMsg": {
+    "message": "SovKey में सहेजा गया!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey लॉक है। अनलॉक करने के लिए टूलबार आइकन क्लिक करें।"
+  },
+  "pageToastNoMatch": {
+    "message": "इस साइट के लिए कोई सहेजी गई प्रविष्टि नहीं।"
+  },
+  "pageToastFilled": {
+    "message": "SovKey द्वारा भरा गया"
+  },
+  "urlMatchLabel": {
+    "message": "URL मिलान नियम"
+  },
+  "matchBase": {
+    "message": "मूल डोमेन (डिफ़ॉल्ट)"
+  },
+  "matchHost": {
+    "message": "सटीक होस्ट"
+  },
+  "matchOrigin": {
+    "message": "सटीक होस्ट + पोर्ट"
+  },
+  "matchNever": {
+    "message": "कभी ऑटोफिल न करें"
+  },
+  "passHistoryTitle": {
+    "message": "पासवर्ड इतिहास ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "कोई पिछला पासवर्ड नहीं"
+  },
+  "toastOldPassCopied": {
+    "message": "पुराना पासवर्ड कॉपी किया गया"
+  },
+  "toastOldPassRestored": {
+    "message": "पुराना पासवर्ड पुनर्स्थापित किया गया"
+  },
+  "customFieldsTitle": {
+    "message": "कस्टम फ़ील्ड"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ फ़ील्ड जोड़ें"
+  },
+  "customFieldNamePh": {
+    "message": "नाम (जैसे PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "मान"
+  },
+  "customFieldHiddenTip": {
+    "message": "मान छिपाएं"
+  },
+  "toastFieldCopied": {
+    "message": "{name} कॉपी किया गया"
+  },
+  "ctxFill": {
+    "message": "SovKey: लॉगिन / 2FA भरें"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: मजबूत पासवर्ड बनाएं और डालें"
+  },
+  "pageToastPassGen": {
+    "message": "मजबूत पासवर्ड डाला और कॉपी किया गया"
+  },
+  "hibpCheckBtn": {
+    "message": "डेटा लीक जांचें (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "सुरक्षित जांच हो रही है (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "केवल SHA-1 हैश के पहले 5 अक्षर भेजे जाते हैं — आपके पासवर्ड डिवाइस से बाहर नहीं जाते।"
+  },
+  "hibpAllClean": {
+    "message": "कोई लीक पासवर्ड नहीं मिला!"
+  },
+  "hibpFoundCount": {
+    "message": "लीक हुए पासवर्ड मिले: {count}"
+  },
+  "hibpError": {
+    "message": "HIBP सेवा से संपर्क नहीं हो सका"
+  },
+  "healthBreachedTag": {
+    "message": "लीक"
+  },
+  "aliasCardTitle": {
+    "message": "ईमेल उपनाम / Alias (वैकल्पिक)"
+  },
+  "aliasCardDesc": {
+    "message": "अपने SimpleLogin या Addy.io API कुंजी से 1 क्लिक में मास्क ईमेल बनाएं (वॉल्ट में एन्क्रिप्टेड)।"
+  },
+  "aliasProviderLabel": {
+    "message": "प्रदाता"
+  },
+  "aliasOff": {
+    "message": "बंद"
+  },
+  "aliasApiKeyLabel": {
+    "message": "API कुंजी"
+  },
+  "aliasApiKeyPh": {
+    "message": "अपनी API कुंजी पेस्ट करें"
+  },
+  "aliasSaveBtn": {
+    "message": "Alias सेटिंग्स सहेजें"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Alias सेटिंग्स सहेजी गईं"
+  },
+  "toastAliasCreated": {
+    "message": "ईमेल Alias बनाया गया"
+  },
+  "toastAliasErr": {
+    "message": "Alias त्रुटि: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "सामान्य"
+  },
+  "settingsTabSecurity": {
+    "message": "सुरक्षा"
+  },
+  "settingsTabData": {
+    "message": "डेटा"
+  },
+  "optWideLayout": {
+    "message": "चौड़ी 2-कॉलम विंडो (Proton Pass जैसी)"
+  },
+  "optShowFavicons": {
+    "message": "वेबसाइट आइकन लोड करें (DuckDuckGo को डोमेन भेजता है)"
+  },
+  "duplicateBtn": {
+    "message": "डुप्लिकेट"
+  },
+  "toastDuplicated": {
+    "message": "प्रविष्टि डुप्लिकेट हुई"
+  },
+  "copySuffix": {
+    "message": "(कॉपी)"
+  },
+  "detailSelectPrompt": {
+    "message": "विवरण देखने के लिए बाईं ओर प्रविष्टि चुनें"
+  },
+  "openUrlTip": {
+    "message": "वेबसाइट खोलें"
+  },
+  "updatedLabel": {
+    "message": "अपडेट:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "भरें"
+  },
+  "copyBtn": {
+    "message": "कॉपी"
+  },
+  "copiedShort": {
+    "message": "कॉपी हुआ"
+  },
+  "cmdLockDesc": {
+    "message": "SovKey तुरंत लॉक करें"
+  },
+  "optLockOnSystemLock": {
+    "message": "Windows / डिवाइस लॉक होने पर वॉल्ट लॉक करें"
+  },
+  "hotkeyHintV17": {
+    "message": "शॉर्टकट: Ctrl+Shift+L भरें • Ctrl+Shift+K लॉक करें।"
+  },
+  "unlockCooldownMsg": {
+    "message": "बहुत अधिक प्रयास। {sec} सेकंड प्रतीक्षा करें..."
+  },
+  "backupReminderText": {
+    "message": "बैकअप सलाह: आपने हाल में एन्क्रिप्टेड बैकअप नहीं लिया है।"
+  },
+  "emergencySheetBtn": {
+    "message": "प्रिंट करने योग्य रिकवरी शीट"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — आपातकालीन रिकवरी शीट"
+  },
+  "emergencySheetSubtitle": {
+    "message": "इसे प्रिंट करें, हाथ से भरें और सुरक्षित स्थान पर रखें।"
+  },
+  "emergencyPrintBtn": {
+    "message": "प्रिंट / PDF सहेजें"
+  },
+  "emergencyFieldMaster": {
+    "message": "मास्टर पासवर्ड (या संकेत):"
+  },
+  "emergencyFieldBackup": {
+    "message": "एन्क्रिप्टेड बैकअप (.skdb / .vkdb / .json) का स्थान:"
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV URL और उपयोगकर्ता (यदि उपयोग हो):"
+  },
+  "emergencyFieldDate": {
+    "message": "दिनांक:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "नए डिवाइस पर कैसे पुनर्स्थापित करें:"
+  },
+  "emergencyStep1": {
+    "message": "1. Brave, Chrome या Firefox (PC/Android) में SovKey इंस्टॉल करें।"
+  },
+  "emergencyStep2": {
+    "message": "2. 'बैकअप से पुनर्स्थापित करें' चुनें या WebDAV जोड़ें।"
+  },
+  "emergencyStep3": {
+    "message": "3. ऊपर लिखे मास्टर पासवर्ड से अनलॉक करें।"
+  },
+  "syncTabTitle": {
+    "message": "सिंक"
+  },
+  "syncCardTitle": {
+    "message": "क्लाउड सिंक"
+  },
+  "syncCardDesc": {
+    "message": "मुफ़्त गुप्त GitHub Gist या आपके WebDAV सर्वर से एक AES-256-GCM एन्क्रिप्टेड फ़ाइल (sovkey-vault.skdb) सिंक करता है।"
+  },
+  "syncPresetLabel": {
+    "message": "सेवा"
+  },
+  "syncPresetOff": {
+    "message": "बंद"
+  },
+  "syncPresetCustom": {
+    "message": "कस्टम WebDAV URL"
+  },
+  "syncUrlLabel": {
+    "message": "WebDAV फ़ाइल URL"
+  },
+  "syncUserLabel": {
+    "message": "उपयोगकर्ता नाम"
+  },
+  "syncPassLabel": {
+    "message": "ऐप पासवर्ड"
+  },
+  "syncAutoLabel": {
+    "message": "बदलाव के बाद ऑटो-सिंक"
+  },
+  "syncSaveBtn": {
+    "message": "सिंक सेटिंग्स सहेजें"
+  },
+  "syncNowBtn": {
+    "message": "अभी सिंक करें"
+  },
+  "syncRemotePassPh": {
+    "message": "रिमोट मास्टर पासवर्ड (यदि आवश्यक हो)"
+  },
+  "syncStatusNever": {
+    "message": "अभी तक सिंक नहीं हुआ"
+  },
+  "syncStatusOk": {
+    "message": "अंतिम सिंक: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "सिंक हो रहा है..."
+  },
+  "syncNeedMasterPass": {
+    "message": "क्लाउड से पहली बार मर्ज करने के लिए मास्टर पासवर्ड दर्ज करें (केवल एक बार)।"
+  },
+  "toastSyncSaved": {
+    "message": "सिंक सेटिंग्स सहेजी गईं"
+  },
+  "toastSyncSuccess": {
+    "message": "सिंक पूर्ण! +{added} नए, {updated} अपडेट।"
+  },
+  "toastSyncErr": {
+    "message": "सिंक त्रुटि: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "डायरेक्ट डिवाइस सिंक (बिना क्लाउड / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "बिना क्लाउड सर्वर के QR कोड या फ़ाइल द्वारा एन्क्रिप्टेड वॉल्ट सीधे ट्रांसफर और मर्ज करें।"
+  },
+  "p2pSendBtn": {
+    "message": "QR / कोड से भेजें"
+  },
+  "p2pReceiveBtn": {
+    "message": "प्राप्त करें और मर्ज करें"
+  },
+  "mergeFileBtn": {
+    "message": "फ़ाइल से स्मार्ट मर्ज (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "एन्क्रिप्टेड वॉल्ट भेजें"
+  },
+  "p2pSendHint": {
+    "message": "फ़ोन (Firefox Android) से QR स्कैन करें या ट्रांसफर कोड कॉपी करें।"
+  },
+  "p2pFrameLabel": {
+    "message": "भाग {cur} / {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "रोकें"
+  },
+  "p2pPlayBtn": {
+    "message": "चलाएं"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "ट्रांसफर कोड कॉपी करें"
+  },
+  "toastTransferCodeCopied": {
+    "message": "एन्क्रिप्टेड ट्रांसफर कोड कॉपी किया गया"
+  },
+  "p2pReceiveTitle": {
+    "message": "वॉल्ट प्राप्त करें और मर्ज करें"
+  },
+  "p2pCameraBtn": {
+    "message": "कैमरे से स्कैन करें"
+  },
+  "p2pStopCameraBtn": {
+    "message": "कैमरा बंद करें"
+  },
+  "p2pScanTabBtn": {
+    "message": "टैब से स्कैन करें"
+  },
+  "p2pProgress": {
+    "message": "{got} / {total} भाग प्राप्त"
+  },
+  "p2pPastePh": {
+    "message": "या यहाँ VK1:... कोड पेस्ट करें"
+  },
+  "p2pMasterPassPh": {
+    "message": "आने वाले वॉल्ट का मास्टर पासवर्ड (यदि अलग हो)"
+  },
+  "p2pApplyBtn": {
+    "message": "वॉल्ट में मर्ज करें"
+  },
+  "toastMergeDone": {
+    "message": "मर्ज पूर्ण! +{added} नए, {updated} अपडेट।"
+  },
+  "toastCameraErr": {
+    "message": "कैमरा उपलब्ध नहीं है या अनुमति अस्वीकृत"
+  },
+  "toastInvalidTransfer": {
+    "message": "अमान्य या अधूरा ट्रांसफर डेटा"
+  },
+  "ssoProviderLabel": {
+    "message": "साइन-इन तरीका"
+  },
+  "ssoNone": {
+    "message": "पासवर्ड / सामान्य"
+  },
+  "ssoWallet": {
+    "message": "Web3 वॉलेट"
+  },
+  "ssoSignInWith": {
+    "message": "{provider} से साइन इन"
+  },
+  "ssoReminderTitle": {
+    "message": "{provider} से साइन इन"
+  },
+  "ssoReminderHint": {
+    "message": "इस पेज पर {provider} बटन का उपयोग करें"
+  },
+  "ssoSaveBarTitle": {
+    "message": "{provider} से साइन-इन याद रखें?"
+  },
+  "ssoHighlightBtn": {
+    "message": "बटन दिखाएं"
+  },
+  "healthSharedWith": {
+    "message": "समान पासवर्ड: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "टैग (कॉमा से अलग)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "क्रिप्टो, ईमेल, बैंक..."
+  },
+  "emptyTagFilter": {
+    "message": "इस टैग के साथ कोई प्रविष्टि नहीं है।"
+  },
+  "optHideTotp": {
+    "message": "क्लिक करने तक 2FA कोड को डॉट्स से छिपाएं"
+  },
+  "tipRevealTotp": {
+    "message": "2FA कोड देखने के लिए क्लिक करें"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • देखने के लिए क्लिक करें"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA कोड कॉपी किया गया (छिपा हुआ)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (मुफ़्त और अनुशंसित)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID (वैकल्पिक — स्वतः बनेगा)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "स्वतः खोजने/बनाने के लिए खाली छोड़ें"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub टोकन (केवल gist अनुमति)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "GitHub टोकन बनाएं (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100% मुफ़्त और एन्क्रिप्टेड (AES-256-GCM)। केवल 'gist' चुनकर क्लासिक टोकन बनाएं और नीचे पेस्ट करें।"
+  },
+  "optCompactCards": {
+    "message": "कॉम्पैक्ट सूची कार्ड"
+  },
+  "shortcutsCardTitle": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "shortcutsCardDesc": {
+    "message": "पॉपअप और क्विक व्यू में किसी भी कीबोर्ड लेआउट में काम करते हैं।"
+  },
+  "kbdSearchDesc": {
+    "message": "खोज पर जाएं"
+  },
+  "kbdNavDesc": {
+    "message": "प्रविष्टि चुनें"
+  },
+  "kbdOpenDesc": {
+    "message": "चयनित खोलें या ऑटोफ़िल करें"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "लॉगिन कॉपी करें"
+  },
+  "kbdCopyPassDesc": {
+    "message": "पासवर्ड कॉपी करें"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "2FA कोड कॉपी करें"
+  },
+  "kbdNewEntryDesc": {
+    "message": "नई प्रविष्टि जोड़ें"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "सक्रिय पृष्ठ भरें (ग्लोबल)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "वॉल्ट लॉक करें (ग्लोबल)"
+  },
+  "setupGistBtn": {
+    "message": "GitHub Gist से साइन इन करें"
+  },
+  "setupGistTitle": {
+    "message": "मौजूदा GitHub Gist कनेक्ट करें"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub टोकन (ghp_...) या SKGH:... पेयरिंग कोड"
+  },
+  "setupGistConnectBtn": {
+    "message": "डाउनलोड करें और अनलॉक करें"
+  },
+  "setupGistCancelBtn": {
+    "message": "वापस"
+  },
+  "setupGistLoading": {
+    "message": "GitHub से एन्क्रिप्टेड वॉल्ट डाउनलोड हो रहा है..."
+  },
+  "pairDeviceBtn": {
+    "message": "दूसरा डिवाइस जोड़ें (QR / कोड)"
+  },
+  "pairDeviceTitle": {
+    "message": "GitHub Gist से दूसरा डिवाइस जोड़ें"
+  },
+  "pairDeviceHint": {
+    "message": "अपने फ़ोन या दूसरे ब्राउज़र पर QR स्कैन करें या कोड कॉपी करें। इसमें केवल gist टोकन होता है।"
+  },
+  "pairCopyCodeBtn": {
+    "message": "पेयरिंग कोड कॉपी करें"
+  },
+  "pairCloseBtn": {
+    "message": "बंद करें"
+  },
+  "toastPairCodeCopied": {
+    "message": "पेयरिंग कोड कॉपी किया गया (गोपनीय रखें!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "कोड लागू! मास्टर पासवर्ड दर्ज करें या सिंक करें।"
+  },
+  "toastSaltAligned": {
+    "message": "सिंक कुंजियाँ एकीकृत हो गईं!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "कुंजियाँ एकीकृत! सुरक्षा में फ़िंगरप्रिंट फिर से जोड़ें।"
+  },
+  "healthAuditBtnTitle": {
+    "message": "पासवर्ड स्वास्थ्य"
+  },
+  "sortBtnTitle": {
+    "message": "क्रमबद्ध करें"
+  },
+  "sortRecent": {
+    "message": "हाल के"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "अपडेट"
+  },
+  "optFavoritesStrip": {
+    "message": "खोज के नीचे पसंदीदा पट्टी"
+  },
+  "kdfLabel": {
+    "message": "एन्क्रिप्शन (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Argon2id (v2) में अपग्रेड करें"
+  },
+  "kdfUpgradeDesc": {
+    "message": "मजबूत GPU सुरक्षा के लिए वॉल्ट को Argon2id (64 MB, 3 चक्र) से पुनः एन्क्रिप्ट करता है।"
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "अभी अपग्रेड करें"
+  },
+  "toastKdfUpgraded": {
+    "message": "वॉल्ट Argon2id (v2) में अपग्रेड हो गया!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Argon2id (v2) में अपग्रेड! कृपया फ़िंगरप्रिंट फिर से जोड़ें।"
+  },
+  "tabCards": {
+    "message": "कार्ड"
+  },
+  "typeCard": {
+    "message": "कार्ड"
+  },
+  "cardTag": {
+    "message": "कार्ड"
+  },
+  "otpTypeLabel": {
+    "message": "2FA प्रकार"
+  },
+  "hotpCounterLabel": {
+    "message": "काउंटर"
+  },
+  "hotpNextBtn": {
+    "message": "अगला ↻"
+  },
+  "toastHotpNext": {
+    "message": "HOTP काउंटर बढ़ा (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "कार्डधारक का नाम"
+  },
+  "cardNumberLabel": {
+    "message": "कार्ड नंबर"
+  },
+  "cardExpiryLabel": {
+    "message": "समाप्ति"
+  },
+  "cardExpMonthLabel": {
+    "message": "माह (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "वर्ष (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (वैकल्पिक)"
+  },
+  "fillCardBtn": {
+    "message": "साइट पर कार्ड भरें"
+  },
+  "toastCardFilled": {
+    "message": "पृष्ठ पर कार्ड विवरण भरा गया"
+  },
+  "toastNoCardFields": {
+    "message": "इस पृष्ठ पर कोई भुगतान कार्ड फ़ील्ड नहीं मिला"
+  },
+  "toastCardNumCopied": {
+    "message": "कार्ड नंबर कॉपी किया गया"
+  },
+  "toastCardHolderCopied": {
+    "message": "कार्डधारक कॉपी किया गया"
+  },
+  "toastCardExpCopied": {
+    "message": "समाप्ति तिथि कॉपी की गई"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV कॉपी किया गया"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN कॉपी किया गया"
+  },
+  "attachmentsTitle": {
+    "message": "एन्क्रिप्टेड फ़ाइलें (अधिकतम 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ फ़ाइल संलग्न करें"
+  },
+  "attachmentSingleLabel": {
+    "message": "फ़ाइल"
+  },
+  "downloadAttachmentBtn": {
+    "message": "डिक्रिप्टेड फ़ाइल डाउनलोड करें"
+  },
+  "storageCardTitle": {
+    "message": "अटैचमेंट स्टोरेज"
+  },
+  "storageUsageSummary": {
+    "message": "{count} फ़ाइलें · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "संलग्न: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "फ़ाइल डिक्रिप्ट और डाउनलोड हुई"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "फ़ाइल 1 MB सीमा से बड़ी है"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "वॉल्ट अटैचमेंट सीमा (5 MB) पार हो गई"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "QR में अटैचमेंट ({count}) छोड़े गए — Gist/WebDAV या बैकअप से सिंक करें"
+  },
+  "tabIdentity": {
+    "message": "पहचान"
+  },
+  "typeIdentity": {
+    "message": "पहचान"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "पूरा नाम"
+  },
+  "idEmailLabel": {
+    "message": "ईमेल"
+  },
+  "idPhoneLabel": {
+    "message": "फ़ोन"
+  },
+  "idCompanyLabel": {
+    "message": "कंपनी"
+  },
+  "idAddressLabel": {
+    "message": "पता"
+  },
+  "idCityLabel": {
+    "message": "शहर"
+  },
+  "idPostalLabel": {
+    "message": "पिन कोड"
+  },
+  "idCountryLabel": {
+    "message": "देश"
+  },
+  "idNumberLabel": {
+    "message": "आईडी / पासपोर्ट नंबर"
+  },
+  "fillIdentityBtn": {
+    "message": "साइट पर पहचान भरें"
+  },
+  "toastIdentityFilled": {
+    "message": "पृष्ठ पर पहचान विवरण भरा गया"
+  },
+  "toastNoIdentityFields": {
+    "message": "इस पृष्ठ पर कोई पहचान या पता फ़ील्ड नहीं मिला"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} कॉपी किया गया"
+  },
+  "verifyBackupBtn": {
+    "message": "बैकअप जांचें"
+  },
+  "verifyBackupTitle": {
+    "message": "बैकअप सत्यापन (केवल पढ़ने हेतु)"
+  },
+  "verifyBackupDesc": {
+    "message": "मौजूदा वॉल्ट को बदले बिना मेमोरी में .skdb/.vkdb फ़ाइल के डिक्रिप्शन की जांच करता है।"
+  },
+  "verifyBackupRunBtn": {
+    "message": "फ़ाइल जांचें"
+  },
+  "verifyBackupOk": {
+    "message": "बैकअप मान्य · {kdf} · {total} प्रविष्टियाँ ({logins} लॉगिन, {cards} कार्ड, {identities} ID, {notes} नोट्स) · {attachments} फ़ाइलें"
+  },
+  "verifyBackupBadPass": {
+    "message": "इस बैकअप फ़ाइल के लिए मास्टर पासवर्ड गलत है"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "फ़ाइल मान्य SovKey बैकअप (.skdb / .vkdb) नहीं है"
+  }
+}

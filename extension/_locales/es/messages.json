@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Contraseñas, 2FA y Passkey"
+  },
+  "extDescription": {
+    "message": "Gestor local cifrado de contraseñas, autenticador 2FA (TOTP) y Passkey (WebAuthn) con autocompletado, escáner QR y Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Crear bóveda"
+  },
+  "setupSubtitle": {
+    "message": "Tu contraseña maestra cifra la bóveda localmente (AES-256-GCM). No se puede recuperar si se pierde."
+  },
+  "masterPassLabel": {
+    "message": "Contraseña maestra (mín. 8 caracteres)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Crea una contraseña segura"
+  },
+  "confirmPassLabel": {
+    "message": "Repite la contraseña maestra"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Repite la contraseña"
+  },
+  "createAndOpen": {
+    "message": "Crear y abrir"
+  },
+  "orDivider": {
+    "message": "o"
+  },
+  "restoreFromBackup": {
+    "message": "Restaurar desde copia (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey está bloqueado"
+  },
+  "unlockSubtitle": {
+    "message": "Introduce tu contraseña maestra o usa tu huella digital."
+  },
+  "masterPassShort": {
+    "message": "Contraseña maestra"
+  },
+  "enterMasterPass": {
+    "message": "Introduce la contraseña maestra"
+  },
+  "unlockBtn": {
+    "message": "Desbloquear"
+  },
+  "unlockBioBtn": {
+    "message": "Entrar con huella (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Abrir en una pestaña nueva"
+  },
+  "settingsTitle": {
+    "message": "Ajustes, huella, importación y copia"
+  },
+  "lockTitle": {
+    "message": "Bloquear bóveda"
+  },
+  "addBtn": {
+    "message": "+ Añadir"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar por sitio, nombre o usuario..."
+  },
+  "tabAll": {
+    "message": "Todo"
+  },
+  "tabSite": {
+    "message": "Sitio"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Atrás"
+  },
+  "newItemTitle": {
+    "message": "Nueva entrada"
+  },
+  "editItemTitle": {
+    "message": "Editar entrada"
+  },
+  "deleteBtn": {
+    "message": "Eliminar"
+  },
+  "fieldName": {
+    "message": "Nombre"
+  },
+  "fieldNamePlaceholder": {
+    "message": "ej. Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Dominios / URLs (uno por línea)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Sitio actual"
+  },
+  "fieldUsername": {
+    "message": "Usuario / Correo"
+  },
+  "fieldPassword": {
+    "message": "Contraseña"
+  },
+  "showBtn": {
+    "message": "Mostrar"
+  },
+  "hideBtn": {
+    "message": "Ocultar"
+  },
+  "generateBtn": {
+    "message": "Generar"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Contraseña de la cuenta"
+  },
+  "fieldTotp": {
+    "message": "Clave secreta 2FA (Base32 o QR)"
+  },
+  "scanScreenBtn": {
+    "message": "Desde pantalla"
+  },
+  "scanImageBtn": {
+    "message": "Desde imagen"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Clave, otpauth:// o pega QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "Vista previa 2FA:"
+  },
+  "attachedPasskeys": {
+    "message": "Passkeys vinculados"
+  },
+  "fieldNotes": {
+    "message": "Notas"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Códigos de respaldo o comentario"
+  },
+  "saveItemBtn": {
+    "message": "Guardar entrada"
+  },
+  "settingsHeader": {
+    "message": "Ajustes e importación"
+  },
+  "popupFileNotice": {
+    "message": "Para elegir archivos o configurar Windows Hello en Firefox, abre esta página en una pestaña. Puedes pegar capturas QR aquí con Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Abrir en una pestaña nueva"
+  },
+  "appearanceCardTitle": {
+    "message": "Apariencia e idioma"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeAuto": {
+    "message": "Sistema (Auto)"
+  },
+  "themeDark": {
+    "message": "Oscuro"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "languageLabel": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Auto (Navegador)"
+  },
+  "bioCardTitle": {
+    "message": "Huella digital (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Comprobando soporte de Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "El acceso por huella está activado. Tu contraseña maestra sigue siendo principal para copias."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello está disponible. Vincula tu huella para desbloquear sin contraseña."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello no está disponible en este navegador. Usa tu contraseña maestra."
+  },
+  "bioEnableBtn": {
+    "message": "Activar huella"
+  },
+  "bioRelinkBtn": {
+    "message": "Re-vincular"
+  },
+  "bioUnavailableBtn": {
+    "message": "No disponible"
+  },
+  "bioDisableBtn": {
+    "message": "Desactivar"
+  },
+  "autofillCardTitle": {
+    "message": "Autocompletado y Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Autocompletar usuario y contraseña"
+  },
+  "optAutofillTotp": {
+    "message": "Autocompletar código 2FA (mejor desactivado en exchanges — usa el botón 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "Mostrar botón SovKey en los campos"
+  },
+  "optEquivDomains": {
+    "message": "Reconocer espejos oficiales y dominios regionales"
+  },
+  "optEnablePasskeys": {
+    "message": "Guardar y usar Passkeys (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "Al crear un Passkey en un sitio, SovKey ofrecerá adjuntarlo a una entrada existente o usar Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Importar 2FA por QR y Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Compatible con QR otpauth:// y exportación de Google Authenticator (otpauth-migration://). Pulsa Ctrl+V para pegar un QR."
+  },
+  "qrFromTabBtn": {
+    "message": "QR de pestaña"
+  },
+  "qrFromImgBtn": {
+    "message": "QR de imagen"
+  },
+  "qrUriPlaceholder": {
+    "message": "O pega otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Importar enlaces 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "Importar desde archivo"
+  },
+  "importFileCardDesc": {
+    "message": "CSV de Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// y otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Elegir archivo (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Copia cifrada (entre navegadores)"
+  },
+  "backupCardDesc": {
+    "message": "Guarda contraseñas, 2FA y Passkeys en un archivo cifrado para transferir entre Brave y Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Descargar copia"
+  },
+  "restoreBackupBtn": {
+    "message": "Restaurar"
+  },
+  "securityCardTitle": {
+    "message": "Seguridad"
+  },
+  "autoLockLabel": {
+    "message": "Bloqueo automático"
+  },
+  "lock5m": {
+    "message": "Tras 5 minutos"
+  },
+  "lock15m": {
+    "message": "Tras 15 minutos"
+  },
+  "lock30m": {
+    "message": "Tras 30 minutos"
+  },
+  "lock60m": {
+    "message": "Tras 1 hora"
+  },
+  "lockNever": {
+    "message": "Solo al cerrar el navegador"
+  },
+  "dangerCardTitle": {
+    "message": "Restablecer bóveda"
+  },
+  "dangerCardDesc": {
+    "message": "Elimina permanentemente los datos locales (contraseñas, 2FA y Passkeys) de este navegador."
+  },
+  "wipeVaultBtn": {
+    "message": "Eliminar todos los datos"
+  },
+  "emptyVault": {
+    "message": "Tu bóveda está vacía. Añade una entrada o importa datos en Ajustes."
+  },
+  "emptyCurrent": {
+    "message": "Sin entradas para este dominio. Abre «Todo» y pulsa 🔗 en una entrada para vincular este sitio."
+  },
+  "emptyPasskey": {
+    "message": "Aún no hay Passkeys guardados. Crea un Passkey en cualquier sitio."
+  },
+  "emptySearch": {
+    "message": "No hay resultados para este filtro."
+  },
+  "untitled": {
+    "message": "Sin título"
+  },
+  "noLogin": {
+    "message": "Sin usuario"
+  },
+  "secSuffix": {
+    "message": "s"
+  },
+  "errorWord": {
+    "message": "Error"
+  },
+  "tipLinkSite": {
+    "message": "Vincular {host} y rellenar"
+  },
+  "tipFillPage": {
+    "message": "Rellenar en el sitio actual"
+  },
+  "tipCopyUser": {
+    "message": "Copiar usuario"
+  },
+  "tipCopyPass": {
+    "message": "Copiar contraseña"
+  },
+  "tipEdit": {
+    "message": "Editar"
+  },
+  "tipCopyTotp": {
+    "message": "Clic para copiar código 2FA"
+  },
+  "toastLoginCopied": {
+    "message": "Usuario copiado"
+  },
+  "toastPassCopied": {
+    "message": "Contraseña copiada"
+  },
+  "toastTotpCopied": {
+    "message": "Código 2FA ({code}) copiado"
+  },
+  "toastImportSummary": {
+    "message": "{format}: añadidos {added}, duplicados omitidos {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Entradas añadidas: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Abre SovKey haciendo clic en su icono en la página deseada"
+  },
+  "toastQrNoTotp": {
+    "message": "No se encontró clave 2FA en el código QR"
+  },
+  "toastQrLoaded": {
+    "message": "Clave 2FA leída del código QR"
+  },
+  "toastFilled": {
+    "message": "Datos rellenados en la página"
+  },
+  "toastNoFields": {
+    "message": "No se encontraron campos de acceso o 2FA"
+  },
+  "toastReloadPage": {
+    "message": "Recarga la página (F5) e inténtalo de nuevo"
+  },
+  "toastLinkedSite": {
+    "message": "{host} vinculado a la entrada"
+  },
+  "toastImportErr": {
+    "message": "Error de importación: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "No es una copia cifrada válida de SovKey"
+  },
+  "confirmRestoreBackup": {
+    "message": "¿Reemplazar la bóveda actual con esta copia? Necesitarás su contraseña maestra."
+  },
+  "toastBackupLoaded": {
+    "message": "Copia cargada. Introduce la contraseña maestra."
+  },
+  "toastVaultEmpty": {
+    "message": "La bóveda está vacía"
+  },
+  "toastBackupDownloaded": {
+    "message": "Copia cifrada descargada"
+  },
+  "toastMin8Chars": {
+    "message": "Mínimo 8 caracteres"
+  },
+  "toastPassMismatch": {
+    "message": "Las contraseñas no coinciden"
+  },
+  "toastVaultCreated": {
+    "message": "Bóveda creada"
+  },
+  "toastWrongPass": {
+    "message": "Contraseña maestra incorrecta"
+  },
+  "toastVaultOpened": {
+    "message": "¡Bóveda desbloqueada!"
+  },
+  "toastBioOpened": {
+    "message": "Desbloqueado con huella"
+  },
+  "toastBioLinked": {
+    "message": "Huella (Windows Hello) activada"
+  },
+  "toastBioDisabled": {
+    "message": "Acceso por huella desactivado"
+  },
+  "toastLocked": {
+    "message": "Bóveda bloqueada"
+  },
+  "toastDomainAdded": {
+    "message": "Dominio {host} añadido"
+  },
+  "toastDomainExists": {
+    "message": "Este sitio ya está en la lista"
+  },
+  "toastPassGenerated": {
+    "message": "Contraseña segura generada"
+  },
+  "toastInvalidTotp": {
+    "message": "Formato 2FA no válido (Base32 u otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Entrada guardada"
+  },
+  "confirmDeleteItem": {
+    "message": "¿Eliminar esta entrada (incluidos 2FA y Passkeys)?"
+  },
+  "toastDeleted": {
+    "message": "Entrada eliminada"
+  },
+  "confirmDeletePasskey": {
+    "message": "¿Eliminar Passkey de {rpId}? Podrías perder el acceso si no tienes otro método."
+  },
+  "toastPasteOtpUri": {
+    "message": "Pega un enlace otpauth:// u otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "Ajuste guardado"
+  },
+  "confirmWipeVault": {
+    "message": "¿Eliminar permanentemente TODAS las contraseñas, 2FA y Passkeys?"
+  },
+  "toastWiped": {
+    "message": "Bóveda borrada"
+  },
+  "bioErrCancelled": {
+    "message": "Acceso por huella cancelado o agotado"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox bloqueó WebAuthn: actualiza a Firefox 150+ y activa permisos en about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "El navegador bloqueó WebAuthn en la página de la extensión"
+  },
+  "bioErrNoPrf": {
+    "message": "La clave PRF de Windows Hello no es compatible en esta versión"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / lector de huellas no disponible"
+  },
+  "bioErrDecrypt": {
+    "message": "Error al descifrar. Desbloquea con contraseña maestra y vuelve a vincular."
+  },
+  "qrErrNotFound": {
+    "message": "No se encontró ningún código QR en la imagen"
+  },
+  "impErrBadFile": {
+    "message": "Archivo de importación vacío o no compatible"
+  },
+  "widgetPassword": {
+    "message": "Contraseña"
+  },
+  "widgetLockedInfo": {
+    "message": "Bóveda bloqueada. Pulsa el icono de SovKey en la barra del navegador."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey está bloqueado. Desbloquéalo desde el icono de la barra y pulsa Continuar."
+  },
+  "pkSite": {
+    "message": "Sitio"
+  },
+  "pkDomain": {
+    "message": "Dominio"
+  },
+  "pkAccount": {
+    "message": "Cuenta"
+  },
+  "pkUnnamed": {
+    "message": "Sin nombre"
+  },
+  "pkContinueUnlocked": {
+    "message": "Desbloqueado — Continuar"
+  },
+  "pkCancel": {
+    "message": "Cancelar"
+  },
+  "pkSavePrompt": {
+    "message": "¿Guardar Passkey en SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "¿Crear Passkey en SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Ya existe un Passkey para esta cuenta en SovKey. Puedes usar Windows Hello o crear otra clave."
+  },
+  "pkWhereToSave": {
+    "message": "Dónde guardar la clave"
+  },
+  "pkAttachTo": {
+    "message": "Adjuntar a: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Crear nueva entrada"
+  },
+  "pkSaveBtn": {
+    "message": "Guardar Passkey en SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "¿Iniciar sesión con Passkey de SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Confirmar inicio / acción (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Confirmar"
+  },
+  "cmdAutofillDesc": {
+    "message": "Autocompletar acceso o 2FA en la página actual"
+  },
+  "typeLogin": {
+    "message": "Acceso"
+  },
+  "typeNote": {
+    "message": "Nota segura"
+  },
+  "noteTag": {
+    "message": "NOTA"
+  },
+  "tipFavorite": {
+    "message": "Fijar en favoritos"
+  },
+  "tipCopyNote": {
+    "message": "Copiar nota"
+  },
+  "toastNoteCopied": {
+    "message": "Nota copiada"
+  },
+  "toastClipboardCleared": {
+    "message": "Portapapeles borrado"
+  },
+  "toastFavAdded": {
+    "message": "Añadido a favoritos"
+  },
+  "toastFavRemoved": {
+    "message": "Quitado de favoritos"
+  },
+  "genOptionsTitle": {
+    "message": "Opciones del generador"
+  },
+  "genModePassword": {
+    "message": "Contraseña"
+  },
+  "genModePassphrase": {
+    "message": "Frase"
+  },
+  "genLength": {
+    "message": "Longitud"
+  },
+  "genWords": {
+    "message": "Palabras"
+  },
+  "genSeparator": {
+    "message": "Separador"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Sin 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Mayús."
+  },
+  "genAddNumber": {
+    "message": "Número"
+  },
+  "genHistoryTitle": {
+    "message": "Generadas recientes (sesión)"
+  },
+  "genHistoryEmpty": {
+    "message": "Aún no hay contraseñas recientes"
+  },
+  "genUseBtn": {
+    "message": "Usar"
+  },
+  "strengthWeak": {
+    "message": "Débil"
+  },
+  "strengthFair": {
+    "message": "Media"
+  },
+  "strengthGood": {
+    "message": "Buena"
+  },
+  "strengthStrong": {
+    "message": "Fuerte"
+  },
+  "optPromptSave": {
+    "message": "Ofrecer guardar o actualizar contraseñas nuevas"
+  },
+  "hotkeyHint": {
+    "message": "Atajo: Ctrl+Shift+L rellena las credenciales en la página."
+  },
+  "clipboardClearLabel": {
+    "message": "Limpiar portapapeles automáticamente"
+  },
+  "clipOff": {
+    "message": "No"
+  },
+  "clip15s": {
+    "message": "Tras 15 segundos"
+  },
+  "clip30s": {
+    "message": "Tras 30 segundos"
+  },
+  "clip60s": {
+    "message": "Tras 60 segundos"
+  },
+  "changeMasterBtn": {
+    "message": "Cambiar contraseña maestra"
+  },
+  "currentPassLabel": {
+    "message": "Contraseña maestra actual"
+  },
+  "newPassLabel": {
+    "message": "Nueva contraseña maestra (mín. 8 car.)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Repite la nueva contraseña"
+  },
+  "saveNewMasterBtn": {
+    "message": "Actualizar contraseña maestra"
+  },
+  "toastMasterChanged": {
+    "message": "¡Contraseña maestra actualizada!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Contraseña actualizada. Vuelve a vincular Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "La contraseña maestra actual es incorrecta"
+  },
+  "healthCardTitle": {
+    "message": "Salud de contraseñas (Sin conexión)"
+  },
+  "healthAllGood": {
+    "message": "¡Todas tus contraseñas son fuertes y únicas!"
+  },
+  "healthSummary": {
+    "message": "Débiles: {weak} • Reutilizadas: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Débil"
+  },
+  "healthReusedTag": {
+    "message": "Repetida ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "No hay contraseñas guardadas para revisar."
+  },
+  "trashCardTitle": {
+    "message": "Papelera (30 días)"
+  },
+  "trashCardDesc": {
+    "message": "Las entradas eliminadas se conservan 30 días antes de borrarse."
+  },
+  "openTrashBtn": {
+    "message": "Abrir papelera ({count})"
+  },
+  "trashTitle": {
+    "message": "Papelera"
+  },
+  "emptyTrashBtn": {
+    "message": "Vaciar"
+  },
+  "trashEmpty": {
+    "message": "La papelera está vacía."
+  },
+  "trashDaysLeft": {
+    "message": "Quedan {days}d"
+  },
+  "restoreBtn": {
+    "message": "Restaurar"
+  },
+  "deleteForeverBtn": {
+    "message": "Borrar siempre"
+  },
+  "toastMovedToTrash": {
+    "message": "Movido a la papelera (30 días)"
+  },
+  "toastRestored": {
+    "message": "Entrada restaurada"
+  },
+  "confirmDeleteForever": {
+    "message": "¿Eliminar esta entrada permanentemente? No se puede deshacer."
+  },
+  "confirmEmptyTrash": {
+    "message": "¿Eliminar permanentemente TODAS las entradas de la papelera?"
+  },
+  "toastTrashEmptied": {
+    "message": "Papelera vaciada"
+  },
+  "plainExportTitle": {
+    "message": "Exportación sin cifrar (Migración)"
+  },
+  "plainExportWarn": {
+    "message": "Aviso: el archivo CSV/JSON NO está cifrado. Bórralo tras importarlo."
+  },
+  "exportCsvBtn": {
+    "message": "Exportar CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Exportar JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Confirma la contraseña maestra para exportar"
+  },
+  "toastPlainExported": {
+    "message": "Exportado ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "¿Guardar acceso en SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "¿Actualizar contraseña en SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Guardar"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Actualizar"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Como nuevo"
+  },
+  "saveBarDismissBtn": {
+    "message": "Ahora no"
+  },
+  "saveBarSavedMsg": {
+    "message": "¡Guardado en SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey está bloqueado. Pulsa el icono en la barra."
+  },
+  "pageToastNoMatch": {
+    "message": "No hay entradas guardadas para este sitio."
+  },
+  "pageToastFilled": {
+    "message": "Rellenado por SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "Coincidencia de URL"
+  },
+  "matchBase": {
+    "message": "Dominio base (predeterminado)"
+  },
+  "matchHost": {
+    "message": "Host exacto"
+  },
+  "matchOrigin": {
+    "message": "Host exacto + puerto"
+  },
+  "matchNever": {
+    "message": "Nunca autocompletar"
+  },
+  "passHistoryTitle": {
+    "message": "Historial de contraseñas ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Sin contraseñas anteriores"
+  },
+  "toastOldPassCopied": {
+    "message": "Contraseña anterior copiada"
+  },
+  "toastOldPassRestored": {
+    "message": "Contraseña anterior restaurada"
+  },
+  "customFieldsTitle": {
+    "message": "Campos personalizados"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Añadir campo"
+  },
+  "customFieldNamePh": {
+    "message": "Nombre (ej. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Valor"
+  },
+  "customFieldHiddenTip": {
+    "message": "Ocultar valor"
+  },
+  "toastFieldCopied": {
+    "message": "{name} copiado"
+  },
+  "ctxFill": {
+    "message": "SovKey: Rellenar acceso / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Generar e insertar contraseña"
+  },
+  "pageToastPassGen": {
+    "message": "Contraseña segura insertada y copiada"
+  },
+  "hibpCheckBtn": {
+    "message": "Comprobar filtraciones (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Comprobando de forma segura (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Solo se envían los primeros 5 caracteres del hash SHA-1; tus contraseñas nunca salen del equipo."
+  },
+  "hibpAllClean": {
+    "message": "¡No se encontraron contraseñas filtradas!"
+  },
+  "hibpFoundCount": {
+    "message": "Contraseñas filtradas encontradas: {count}"
+  },
+  "hibpError": {
+    "message": "No se pudo conectar con HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "Filtrada"
+  },
+  "aliasCardTitle": {
+    "message": "Alias de correo (Opcional)"
+  },
+  "aliasCardDesc": {
+    "message": "Genera correos ocultos en 1 clic con tu clave API de SimpleLogin o Addy.io (cifrada en la bóveda)."
+  },
+  "aliasProviderLabel": {
+    "message": "Proveedor"
+  },
+  "aliasOff": {
+    "message": "Desactivado"
+  },
+  "aliasApiKeyLabel": {
+    "message": "Clave API"
+  },
+  "aliasApiKeyPh": {
+    "message": "Pega tu clave API"
+  },
+  "aliasSaveBtn": {
+    "message": "Guardar ajustes de alias"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Ajustes de alias guardados"
+  },
+  "toastAliasCreated": {
+    "message": "Alias de correo creado"
+  },
+  "toastAliasErr": {
+    "message": "Error de alias: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "General"
+  },
+  "settingsTabSecurity": {
+    "message": "Seguridad"
+  },
+  "settingsTabData": {
+    "message": "Datos"
+  },
+  "optWideLayout": {
+    "message": "Ventana ancha en 2 columnas (como Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Cargar iconos de sitios (envía dominio a DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Duplicar"
+  },
+  "toastDuplicated": {
+    "message": "Entrada duplicada"
+  },
+  "copySuffix": {
+    "message": "(Copia)"
+  },
+  "detailSelectPrompt": {
+    "message": "Selecciona una entrada para ver detalles"
+  },
+  "openUrlTip": {
+    "message": "Abrir sitio web"
+  },
+  "updatedLabel": {
+    "message": "Actualizado:"
+  },
+  "passkeysLabel": {
+    "message": "Passkeys"
+  },
+  "fillBtn": {
+    "message": "Rellenar"
+  },
+  "copyBtn": {
+    "message": "Copiar"
+  },
+  "copiedShort": {
+    "message": "Copiado"
+  },
+  "cmdLockDesc": {
+    "message": "Bloquear SovKey inmediatamente"
+  },
+  "optLockOnSystemLock": {
+    "message": "Bloquear bóveda al bloquear el equipo"
+  },
+  "hotkeyHintV17": {
+    "message": "Atajos: Ctrl+Shift+L rellena • Ctrl+Shift+K bloquea."
+  },
+  "unlockCooldownMsg": {
+    "message": "Demasiados intentos. Espera {sec}s..."
+  },
+  "backupReminderText": {
+    "message": "Copia recomendada: hace tiempo que no guardas una copia cifrada."
+  },
+  "emergencySheetBtn": {
+    "message": "Hoja de recuperación (Imprimir/PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Hoja de recuperación de emergencia"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Imprime esta hoja, complétala a mano y guárdala en un lugar seguro."
+  },
+  "emergencyPrintBtn": {
+    "message": "Imprimir / Guardar PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Contraseña maestra (o pista personal):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Dónde se guardan las copias cifradas (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "URL WebDAV y usuario (si se usa):"
+  },
+  "emergencyFieldDate": {
+    "message": "Fecha:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Cómo restaurar en un dispositivo nuevo:"
+  },
+  "emergencyStep1": {
+    "message": "1. Instala SovKey en Brave, Chrome o Firefox (PC o Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Elige 'Restaurar desde copia' o conecta WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Desbloquea con la contraseña maestra anotada arriba."
+  },
+  "syncTabTitle": {
+    "message": "Sincr."
+  },
+  "syncCardTitle": {
+    "message": "Sincronización en la nube"
+  },
+  "syncCardDesc": {
+    "message": "Sincroniza un archivo cifrado AES-256-GCM (sovkey-vault.skdb) mediante GitHub Gist secreto gratuito o tu servidor WebDAV."
+  },
+  "syncPresetLabel": {
+    "message": "Servicio"
+  },
+  "syncPresetOff": {
+    "message": "Desactivado"
+  },
+  "syncPresetCustom": {
+    "message": "URL WebDAV personalizada"
+  },
+  "syncUrlLabel": {
+    "message": "URL del archivo WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "Usuario"
+  },
+  "syncPassLabel": {
+    "message": "Contraseña de aplicación"
+  },
+  "syncAutoLabel": {
+    "message": "Sincronizar automáticamente tras cambios"
+  },
+  "syncSaveBtn": {
+    "message": "Guardar ajustes de sincronización"
+  },
+  "syncNowBtn": {
+    "message": "Sincronizar ahora"
+  },
+  "syncRemotePassPh": {
+    "message": "Contraseña maestra remota (si cambia la sal)"
+  },
+  "syncStatusNever": {
+    "message": "Aún sin sincronizar"
+  },
+  "syncStatusOk": {
+    "message": "Última sincronización: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Sincronizando..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Introduce tu contraseña maestra abajo para fusionar con la nube (solo 1 vez)."
+  },
+  "toastSyncSaved": {
+    "message": "Ajustes de sincronización guardados"
+  },
+  "toastSyncSuccess": {
+    "message": "¡Sincronizado! Añadidos: {added}, actualizados: {updated}."
+  },
+  "toastSyncErr": {
+    "message": "Error de sincronización: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Sincronización directa (Sin nube / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Transfiere y fusiona tu bóveda cifrada por QR o archivo local, sin servidores en la nube."
+  },
+  "p2pSendBtn": {
+    "message": "Enviar por QR / Código"
+  },
+  "p2pReceiveBtn": {
+    "message": "Recibir y fusionar"
+  },
+  "mergeFileBtn": {
+    "message": "Fusión inteligente de archivo (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Enviar bóveda cifrada"
+  },
+  "p2pSendHint": {
+    "message": "Escanea estos QR en tu móvil (Firefox Android) o copia el código cifrado."
+  },
+  "p2pFrameLabel": {
+    "message": "Parte {cur} de {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Pausa"
+  },
+  "p2pPlayBtn": {
+    "message": "Reproducir"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Copiar código de transferencia"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Código cifrado copiado"
+  },
+  "p2pReceiveTitle": {
+    "message": "Recibir y fusionar bóveda"
+  },
+  "p2pCameraBtn": {
+    "message": "Escanear con cámara"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Detener cámara"
+  },
+  "p2pScanTabBtn": {
+    "message": "Escanear desde pestaña"
+  },
+  "p2pProgress": {
+    "message": "Recibidas {got} de {total} partes"
+  },
+  "p2pPastePh": {
+    "message": "O pega el código VK1:... aquí"
+  },
+  "p2pMasterPassPh": {
+    "message": "Contraseña maestra entrante (si cambia la sal)"
+  },
+  "p2pApplyBtn": {
+    "message": "Fusionar en la bóveda"
+  },
+  "toastMergeDone": {
+    "message": "¡Fusionado! Añadidos: {added}, actualizados: {updated}."
+  },
+  "toastCameraErr": {
+    "message": "Cámara no disponible o permiso denegado"
+  },
+  "toastInvalidTransfer": {
+    "message": "Datos de transferencia inválidos o incompletos"
+  },
+  "ssoProviderLabel": {
+    "message": "Método de acceso"
+  },
+  "ssoNone": {
+    "message": "Contraseña / Estándar"
+  },
+  "ssoWallet": {
+    "message": "Billetera Web3"
+  },
+  "ssoSignInWith": {
+    "message": "Iniciar sesión con {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Iniciar sesión con {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Usa el botón de {provider} en esta página"
+  },
+  "ssoSaveBarTitle": {
+    "message": "¿Recordar acceso con {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Buscar botón"
+  },
+  "healthSharedWith": {
+    "message": "Misma contraseña que: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Etiquetas (separadas por comas)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Cripto, Correo, Bancos..."
+  },
+  "emptyTagFilter": {
+    "message": "No hay entradas con esta etiqueta."
+  },
+  "optHideTotp": {
+    "message": "Ocultar códigos 2FA con puntos hasta hacer clic"
+  },
+  "tipRevealTotp": {
+    "message": "Haz clic para mostrar el código 2FA"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Clic para mostrar"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "Código 2FA copiado (oculto)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Gratis y recomendado)"
+  },
+  "syncGistIdLabel": {
+    "message": "ID de Gist (opcional — se crea solo)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Déjalo vacío para buscar o crear automáticamente"
+  },
+  "syncGistTokenLabel": {
+    "message": "Token de GitHub (solo permiso gist)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Crear token de GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100 % gratis y cifrado (AES-256-GCM). Crea un token clásico marcando solo 'gist' y pégalo abajo."
+  },
+  "optCompactCards": {
+    "message": "Tarjetas de lista compactas"
+  },
+  "shortcutsCardTitle": {
+    "message": "Atajos de teclado"
+  },
+  "shortcutsCardDesc": {
+    "message": "Funcionan en cualquier distribución de teclado dentro de la ventana y vista rápida."
+  },
+  "kbdSearchDesc": {
+    "message": "Enfocar búsqueda"
+  },
+  "kbdNavDesc": {
+    "message": "Seleccionar entrada"
+  },
+  "kbdOpenDesc": {
+    "message": "Abrir o autocompletar selección"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Copiar usuario"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Copiar contraseña"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Copiar código 2FA"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Nueva entrada"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Autocompletar página activa (global)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Bloquear bóveda (global)"
+  },
+  "setupGistBtn": {
+    "message": "Iniciar sesión con GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Conectar GitHub Gist existente"
+  },
+  "setupGistTokenPh": {
+    "message": "Token GitHub (ghp_...) o código de enlace SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "Descargar y desbloquear"
+  },
+  "setupGistCancelBtn": {
+    "message": "Atrás"
+  },
+  "setupGistLoading": {
+    "message": "Descargando bóveda cifrada desde GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Vincular 2.º dispositivo (QR / Código)"
+  },
+  "pairDeviceTitle": {
+    "message": "Vincular 2.º dispositivo vía GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Escanea este QR o copia el código en tu móvil u otro navegador. Solo contiene tu token gist (sin contraseña maestra)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Copiar código de enlace"
+  },
+  "pairCloseBtn": {
+    "message": "Cerrar"
+  },
+  "toastPairCodeCopied": {
+    "message": "Código de enlace copiado (¡mantenlo privado!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "¡Código aplicado! Introduce la contraseña maestra o sincroniza."
+  },
+  "toastSaltAligned": {
+    "message": "Claves de sincronización unificadas — ¡sin más avisos de contraseña!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "¡Claves unificadas! Vuelve a vincular la huella en Seguridad."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Salud de contraseñas"
+  },
+  "sortBtnTitle": {
+    "message": "Orden"
+  },
+  "sortRecent": {
+    "message": "Recientes"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Editados"
+  },
+  "optFavoritesStrip": {
+    "message": "Barra de favoritos bajo el buscador"
+  },
+  "kdfLabel": {
+    "message": "Cifrado (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Actualizar cifrado a Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Vuelve a cifrar tu bóveda con Argon2id (64 MB, 3 iteraciones) para mayor resistencia ante GPU."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Actualizar ahora"
+  },
+  "toastKdfUpgraded": {
+    "message": "¡Bóveda actualizada a Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "¡Actualizada a Argon2id (v2)! Vuelve a vincular la huella."
+  },
+  "tabCards": {
+    "message": "Tarjetas"
+  },
+  "typeCard": {
+    "message": "Tarjeta"
+  },
+  "cardTag": {
+    "message": "TARJETA"
+  },
+  "otpTypeLabel": {
+    "message": "Tipo 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "Contador"
+  },
+  "hotpNextBtn": {
+    "message": "Siguiente ↻"
+  },
+  "toastHotpNext": {
+    "message": "Contador HOTP avanzado (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Titular de la tarjeta"
+  },
+  "cardNumberLabel": {
+    "message": "Número de tarjeta"
+  },
+  "cardExpiryLabel": {
+    "message": "Caducidad"
+  },
+  "cardExpMonthLabel": {
+    "message": "Mes (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Año (AA)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (opcional)"
+  },
+  "fillCardBtn": {
+    "message": "Rellenar tarjeta en el sitio"
+  },
+  "toastCardFilled": {
+    "message": "Datos de la tarjeta rellenados en la página"
+  },
+  "toastNoCardFields": {
+    "message": "No se encontraron campos de tarjeta en esta página"
+  },
+  "toastCardNumCopied": {
+    "message": "Número de tarjeta copiado"
+  },
+  "toastCardHolderCopied": {
+    "message": "Titular copiado"
+  },
+  "toastCardExpCopied": {
+    "message": "Fecha de caducidad copiada"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV copiado"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN copiado"
+  },
+  "attachmentsTitle": {
+    "message": "Archivos cifrados (máx. 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Adjuntar archivo"
+  },
+  "attachmentSingleLabel": {
+    "message": "Archivo"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Descargar archivo descifrado"
+  },
+  "storageCardTitle": {
+    "message": "Almacenamiento de adjuntos"
+  },
+  "storageUsageSummary": {
+    "message": "{count} archivos · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Adjuntado: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Archivo descifrado y descargado"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "El archivo supera el límite de 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Límite total de adjuntos (5 MB) superado"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Adjuntos ({count}) omitidos en QR — sincroniza vía Gist/WebDAV o respaldo"
+  },
+  "tabIdentity": {
+    "message": "Identidad"
+  },
+  "typeIdentity": {
+    "message": "Identidad"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Nombre completo"
+  },
+  "idEmailLabel": {
+    "message": "Correo electrónico"
+  },
+  "idPhoneLabel": {
+    "message": "Teléfono"
+  },
+  "idCompanyLabel": {
+    "message": "Empresa / Organización"
+  },
+  "idAddressLabel": {
+    "message": "Dirección"
+  },
+  "idCityLabel": {
+    "message": "Ciudad"
+  },
+  "idPostalLabel": {
+    "message": "Código postal"
+  },
+  "idCountryLabel": {
+    "message": "País"
+  },
+  "idNumberLabel": {
+    "message": "DNI / Pasaporte"
+  },
+  "fillIdentityBtn": {
+    "message": "Rellenar identidad en el sitio"
+  },
+  "toastIdentityFilled": {
+    "message": "Datos de identidad rellenados en la página"
+  },
+  "toastNoIdentityFields": {
+    "message": "No se encontraron campos de identidad o dirección en esta página"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} copiado"
+  },
+  "verifyBackupBtn": {
+    "message": "Verificar respaldo"
+  },
+  "verifyBackupTitle": {
+    "message": "Verificación de respaldo (solo lectura)"
+  },
+  "verifyBackupDesc": {
+    "message": "Prueba el descifrado de un archivo .skdb/.vkdb en memoria sin modificar tu bóveda actual."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Comprobar respaldo"
+  },
+  "verifyBackupOk": {
+    "message": "Respaldo válido · {kdf} · {total} entradas ({logins} logins, {cards} tarjetas, {identities} IDs, {notes} notas) · {attachments} archivos"
+  },
+  "verifyBackupBadPass": {
+    "message": "Contraseña maestra incorrecta para este respaldo"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "El archivo no es un respaldo válido de SovKey (.skdb / .vkdb)"
+  }
+}

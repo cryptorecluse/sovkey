@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — كلمات المرور و2FA وPasskey"
+  },
+  "extDescription": {
+    "message": "مدير محلي مشفر لكلمات المرور ورموز 2FA (TOTP) ومفاتيح Passkey (WebAuthn) مع التعبئة التلقائية وماسح QR وWindows Hello."
+  },
+  "setupTitle": {
+    "message": "إنشاء خزنة"
+  },
+  "setupSubtitle": {
+    "message": "كلمة المرور الرئيسية تشفّر البيانات محليًا (AES-256-GCM). لا يمكن استعادتها عند فقدانها."
+  },
+  "masterPassLabel": {
+    "message": "كلمة المرور الرئيسية (8 أحرف على الأقل)"
+  },
+  "masterPassPlaceholder": {
+    "message": "أنشئ كلمة مرور قوية"
+  },
+  "confirmPassLabel": {
+    "message": "أعد كتابة كلمة المرور الرئيسية"
+  },
+  "confirmPassPlaceholder": {
+    "message": "أعد كتابة كلمة المرور"
+  },
+  "createAndOpen": {
+    "message": "إنشاء وفتح"
+  },
+  "orDivider": {
+    "message": "أو"
+  },
+  "restoreFromBackup": {
+    "message": "استعادة من نسخة احتياطية (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey مقفل"
+  },
+  "unlockSubtitle": {
+    "message": "أدخل كلمة المرور الرئيسية أو استخدم البصمة."
+  },
+  "masterPassShort": {
+    "message": "كلمة المرور الرئيسية"
+  },
+  "enterMasterPass": {
+    "message": "أدخل كلمة المرور الرئيسية"
+  },
+  "unlockBtn": {
+    "message": "فتح القفل"
+  },
+  "unlockBioBtn": {
+    "message": "الدخول بالبصمة (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "فتح في علامة تبويب منفصلة"
+  },
+  "settingsTitle": {
+    "message": "الإعدادات والبصمة والاستيراد والنسخ الاحتياطي"
+  },
+  "lockTitle": {
+    "message": "قفل الخزنة"
+  },
+  "addBtn": {
+    "message": "+ إضافة"
+  },
+  "searchPlaceholder": {
+    "message": "ابحث بالموقع أو الاسم أو الحساب..."
+  },
+  "tabAll": {
+    "message": "الكل"
+  },
+  "tabSite": {
+    "message": "الموقع"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "رجوع →"
+  },
+  "newItemTitle": {
+    "message": "إدخال جديد"
+  },
+  "editItemTitle": {
+    "message": "تعديل الإدخال"
+  },
+  "deleteBtn": {
+    "message": "حذف"
+  },
+  "fieldName": {
+    "message": "الاسم"
+  },
+  "fieldNamePlaceholder": {
+    "message": "مثل: Binance، GitHub"
+  },
+  "fieldUrl": {
+    "message": "النطاقات / الروابط (واحد في كل سطر)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ الموقع الحالي"
+  },
+  "fieldUsername": {
+    "message": "اسم المستخدم / البريد"
+  },
+  "fieldPassword": {
+    "message": "كلمة المرور"
+  },
+  "showBtn": {
+    "message": "إظهار"
+  },
+  "hideBtn": {
+    "message": "إخفاء"
+  },
+  "generateBtn": {
+    "message": "توليد"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "كلمة مرور الحساب"
+  },
+  "fieldTotp": {
+    "message": "المفتاح السري 2FA (Base32 أو QR)"
+  },
+  "scanScreenBtn": {
+    "message": "من الشاشة"
+  },
+  "scanImageBtn": {
+    "message": "من صورة"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "مفتاح أو otpauth:// أو الصق QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "معاينة رمز 2FA:"
+  },
+  "attachedPasskeys": {
+    "message": "مفاتيح Passkey المرتبطة"
+  },
+  "fieldNotes": {
+    "message": "ملاحظات"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "رموز استرداد أو ملاحظة"
+  },
+  "saveItemBtn": {
+    "message": "حفظ الإدخال"
+  },
+  "settingsHeader": {
+    "message": "الإعدادات والاستيراد"
+  },
+  "popupFileNotice": {
+    "message": "لاختيار الملفات أو إعداد Windows Hello في Firefox افتح هذه الصفحة في تبويب. يمكنك لصق لقطات QR هنا عبر Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "فتح في تبويب منفصل"
+  },
+  "appearanceCardTitle": {
+    "message": "المظهر واللغة"
+  },
+  "themeLabel": {
+    "message": "السمة"
+  },
+  "themeAuto": {
+    "message": "النظام (تلقائي)"
+  },
+  "themeDark": {
+    "message": "داكن"
+  },
+  "themeLight": {
+    "message": "فاتح"
+  },
+  "languageLabel": {
+    "message": "اللغة"
+  },
+  "languageAuto": {
+    "message": "تلقائي (المتصفح)"
+  },
+  "bioCardTitle": {
+    "message": "البصمة (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "جارٍ التحقق من دعم Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "تم تفعيل الدخول بالبصمة. تظل كلمة المرور الرئيسية أساسية للنسخ الاحتياطي."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello متاح. اربط بصمتك للفتح دون كتابة كلمة المرور."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello غير متاح في هذا المتصفح. استخدم كلمة المرور الرئيسية."
+  },
+  "bioEnableBtn": {
+    "message": "تفعيل البصمة"
+  },
+  "bioRelinkBtn": {
+    "message": "إعادة الربط"
+  },
+  "bioUnavailableBtn": {
+    "message": "غير متاح"
+  },
+  "bioDisableBtn": {
+    "message": "تعطيل"
+  },
+  "autofillCardTitle": {
+    "message": "التعبئة التلقائية وPasskey"
+  },
+  "optAutofillLogin": {
+    "message": "تعبئة اسم المستخدم وكلمة المرور تلقائيًا"
+  },
+  "optAutofillTotp": {
+    "message": "تعبئة رمز 2FA تلقائيًا (يفضل إيقافه للمنصات — استخدم زر 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "إظهار زر SovKey داخل حقول الإدخال"
+  },
+  "optEquivDomains": {
+    "message": "مطابقة المرايا الرسمية والنطاقات الإقليمية"
+  },
+  "optEnablePasskeys": {
+    "message": "حفظ واستخدام Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "عند إنشاء Passkey في موقع، سيقترح SovKey ربطه بإدخال موجود أو استخدام Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "استيراد 2FA عبر QR وGoogle Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "يدعم رموز otpauth:// وتصدير Google Authenticator (otpauth-migration://). اضغط Ctrl+V للصق لقطة QR."
+  },
+  "qrFromTabBtn": {
+    "message": "QR من التبويب"
+  },
+  "qrFromImgBtn": {
+    "message": "QR من صورة"
+  },
+  "qrUriPlaceholder": {
+    "message": "أو الصق otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "استيراد روابط 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "استيراد من ملف"
+  },
+  "importFileCardDesc": {
+    "message": "ملفات CSV من Brave/Chrome/Firefox وBitwarden وAegis و2FAS وروابط otpauth."
+  },
+  "chooseFileBtn": {
+    "message": "اختر ملفًا (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "نسخة احتياطية مشفرة (بين المتصفحات)"
+  },
+  "backupCardDesc": {
+    "message": "يحفظ كلمات المرور و2FA وPasskey في ملف مشفر واحد للنقل بين Brave وFirefox."
+  },
+  "exportBackupBtn": {
+    "message": "تنزيل النسخة"
+  },
+  "restoreBackupBtn": {
+    "message": "استعادة"
+  },
+  "securityCardTitle": {
+    "message": "الأمان"
+  },
+  "autoLockLabel": {
+    "message": "القفل التلقائي"
+  },
+  "lock5m": {
+    "message": "بعد 5 دقائق"
+  },
+  "lock15m": {
+    "message": "بعد 15 دقيقة"
+  },
+  "lock30m": {
+    "message": "بعد 30 دقيقة"
+  },
+  "lock60m": {
+    "message": "بعد ساعة واحدة"
+  },
+  "lockNever": {
+    "message": "عند إغلاق المتصفح فقط"
+  },
+  "dangerCardTitle": {
+    "message": "إعادة تعيين الخزنة"
+  },
+  "dangerCardDesc": {
+    "message": "يحذف جميع البيانات المحلية (كلمات المرور و2FA وPasskey) نهائيًا من هذا المتصفح."
+  },
+  "wipeVaultBtn": {
+    "message": "حذف جميع البيانات"
+  },
+  "emptyVault": {
+    "message": "الخزنة فارغة. أضف إدخالًا أو استورد بياناتك من الإعدادات."
+  },
+  "emptyCurrent": {
+    "message": "لا توجد إدخالات لهذا النطاق. افتح «الكل» واضغط 🔗 لربط الموقع."
+  },
+  "emptyPasskey": {
+    "message": "لا توجد مفاتيح Passkey محفوظة بعد."
+  },
+  "emptySearch": {
+    "message": "لا توجد نتائج مطابقة."
+  },
+  "untitled": {
+    "message": "بدون عنوان"
+  },
+  "noLogin": {
+    "message": "بدون اسم مستخدم"
+  },
+  "secSuffix": {
+    "message": "ث"
+  },
+  "errorWord": {
+    "message": "خطأ"
+  },
+  "tipLinkSite": {
+    "message": "ربط {host} والتعبئة"
+  },
+  "tipFillPage": {
+    "message": "تعبئة في الموقع الحالي"
+  },
+  "tipCopyUser": {
+    "message": "نسخ اسم المستخدم"
+  },
+  "tipCopyPass": {
+    "message": "نسخ كلمة المرور"
+  },
+  "tipEdit": {
+    "message": "تعديل"
+  },
+  "tipCopyTotp": {
+    "message": "انقر لنسخ رمز 2FA"
+  },
+  "toastLoginCopied": {
+    "message": "تم نسخ اسم المستخدم"
+  },
+  "toastPassCopied": {
+    "message": "تم نسخ كلمة المرور"
+  },
+  "toastTotpCopied": {
+    "message": "تم نسخ رمز 2FA ({code})"
+  },
+  "toastImportSummary": {
+    "message": "{format}: تمت إضافة {added} وتخطي {skipped} مكرر."
+  },
+  "toastAddedCount": {
+    "message": "تمت إضافة {added} إدخال"
+  },
+  "toastOpenOnSite": {
+    "message": "افتح SovKey بالنقر على أيقونته في الصفحة المطلوبة"
+  },
+  "toastQrNoTotp": {
+    "message": "لم يتم العثور على مفتاح 2FA في رمز QR"
+  },
+  "toastQrLoaded": {
+    "message": "تمت قراءة مفتاح 2FA من QR"
+  },
+  "toastFilled": {
+    "message": "تمت تعبئة البيانات في الصفحة"
+  },
+  "toastNoFields": {
+    "message": "لم يتم العثور على حقول تسجيل الدخول أو 2FA"
+  },
+  "toastReloadPage": {
+    "message": "أعد تحميل الصفحة (F5) وحاول مجددًا"
+  },
+  "toastLinkedSite": {
+    "message": "تم ربط {host} بالإدخال"
+  },
+  "toastImportErr": {
+    "message": "خطأ في الاستيراد: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "ليست نسخة SovKey احتياطية صالحة"
+  },
+  "confirmRestoreBackup": {
+    "message": "استبدال الخزنة الحالية بهذه النسخة؟ ستحتاج إلى كلمة المرور الرئيسية للنسخة."
+  },
+  "toastBackupLoaded": {
+    "message": "تم تحميل النسخة. أدخل كلمة المرور الرئيسية."
+  },
+  "toastVaultEmpty": {
+    "message": "الخزنة فارغة"
+  },
+  "toastBackupDownloaded": {
+    "message": "تم تنزيل النسخة المشفرة"
+  },
+  "toastMin8Chars": {
+    "message": "8 أحرف على الأقل"
+  },
+  "toastPassMismatch": {
+    "message": "كلمتا المرور غير متطابقتين"
+  },
+  "toastVaultCreated": {
+    "message": "تم إنشاء الخزنة"
+  },
+  "toastWrongPass": {
+    "message": "كلمة المرور الرئيسية غير صحيحة"
+  },
+  "toastVaultOpened": {
+    "message": "تم فتح الخزنة!"
+  },
+  "toastBioOpened": {
+    "message": "تم الفتح بالبصمة"
+  },
+  "toastBioLinked": {
+    "message": "تم تفعيل البصمة (Windows Hello)"
+  },
+  "toastBioDisabled": {
+    "message": "تم تعطيل الدخول بالبصمة"
+  },
+  "toastLocked": {
+    "message": "تم قفل الخزنة"
+  },
+  "toastDomainAdded": {
+    "message": "تمت إضافة النطاق {host}"
+  },
+  "toastDomainExists": {
+    "message": "هذا الموقع موجود بالفعل في القائمة"
+  },
+  "toastPassGenerated": {
+    "message": "تم توليد كلمة مرور قوية"
+  },
+  "toastInvalidTotp": {
+    "message": "تنسيق مفتاح 2FA غير صالح (Base32 أو otpauth://)"
+  },
+  "toastSaved": {
+    "message": "تم حفظ الإدخال"
+  },
+  "confirmDeleteItem": {
+    "message": "حذف هذا الإدخال (بما في ذلك 2FA وPasskey)؟"
+  },
+  "toastDeleted": {
+    "message": "تم حذف الإدخال"
+  },
+  "confirmDeletePasskey": {
+    "message": "حذف Passkey للنطاق {rpId}؟ قد تفقد الوصول إذا لم تتوفر طريقة أخرى."
+  },
+  "toastPasteOtpUri": {
+    "message": "الصق رابط otpauth:// أو otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "تم حفظ الإعداد"
+  },
+  "confirmWipeVault": {
+    "message": "حذف جميع كلمات المرور و2FA وPasskey نهائيًا؟"
+  },
+  "toastWiped": {
+    "message": "تم مسح الخزنة"
+  },
+  "bioErrCancelled": {
+    "message": "تم إلغاء الدخول بالبصمة أو انتهت المهلة"
+  },
+  "bioErrFirefox": {
+    "message": "حظر Firefox ميزة WebAuthn: حدّث Firefox 150+ وفعّل الأذونات في about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "حظر المتصفح WebAuthn في صفحة الإضافة"
+  },
+  "bioErrNoPrf": {
+    "message": "مفتاح PRF غير مدعوم في هذا الإصدار من Windows أو المتصفح"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / قارئ البصمة غير متاح"
+  },
+  "bioErrDecrypt": {
+    "message": "فشل فك التشفير. افتح بكلمة المرور الرئيسية وأعد ربط البصمة."
+  },
+  "qrErrNotFound": {
+    "message": "لم يتم العثور على رمز QR في الصورة"
+  },
+  "impErrBadFile": {
+    "message": "ملف استيراد فارغ أو غير مدعوم"
+  },
+  "widgetPassword": {
+    "message": "كلمة المرور"
+  },
+  "widgetLockedInfo": {
+    "message": "الخزنة مقفلة. انقر على أيقونة SovKey في شريط المتصفح."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey مقفل. افتحه من شريط الأدوات ثم اضغط متابعة."
+  },
+  "pkSite": {
+    "message": "الموقع"
+  },
+  "pkDomain": {
+    "message": "النطاق"
+  },
+  "pkAccount": {
+    "message": "الحساب"
+  },
+  "pkUnnamed": {
+    "message": "بدون اسم"
+  },
+  "pkContinueUnlocked": {
+    "message": "تم الفتح — متابعة"
+  },
+  "pkCancel": {
+    "message": "إلغاء"
+  },
+  "pkSavePrompt": {
+    "message": "حفظ Passkey في SovKey؟"
+  },
+  "pkCreateTitle": {
+    "message": "إنشاء Passkey في SovKey؟"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "يوجد بالفعل Passkey لهذا الحساب في SovKey. يمكنك استخدام Windows Hello أو إنشاء مفتاح آخر."
+  },
+  "pkWhereToSave": {
+    "message": "مكان حفظ المفتاح"
+  },
+  "pkAttachTo": {
+    "message": "إرفاق بـ: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ إنشاء إدخال جديد"
+  },
+  "pkSaveBtn": {
+    "message": "حفظ Passkey في SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "الدخول باستخدام Passkey من SovKey؟"
+  },
+  "pkConfirmTitle": {
+    "message": "تأكيد الدخول / الإجراء (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "تأكيد"
+  },
+  "cmdAutofillDesc": {
+    "message": "تعبئة بيانات الدخول أو 2FA تلقائيًا في الصفحة الحالية"
+  },
+  "typeLogin": {
+    "message": "تسجيل دخول"
+  },
+  "typeNote": {
+    "message": "ملاحظة آمنة"
+  },
+  "noteTag": {
+    "message": "ملاحظة"
+  },
+  "tipFavorite": {
+    "message": "تثبيت في المفضلة"
+  },
+  "tipCopyNote": {
+    "message": "نسخ الملاحظة"
+  },
+  "toastNoteCopied": {
+    "message": "تم نسخ الملاحظة"
+  },
+  "toastClipboardCleared": {
+    "message": "تم مسح الحافظة"
+  },
+  "toastFavAdded": {
+    "message": "تمت الإضافة للمفضلة"
+  },
+  "toastFavRemoved": {
+    "message": "تمت الإزالة من المفضلة"
+  },
+  "genOptionsTitle": {
+    "message": "إعدادات المولّد"
+  },
+  "genModePassword": {
+    "message": "كلمة مرور"
+  },
+  "genModePassphrase": {
+    "message": "عبارة مرور"
+  },
+  "genLength": {
+    "message": "الطول"
+  },
+  "genWords": {
+    "message": "الكلمات"
+  },
+  "genSeparator": {
+    "message": "الفاصل"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "بدون 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "أحرف كبيرة"
+  },
+  "genAddNumber": {
+    "message": "رقم"
+  },
+  "genHistoryTitle": {
+    "message": "تم توليدها مؤخرًا (الجلسة)"
+  },
+  "genHistoryEmpty": {
+    "message": "لا يوجد سجل بعد"
+  },
+  "genUseBtn": {
+    "message": "استخدام"
+  },
+  "strengthWeak": {
+    "message": "ضعيفة"
+  },
+  "strengthFair": {
+    "message": "متوسطة"
+  },
+  "strengthGood": {
+    "message": "جيدة"
+  },
+  "strengthStrong": {
+    "message": "قوية"
+  },
+  "optPromptSave": {
+    "message": "اقتراح حفظ أو تحديث كلمات المرور الجديدة"
+  },
+  "hotkeyHint": {
+    "message": "الاختصار: Ctrl+Shift+L يعبئ البيانات في الصفحة النشطة."
+  },
+  "clipboardClearLabel": {
+    "message": "مسح الحافظة تلقائيًا"
+  },
+  "clipOff": {
+    "message": "إيقاف"
+  },
+  "clip15s": {
+    "message": "بعد 15 ثانية"
+  },
+  "clip30s": {
+    "message": "بعد 30 ثانية"
+  },
+  "clip60s": {
+    "message": "بعد 60 ثانية"
+  },
+  "changeMasterBtn": {
+    "message": "تغيير كلمة المرور الرئيسية"
+  },
+  "currentPassLabel": {
+    "message": "كلمة المرور الرئيسية الحالية"
+  },
+  "newPassLabel": {
+    "message": "كلمة المرور الرئيسية الجديدة (8 أحرف على الأقل)"
+  },
+  "confirmNewPassLabel": {
+    "message": "أعد كتابة كلمة المرور الجديدة"
+  },
+  "saveNewMasterBtn": {
+    "message": "تحديث كلمة المرور الرئيسية"
+  },
+  "toastMasterChanged": {
+    "message": "تم تحديث كلمة المرور الرئيسية!"
+  },
+  "toastMasterChangedBio": {
+    "message": "تم التحديث. يرجى إعادة ربط Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "كلمة المرور الرئيسية الحالية غير صحيحة"
+  },
+  "healthCardTitle": {
+    "message": "فحص كلمات المرور (دون إنترنت)"
+  },
+  "healthAllGood": {
+    "message": "جميع كلمات المرور قوية وفريدة!"
+  },
+  "healthSummary": {
+    "message": "ضعيفة: {weak} • مكررة: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "ضعيفة"
+  },
+  "healthReusedTag": {
+    "message": "مكررة ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "لا توجد كلمات مرور محفوظة للفحص."
+  },
+  "trashCardTitle": {
+    "message": "سلة المحذوفات (30 يومًا)"
+  },
+  "trashCardDesc": {
+    "message": "تُحفظ الإدخالات المحذوفة لمدة 30 يومًا قبل حذفها نهائيًا."
+  },
+  "openTrashBtn": {
+    "message": "فتح السلة ({count})"
+  },
+  "trashTitle": {
+    "message": "سلة المحذوفات"
+  },
+  "emptyTrashBtn": {
+    "message": "إفراغ"
+  },
+  "trashEmpty": {
+    "message": "سلة المحذوفات فارغة."
+  },
+  "trashDaysLeft": {
+    "message": "متبقي {days} يوم"
+  },
+  "restoreBtn": {
+    "message": "استعادة"
+  },
+  "deleteForeverBtn": {
+    "message": "حذف نهائي"
+  },
+  "toastMovedToTrash": {
+    "message": "نُقل إلى السلة (30 يومًا)"
+  },
+  "toastRestored": {
+    "message": "تمت استعادة الإدخال"
+  },
+  "confirmDeleteForever": {
+    "message": "حذف هذا الإدخال نهائيًا؟ لا يمكن التراجع."
+  },
+  "confirmEmptyTrash": {
+    "message": "حذف جميع الإدخالات في السلة نهائيًا؟"
+  },
+  "toastTrashEmptied": {
+    "message": "تم إفراغ السلة"
+  },
+  "plainExportTitle": {
+    "message": "تصدير غير مشفر (للنقل)"
+  },
+  "plainExportWarn": {
+    "message": "تحذير: ملف CSV/JSON غير مشفر! احذفه فور الانتهاء."
+  },
+  "exportCsvBtn": {
+    "message": "تصدير CSV"
+  },
+  "exportJsonBtn": {
+    "message": "تصدير JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "أكد كلمة المرور الرئيسية للتصدير"
+  },
+  "toastPlainExported": {
+    "message": "تم التصدير ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "حفظ بيانات الدخول في SovKey؟"
+  },
+  "saveBarUpdateTitle": {
+    "message": "تحديث كلمة المرور في SovKey؟"
+  },
+  "saveBarSaveBtn": {
+    "message": "حفظ"
+  },
+  "saveBarUpdateBtn": {
+    "message": "تحديث"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "كجديد"
+  },
+  "saveBarDismissBtn": {
+    "message": "ليس الآن"
+  },
+  "saveBarSavedMsg": {
+    "message": "تم الحفظ في SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey مقفل. انقر على الأيقونة في شريط الأدوات."
+  },
+  "pageToastNoMatch": {
+    "message": "لا توجد بيانات محفوظة لهذا الموقع."
+  },
+  "pageToastFilled": {
+    "message": "تمت التعبئة عبر SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "مطابقة الرابط"
+  },
+  "matchBase": {
+    "message": "النطاق الأساسي (افتراضي)"
+  },
+  "matchHost": {
+    "message": "المضيف المطابق تمامًا"
+  },
+  "matchOrigin": {
+    "message": "المضيف والمنفذ تمامًا"
+  },
+  "matchNever": {
+    "message": "عدم التعبئة تلقائيًا أبدًا"
+  },
+  "passHistoryTitle": {
+    "message": "سجل كلمات المرور ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "لا توجد كلمات مرور سابقة"
+  },
+  "toastOldPassCopied": {
+    "message": "تم نسخ كلمة المرور السابقة"
+  },
+  "toastOldPassRestored": {
+    "message": "تمت استعادة كلمة المرور السابقة"
+  },
+  "customFieldsTitle": {
+    "message": "حقول مخصصة"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ إضافة حقل"
+  },
+  "customFieldNamePh": {
+    "message": "الاسم (مثل PIN، UID)"
+  },
+  "customFieldValPh": {
+    "message": "القيمة"
+  },
+  "customFieldHiddenTip": {
+    "message": "إخفاء القيمة"
+  },
+  "toastFieldCopied": {
+    "message": "تم نسخ {name}"
+  },
+  "ctxFill": {
+    "message": "SovKey: تعبئة الدخول / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: توليد وإدراج كلمة مرور قوية"
+  },
+  "pageToastPassGen": {
+    "message": "تم إدراج ونسخ كلمة مرور قوية"
+  },
+  "hibpCheckBtn": {
+    "message": "فحص تسريبات البيانات (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "جارٍ الفحص بأمان (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "يُرسل فقط أول 5 أحرف من تجزئة SHA-1 — كلمات مرورك لا تغادر جهازك أبدًا."
+  },
+  "hibpAllClean": {
+    "message": "لم يتم العثور على كلمات مرور مسرّبة!"
+  },
+  "hibpFoundCount": {
+    "message": "كلمات مرور مسرّبة: {count}"
+  },
+  "hibpError": {
+    "message": "تعذر الاتصال بخدمة HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "مسرّبة"
+  },
+  "aliasCardTitle": {
+    "message": "عناوين بريد بديلة (اختياري)"
+  },
+  "aliasCardDesc": {
+    "message": "أنشئ بريدًا مقنّعًا بنقرة واحدة باستخدام مفتاح API لـ SimpleLogin أو Addy.io (مشفر داخل الخزنة)."
+  },
+  "aliasProviderLabel": {
+    "message": "المزود"
+  },
+  "aliasOff": {
+    "message": "إيقاف"
+  },
+  "aliasApiKeyLabel": {
+    "message": "مفتاح API"
+  },
+  "aliasApiKeyPh": {
+    "message": "الصق مفتاح API هنا"
+  },
+  "aliasSaveBtn": {
+    "message": "حفظ إعدادات البديل"
+  },
+  "aliasGenBtn": {
+    "message": "+ بديل"
+  },
+  "toastAliasSaved": {
+    "message": "تم حفظ إعدادات البديل"
+  },
+  "toastAliasCreated": {
+    "message": "تم إنشاء بريد بديل"
+  },
+  "toastAliasErr": {
+    "message": "خطأ البديل: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "عام"
+  },
+  "settingsTabSecurity": {
+    "message": "الأمان"
+  },
+  "settingsTabData": {
+    "message": "البيانات"
+  },
+  "optWideLayout": {
+    "message": "نافذة واسعة بعمودين (مثل Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "تحميل أيقونات المواقع (يرسل النطاق إلى DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "تكرار"
+  },
+  "toastDuplicated": {
+    "message": "تم تكرار الإدخال"
+  },
+  "copySuffix": {
+    "message": "(نسخة)"
+  },
+  "detailSelectPrompt": {
+    "message": "اختر إدخالًا لعرض التفاصيل"
+  },
+  "openUrlTip": {
+    "message": "فتح الموقع"
+  },
+  "updatedLabel": {
+    "message": "التحديث:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "تعبئة"
+  },
+  "copyBtn": {
+    "message": "نسخ"
+  },
+  "copiedShort": {
+    "message": "تم النسخ"
+  },
+  "cmdLockDesc": {
+    "message": "قفل SovKey فورًا"
+  },
+  "optLockOnSystemLock": {
+    "message": "قفل الخزنة عند قفل Windows / الجهاز"
+  },
+  "hotkeyHintV17": {
+    "message": "الاختصارات: Ctrl+Shift+L تعبئة • Ctrl+Shift+K قفل."
+  },
+  "unlockCooldownMsg": {
+    "message": "محاولات كثيرة جدًا. انتظر {sec} ث..."
+  },
+  "backupReminderText": {
+    "message": "يُنصح بالنسخ الاحتياطي: لم تحفظ نسخة مشفرة مؤخرًا."
+  },
+  "emergencySheetBtn": {
+    "message": "ورقة الاسترداد الطارئ (طباعة/PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — ورقة الاسترداد الطارئ"
+  },
+  "emergencySheetSubtitle": {
+    "message": "اطبع هذه الورقة واملأها يدويًا واحفظها في مكان آمن."
+  },
+  "emergencyPrintBtn": {
+    "message": "طباعة / حفظ PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "كلمة المرور الرئيسية (أو تلميح):"
+  },
+  "emergencyFieldBackup": {
+    "message": "مكان حفظ النسخ المشفرة (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "رابط WebDAV واسم المستخدم (إن وجد):"
+  },
+  "emergencyFieldDate": {
+    "message": "التاريخ:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "كيفية الاستعادة على جهاز جديد:"
+  },
+  "emergencyStep1": {
+    "message": "1. ثبّت SovKey في Brave أو Chrome أو Firefox (PC/Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. اختر 'استعادة من نسخة' أو اربط WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. افتح الخزنة بكلمة المرور الرئيسية أعلاه."
+  },
+  "syncTabTitle": {
+    "message": "مزامنة"
+  },
+  "syncCardTitle": {
+    "message": "المزامنة السحابية"
+  },
+  "syncCardDesc": {
+    "message": "تزامن ملفًا واحدًا مشفرًا بـ AES-256-GCM (sovkey-vault.skdb) عبر GitHub Gist سري مجاني أو خادم WebDAV الخاص بك."
+  },
+  "syncPresetLabel": {
+    "message": "الخدمة"
+  },
+  "syncPresetOff": {
+    "message": "إيقاف"
+  },
+  "syncPresetCustom": {
+    "message": "رابط WebDAV مخصص"
+  },
+  "syncUrlLabel": {
+    "message": "رابط ملف WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "اسم المستخدم"
+  },
+  "syncPassLabel": {
+    "message": "كلمة مرور التطبيق"
+  },
+  "syncAutoLabel": {
+    "message": "مزامنة تلقائية بعد التغييرات"
+  },
+  "syncSaveBtn": {
+    "message": "حفظ إعدادات المزامنة"
+  },
+  "syncNowBtn": {
+    "message": "مزامنة الآن"
+  },
+  "syncRemotePassPh": {
+    "message": "كلمة المرور الرئيسية البعيدة (عند الحاجة)"
+  },
+  "syncStatusNever": {
+    "message": "لم تتم المزامنة بعد"
+  },
+  "syncStatusOk": {
+    "message": "آخر مزامنة: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "جارٍ المزامنة..."
+  },
+  "syncNeedMasterPass": {
+    "message": "أدخل كلمة المرور الرئيسية أدناه للدمج الأول مع السحابة (مرة واحدة)."
+  },
+  "toastSyncSaved": {
+    "message": "تم حفظ إعدادات المزامنة"
+  },
+  "toastSyncSuccess": {
+    "message": "تمت المزامنة! +{added} جديد، {updated} محدث."
+  },
+  "toastSyncErr": {
+    "message": "خطأ المزامنة: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "نقل مباشر بين الأجهزة (بدون سحابة / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "انقل وادمج خزنتك المشفرة مباشرة عبر QR أو ملف محلي — دون أي خوادم سحابية."
+  },
+  "p2pSendBtn": {
+    "message": "إرسال عبر QR / رمز"
+  },
+  "p2pReceiveBtn": {
+    "message": "استلام ودمج"
+  },
+  "mergeFileBtn": {
+    "message": "دمج ذكي من ملف (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "إرسال الخزنة المشفرة"
+  },
+  "p2pSendHint": {
+    "message": "امسح رموز QR على هاتفك (Firefox Android) أو انسخ رمز النقل."
+  },
+  "p2pFrameLabel": {
+    "message": "الجزء {cur} من {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "إيقاف مؤقت"
+  },
+  "p2pPlayBtn": {
+    "message": "تشغيل"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "نسخ رمز النقل"
+  },
+  "toastTransferCodeCopied": {
+    "message": "تم نسخ رمز النقل المشفر"
+  },
+  "p2pReceiveTitle": {
+    "message": "استلام ودمج الخزنة"
+  },
+  "p2pCameraBtn": {
+    "message": "مسح بالكاميرا"
+  },
+  "p2pStopCameraBtn": {
+    "message": "إيقاف الكاميرا"
+  },
+  "p2pScanTabBtn": {
+    "message": "مسح من التبويب"
+  },
+  "p2pProgress": {
+    "message": "تم استلام {got} من {total} أجزاء"
+  },
+  "p2pPastePh": {
+    "message": "أو الصق رمز VK1:... هنا"
+  },
+  "p2pMasterPassPh": {
+    "message": "كلمة المرور الرئيسية الواردة (عند الحاجة)"
+  },
+  "p2pApplyBtn": {
+    "message": "دمج في الخزنة"
+  },
+  "toastMergeDone": {
+    "message": "تم الدمج! +{added} جديد، {updated} محدث."
+  },
+  "toastCameraErr": {
+    "message": "الكاميرا غير متاحة أو تم رفض الإذن"
+  },
+  "toastInvalidTransfer": {
+    "message": "بيانات نقل غير صالحة أو غير مكتملة"
+  },
+  "ssoProviderLabel": {
+    "message": "طريقة الدخول"
+  },
+  "ssoNone": {
+    "message": "كلمة مرور / عادي"
+  },
+  "ssoWallet": {
+    "message": "محفظة Web3"
+  },
+  "ssoSignInWith": {
+    "message": "الدخول عبر {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "الدخول عبر {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "استخدم زر {provider} في هذه الصفحة"
+  },
+  "ssoSaveBarTitle": {
+    "message": "تذكّر الدخول عبر {provider}؟"
+  },
+  "ssoHighlightBtn": {
+    "message": "إظهار الزر"
+  },
+  "healthSharedWith": {
+    "message": "نفس كلمة المرور مع: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "الوسوم (مفصولة بفاصلة)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "عملات، بريد، بنوك..."
+  },
+  "emptyTagFilter": {
+    "message": "لا توجد عناصر بهذا الوسم."
+  },
+  "optHideTotp": {
+    "message": "إخفاء رموز 2FA بنقاط حتى النقر (وضع الخصوصية)"
+  },
+  "tipRevealTotp": {
+    "message": "انقر لإظهار رمز 2FA"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • انقر للإظهار"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "تم نسخ رمز 2FA (مخفي)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (مجاني وموصى به)"
+  },
+  "syncGistIdLabel": {
+    "message": "معرّف Gist (اختياري — يُنشأ تلقائيًا)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "اتركه فارغًا للبحث أو الإنشاء تلقائيًا"
+  },
+  "syncGistTokenLabel": {
+    "message": "رمز GitHub (صلاحية gist فقط)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "إنشاء رمز GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "مجاني 100% ومشفر (AES-256-GCM). أنشئ رمزًا كلاسيكيًا بصلاحية 'gist' فقط والصقه أدناه."
+  },
+  "optCompactCards": {
+    "message": "بطاقات قائمة مدمجة"
+  },
+  "shortcutsCardTitle": {
+    "message": "اختصارات لوحة المفاتيح"
+  },
+  "shortcutsCardDesc": {
+    "message": "تعمل مع أي تخطيط لوحة مفاتيح داخل النافذة والعرض السريع."
+  },
+  "kbdSearchDesc": {
+    "message": "التركيز على البحث"
+  },
+  "kbdNavDesc": {
+    "message": "تحديد عنصر"
+  },
+  "kbdOpenDesc": {
+    "message": "فتح أو تعبئة المحدد"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "نسخ اسم المستخدم"
+  },
+  "kbdCopyPassDesc": {
+    "message": "نسخ كلمة المرور"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "نسخ رمز 2FA"
+  },
+  "kbdNewEntryDesc": {
+    "message": "إضافة عنصر جديد"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "تعبئة الصفحة النشطة (عام)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "قفل الخزنة (عام)"
+  },
+  "setupGistBtn": {
+    "message": "تسجيل الدخول عبر GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "ربط GitHub Gist موجود"
+  },
+  "setupGistTokenPh": {
+    "message": "رمز GitHub (ghp_...) أو رمز الربط SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "تنزيل وفتح القفل"
+  },
+  "setupGistCancelBtn": {
+    "message": "رجوع"
+  },
+  "setupGistLoading": {
+    "message": "جارٍ تنزيل الخزنة المشفرة من GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "ربط جهاز ثانٍ (QR / رمز)"
+  },
+  "pairDeviceTitle": {
+    "message": "ربط جهاز ثانٍ عبر GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "امسح رمز QR أو انسخ الرمز على هاتفك أو متصفح آخر. يحتوي فقط على رمز gist (بدون كلمة المرور الرئيسية)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "نسخ رمز الربط"
+  },
+  "pairCloseBtn": {
+    "message": "إغلاق"
+  },
+  "toastPairCodeCopied": {
+    "message": "تم نسخ رمز الربط (احفظه سرًا!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "تم تطبيق الرمز! أدخل كلمة المرور الرئيسية أو قم بالمزامنة."
+  },
+  "toastSaltAligned": {
+    "message": "تم توحيد مفاتيح المزامنة!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "تم توحيد المفاتيح! أعد ربط البصمة في الأمان."
+  },
+  "healthAuditBtnTitle": {
+    "message": "صحة كلمات المرور"
+  },
+  "sortBtnTitle": {
+    "message": "الترتيب"
+  },
+  "sortRecent": {
+    "message": "الأحدث"
+  },
+  "sortName": {
+    "message": "أ–ي"
+  },
+  "sortUpdated": {
+    "message": "المعدّلة"
+  },
+  "optFavoritesStrip": {
+    "message": "شريط المفضلة أسفل البحث"
+  },
+  "kdfLabel": {
+    "message": "التشفير (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "الترقية إلى Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "يعيد تشفير الخزنة بـ Argon2id (64 ميجابايت، 3 دورات) لحماية أقوى ضد هجمات GPU."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "ترقية الآن"
+  },
+  "toastKdfUpgraded": {
+    "message": "تمت ترقية الخزنة إلى Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "تمت الترقية إلى Argon2id (v2)! يرجى إعادة ربط البصمة."
+  },
+  "tabCards": {
+    "message": "البطاقات"
+  },
+  "typeCard": {
+    "message": "بطاقة"
+  },
+  "cardTag": {
+    "message": "بطاقة"
+  },
+  "otpTypeLabel": {
+    "message": "نوع 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "العدّاد"
+  },
+  "hotpNextBtn": {
+    "message": "التالي ↻"
+  },
+  "toastHotpNext": {
+    "message": "تم تحديث عدّاد HOTP (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "اسم حامل البطاقة"
+  },
+  "cardNumberLabel": {
+    "message": "رقم البطاقة"
+  },
+  "cardExpiryLabel": {
+    "message": "تاريخ الانتهاء"
+  },
+  "cardExpMonthLabel": {
+    "message": "الشهر (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "السنة (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (اختياري)"
+  },
+  "fillCardBtn": {
+    "message": "تعبئة البطاقة في الموقع"
+  },
+  "toastCardFilled": {
+    "message": "تمت تعبئة بيانات البطاقة"
+  },
+  "toastNoCardFields": {
+    "message": "لم يتم العثور على حقول بطاقة دفع في هذه الصفحة"
+  },
+  "toastCardNumCopied": {
+    "message": "تم نسخ رقم البطاقة"
+  },
+  "toastCardHolderCopied": {
+    "message": "تم نسخ اسم الحامل"
+  },
+  "toastCardExpCopied": {
+    "message": "تم نسخ تاريخ الانتهاء"
+  },
+  "toastCardCvvCopied": {
+    "message": "تم نسخ CVV"
+  },
+  "toastCardPinCopied": {
+    "message": "تم نسخ PIN"
+  },
+  "attachmentsTitle": {
+    "message": "مرفقات مشفرة (بحد أقصى 1 ميجابايت)"
+  },
+  "attachFileBtn": {
+    "message": "+ إرفاق ملف"
+  },
+  "attachmentSingleLabel": {
+    "message": "ملف"
+  },
+  "downloadAttachmentBtn": {
+    "message": "تنزيل الملف بعد فك التشفير"
+  },
+  "storageCardTitle": {
+    "message": "مساحة المرفقات المشفرة"
+  },
+  "storageUsageSummary": {
+    "message": "{count} ملفات · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "تم الإرفاق: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "تم فك التشفير وتنزيل الملف"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "حجم الملف يتجاوز حد 1 ميجابايت"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "تم تجاوز الحد الإجمالي للمرفقات (5 ميجابايت)"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "تم استبعاد المرفقات ({count}) من QR — زامن عبر Gist/WebDAV أو نسخة احتياطية"
+  },
+  "tabIdentity": {
+    "message": "الهوية"
+  },
+  "typeIdentity": {
+    "message": "هوية"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "الاسم الكامل"
+  },
+  "idEmailLabel": {
+    "message": "البريد الإلكتروني"
+  },
+  "idPhoneLabel": {
+    "message": "الهاتف"
+  },
+  "idCompanyLabel": {
+    "message": "الشركة"
+  },
+  "idAddressLabel": {
+    "message": "العنوان"
+  },
+  "idCityLabel": {
+    "message": "المدينة"
+  },
+  "idPostalLabel": {
+    "message": "الرمز البريدي"
+  },
+  "idCountryLabel": {
+    "message": "الدولة"
+  },
+  "idNumberLabel": {
+    "message": "رقم الهوية / الجواز"
+  },
+  "fillIdentityBtn": {
+    "message": "تعبئة الهوية في الموقع"
+  },
+  "toastIdentityFilled": {
+    "message": "تمت تعبئة بيانات الهوية"
+  },
+  "toastNoIdentityFields": {
+    "message": "لم يتم العثور على حقول هوية أو عنوان في الصفحة"
+  },
+  "toastIdFieldCopied": {
+    "message": "تم نسخ {label}"
+  },
+  "verifyBackupBtn": {
+    "message": "فحص النسخة الاحتياطية"
+  },
+  "verifyBackupTitle": {
+    "message": "فحص النسخة الاحتياطية (للقراءة فقط)"
+  },
+  "verifyBackupDesc": {
+    "message": "يختبر فك تشفير ملف .skdb/.vkdb في الذاكرة دون تعديل خزنتك الحالية."
+  },
+  "verifyBackupRunBtn": {
+    "message": "فحص الملف"
+  },
+  "verifyBackupOk": {
+    "message": "النسخة سليمة · {kdf} · {total} عناصر ({logins} دخول، {cards} بطاقات، {identities} هوية، {notes} ملاحظات) · {attachments} ملفات"
+  },
+  "verifyBackupBadPass": {
+    "message": "كلمة المرور الرئيسية غير صحيحة لهذه النسخة"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "الملف ليس نسخة احتياطية صالحة من SovKey (.skdb / .vkdb)"
+  }
+}

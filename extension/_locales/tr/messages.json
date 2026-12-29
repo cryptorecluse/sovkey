@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Şifreler, 2FA ve Passkey"
+  },
+  "extDescription": {
+    "message": "Otomatik doldurma, QR tarayıcı ve Windows Hello destekli yerel şifreli parola, 2FA (TOTP) ve Passkey (WebAuthn) yöneticisi."
+  },
+  "setupTitle": {
+    "message": "Kasa oluştur"
+  },
+  "setupSubtitle": {
+    "message": "Ana parolanız verileri yerel olarak şifreler (AES-256-GCM). Kaybedilirse kurtarılamaz."
+  },
+  "masterPassLabel": {
+    "message": "Ana parola (en az 8 karakter)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Güçlü bir parola oluşturun"
+  },
+  "confirmPassLabel": {
+    "message": "Ana parolayı tekrarlayın"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Parolayı tekrarlayın"
+  },
+  "createAndOpen": {
+    "message": "Oluştur ve aç"
+  },
+  "orDivider": {
+    "message": "veya"
+  },
+  "restoreFromBackup": {
+    "message": "Yedekten geri yükle (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey kilitli"
+  },
+  "unlockSubtitle": {
+    "message": "Ana parolanızı girin veya parmak izinizi kullanın."
+  },
+  "masterPassShort": {
+    "message": "Ana parola"
+  },
+  "enterMasterPass": {
+    "message": "Ana parolayı girin"
+  },
+  "unlockBtn": {
+    "message": "Kilidi aç"
+  },
+  "unlockBioBtn": {
+    "message": "Parmak iziyle giriş (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Yeni sekmede aç"
+  },
+  "settingsTitle": {
+    "message": "Ayarlar, parmak izi, içe aktarma ve yedek"
+  },
+  "lockTitle": {
+    "message": "Kasayı kilitle"
+  },
+  "addBtn": {
+    "message": "+ Ekle"
+  },
+  "searchPlaceholder": {
+    "message": "Site, ad veya kullanıcı ara..."
+  },
+  "tabAll": {
+    "message": "Tümü"
+  },
+  "tabSite": {
+    "message": "Site"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Geri"
+  },
+  "newItemTitle": {
+    "message": "Yeni kayıt"
+  },
+  "editItemTitle": {
+    "message": "Kaydı düzenle"
+  },
+  "deleteBtn": {
+    "message": "Sil"
+  },
+  "fieldName": {
+    "message": "Ad"
+  },
+  "fieldNamePlaceholder": {
+    "message": "örn. Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Alan adları / URL'ler (satır başına bir)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Mevcut site"
+  },
+  "fieldUsername": {
+    "message": "Kullanıcı adı / E-posta"
+  },
+  "fieldPassword": {
+    "message": "Parola"
+  },
+  "showBtn": {
+    "message": "Göster"
+  },
+  "hideBtn": {
+    "message": "Gizle"
+  },
+  "generateBtn": {
+    "message": "Oluştur"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Hesap parolası"
+  },
+  "fieldTotp": {
+    "message": "2FA Gizli Anahtarı (Base32 veya QR)"
+  },
+  "scanScreenBtn": {
+    "message": "Ekrandan"
+  },
+  "scanImageBtn": {
+    "message": "Görselden"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Anahtar, otpauth:// veya QR yapıştırın (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "2FA önizleme:"
+  },
+  "attachedPasskeys": {
+    "message": "Bağlı Passkey'ler"
+  },
+  "fieldNotes": {
+    "message": "Notlar"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Yedek kodlar veya not"
+  },
+  "saveItemBtn": {
+    "message": "Kaydet"
+  },
+  "settingsHeader": {
+    "message": "Ayarlar ve içe aktarma"
+  },
+  "popupFileNotice": {
+    "message": "Firefox'ta dosya seçmek veya Windows Hello kurmak için bu sayfayı yeni sekmede açın. QR ekran görüntülerini burada Ctrl+V ile yapıştırabilirsiniz."
+  },
+  "openSettingsTabBtn": {
+    "message": "Yeni sekmede aç"
+  },
+  "appearanceCardTitle": {
+    "message": "Görünüm ve dil"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeAuto": {
+    "message": "Sistem (Otomatik)"
+  },
+  "themeDark": {
+    "message": "Koyu"
+  },
+  "themeLight": {
+    "message": "Açık"
+  },
+  "languageLabel": {
+    "message": "Dil"
+  },
+  "languageAuto": {
+    "message": "Otomatik (Tarayıcı)"
+  },
+  "bioCardTitle": {
+    "message": "Parmak izi (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Windows Hello desteği kontrol ediliyor..."
+  },
+  "bioEnabledDesc": {
+    "message": "Parmak iziyle giriş etkin. Yedekler için ana parolanız gereklidir."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello kullanılabilir. Şifresiz açmak için parmak izinizi bağlayın."
+  },
+  "bioUnavailableDesc": {
+    "message": "Bu tarayıcıda Windows Hello algılanmadı. Ana parolanızı kullanın."
+  },
+  "bioEnableBtn": {
+    "message": "Parmak izini etkinleştir"
+  },
+  "bioRelinkBtn": {
+    "message": "Yeniden bağla"
+  },
+  "bioUnavailableBtn": {
+    "message": "Kullanılamıyor"
+  },
+  "bioDisableBtn": {
+    "message": "Devre dışı bırak"
+  },
+  "autofillCardTitle": {
+    "message": "Otomatik doldurma ve Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Kullanıcı adı ve parolayı otomatik doldur"
+  },
+  "optAutofillTotp": {
+    "message": "2FA kodunu otomatik doldur (borsalar için kapalı tutun — 2FA düğmesini kullanın)"
+  },
+  "optInlineWidget": {
+    "message": "Giriş alanlarında SovKey düğmesini göster"
+  },
+  "optEquivDomains": {
+    "message": "Resmi aynaları ve bölgesel alan adlarını eşleştir"
+  },
+  "optEnablePasskeys": {
+    "message": "Passkey kaydet ve kullan (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "Bir sitede Passkey oluştururken SovKey mevcut kayda eklemeyi veya Windows Hello kullanmayı önerir."
+  },
+  "qrCardTitle": {
+    "message": "QR ve Google Authenticator ile 2FA içe aktar"
+  },
+  "qrCardDesc": {
+    "message": "otpauth:// QR kodlarını ve Google Authenticator dışa aktarımını (otpauth-migration://) destekler. Ctrl+V ile QR yapıştırın."
+  },
+  "qrFromTabBtn": {
+    "message": "Sekmeden QR"
+  },
+  "qrFromImgBtn": {
+    "message": "Görselden QR"
+  },
+  "qrUriPlaceholder": {
+    "message": "Veya otpauth-migration://offline?data=... yapıştırın"
+  },
+  "importUriBtn": {
+    "message": "2FA bağlantılarını içe aktar"
+  },
+  "importFileCardTitle": {
+    "message": "Dosyadan içe aktar"
+  },
+  "importFileCardDesc": {
+    "message": "Brave/Chrome/Firefox CSV, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// ve otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Dosya seç (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Şifreli yedek (tarayıcılar arası)"
+  },
+  "backupCardDesc": {
+    "message": "Parola, 2FA ve Passkey'leri Brave ve Firefox arasında aktarmak için tek şifreli dosyaya kaydeder."
+  },
+  "exportBackupBtn": {
+    "message": "Yedeği indir"
+  },
+  "restoreBackupBtn": {
+    "message": "Geri yükle"
+  },
+  "securityCardTitle": {
+    "message": "Güvenlik"
+  },
+  "autoLockLabel": {
+    "message": "Otomatik kilitleme"
+  },
+  "lock5m": {
+    "message": "5 dakika sonra"
+  },
+  "lock15m": {
+    "message": "15 dakika sonra"
+  },
+  "lock30m": {
+    "message": "30 dakika sonra"
+  },
+  "lock60m": {
+    "message": "1 saat sonra"
+  },
+  "lockNever": {
+    "message": "Yalnızca tarayıcı kapanınca"
+  },
+  "dangerCardTitle": {
+    "message": "Kasayı sıfırla"
+  },
+  "dangerCardDesc": {
+    "message": "Bu tarayıcıdaki tüm yerel verileri (parolalar, 2FA ve Passkey) kalıcı olarak siler."
+  },
+  "wipeVaultBtn": {
+    "message": "Tüm verileri sil"
+  },
+  "emptyVault": {
+    "message": "Kasanız boş. Yeni kayıt ekleyin veya Ayarlar'dan içe aktarın."
+  },
+  "emptyCurrent": {
+    "message": "Bu alan adı için kayıt yok. «Tümü» sekmesinden 🔗 simgesine tıklayarak siteyi bağlayın."
+  },
+  "emptyPasskey": {
+    "message": "Kayıtlı Passkey yok. Herhangi bir sitede Passkey oluşturun."
+  },
+  "emptySearch": {
+    "message": "Filtreyle eşleşen kayıt yok."
+  },
+  "untitled": {
+    "message": "Adsız"
+  },
+  "noLogin": {
+    "message": "Kullanıcı yok"
+  },
+  "secSuffix": {
+    "message": "sn"
+  },
+  "errorWord": {
+    "message": "Hata"
+  },
+  "tipLinkSite": {
+    "message": "{host} bağla ve doldur"
+  },
+  "tipFillPage": {
+    "message": "Mevcut sitede doldur"
+  },
+  "tipCopyUser": {
+    "message": "Kullanıcıyı kopyala"
+  },
+  "tipCopyPass": {
+    "message": "Parolayı kopyala"
+  },
+  "tipEdit": {
+    "message": "Düzenle"
+  },
+  "tipCopyTotp": {
+    "message": "2FA kodunu kopyalamak için tıklayın"
+  },
+  "toastLoginCopied": {
+    "message": "Kullanıcı kopyalandı"
+  },
+  "toastPassCopied": {
+    "message": "Parola kopyalandı"
+  },
+  "toastTotpCopied": {
+    "message": "2FA kodu ({code}) kopyalandı"
+  },
+  "toastImportSummary": {
+    "message": "{format}: {added} eklendi, {skipped} yinelenen atlandı."
+  },
+  "toastAddedCount": {
+    "message": "Eklenen kayıt: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Hedef sayfada SovKey simgesine tıklayarak açın"
+  },
+  "toastQrNoTotp": {
+    "message": "QR kodda 2FA anahtarı bulunamadı"
+  },
+  "toastQrLoaded": {
+    "message": "2FA anahtarı QR koddan okundu"
+  },
+  "toastFilled": {
+    "message": "Bilgiler sayfaya dolduruldu"
+  },
+  "toastNoFields": {
+    "message": "Giriş veya 2FA alanı bulunamadı"
+  },
+  "toastReloadPage": {
+    "message": "Sayfayı yenileyin (F5) ve tekrar deneyin"
+  },
+  "toastLinkedSite": {
+    "message": "{host} kayda bağlandı"
+  },
+  "toastImportErr": {
+    "message": "İçe aktarma hatası: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Geçerli bir SovKey yedeği değil"
+  },
+  "confirmRestoreBackup": {
+    "message": "Mevcut kasa bu yedekle değiştirilsin mi? Yedeğin ana parolası gerekecek."
+  },
+  "toastBackupLoaded": {
+    "message": "Yedek yüklendi. Ana parolayı girin."
+  },
+  "toastVaultEmpty": {
+    "message": "Kasa boş"
+  },
+  "toastBackupDownloaded": {
+    "message": "Şifreli yedek indirildi"
+  },
+  "toastMin8Chars": {
+    "message": "En az 8 karakter"
+  },
+  "toastPassMismatch": {
+    "message": "Parolalar eşleşmiyor"
+  },
+  "toastVaultCreated": {
+    "message": "Kasa oluşturuldu"
+  },
+  "toastWrongPass": {
+    "message": "Hatalı ana parola"
+  },
+  "toastVaultOpened": {
+    "message": "Kasa açıldı!"
+  },
+  "toastBioOpened": {
+    "message": "Parmak iziyle açıldı"
+  },
+  "toastBioLinked": {
+    "message": "Parmak izi (Windows Hello) etkinleştirildi"
+  },
+  "toastBioDisabled": {
+    "message": "Parmak izi devre dışı bırakıldı"
+  },
+  "toastLocked": {
+    "message": "Kasa kilitlendi"
+  },
+  "toastDomainAdded": {
+    "message": "{host} alan adı eklendi"
+  },
+  "toastDomainExists": {
+    "message": "Bu site zaten listede"
+  },
+  "toastPassGenerated": {
+    "message": "Güçlü parola oluşturuldu"
+  },
+  "toastInvalidTotp": {
+    "message": "Geçersiz 2FA anahtar biçimi (Base32 veya otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Kayıt kaydedildi"
+  },
+  "confirmDeleteItem": {
+    "message": "Bu kayıt (2FA ve Passkey dahil) silinsin mi?"
+  },
+  "toastDeleted": {
+    "message": "Kayıt silindi"
+  },
+  "confirmDeletePasskey": {
+    "message": "{rpId} Passkey'i silinsin mi? Başka giriş yönteminiz yoksa erişimi kaybedebilirsiniz."
+  },
+  "toastPasteOtpUri": {
+    "message": "Bir otpauth:// veya otpauth-migration:// bağlantısı yapıştırın"
+  },
+  "toastSettingSaved": {
+    "message": "Ayar kaydedildi"
+  },
+  "confirmWipeVault": {
+    "message": "TÜM parolalar, 2FA kodları ve Passkey'ler kalıcı olarak silinsin mi?"
+  },
+  "toastWiped": {
+    "message": "Kasa temizlendi"
+  },
+  "bioErrCancelled": {
+    "message": "Parmak izi girişi iptal edildi veya zaman aşımına uğradı"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox WebAuthn'ı engelledi: Firefox 150+ güncelleyin ve about:addons → SovKey izinlerini açın"
+  },
+  "bioErrSecurity": {
+    "message": "Tarayıcı eklenti sayfasında WebAuthn'ı engelledi"
+  },
+  "bioErrNoPrf": {
+    "message": "Windows Hello PRF anahtarı bu sürümde desteklenmiyor"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / parmak izi okuyucu kullanılamıyor"
+  },
+  "bioErrDecrypt": {
+    "message": "Anahtar çözülemedi. Ana parolayla açıp parmak izini yeniden bağlayın."
+  },
+  "qrErrNotFound": {
+    "message": "Görselde QR kod bulunamadı"
+  },
+  "impErrBadFile": {
+    "message": "Desteklenmeyen veya boş dosya"
+  },
+  "widgetPassword": {
+    "message": "Parola"
+  },
+  "widgetLockedInfo": {
+    "message": "Kasa kilitli. Tarayıcı araç çubuğundaki SovKey simgesine tıklayın."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey kilitli. Araç çubuğundan kilidi açıp Devam'a basın."
+  },
+  "pkSite": {
+    "message": "Site"
+  },
+  "pkDomain": {
+    "message": "Alan adı"
+  },
+  "pkAccount": {
+    "message": "Hesap"
+  },
+  "pkUnnamed": {
+    "message": "Adsız"
+  },
+  "pkContinueUnlocked": {
+    "message": "Kilidi açtım — Devam"
+  },
+  "pkCancel": {
+    "message": "İptal"
+  },
+  "pkSavePrompt": {
+    "message": "Passkey SovKey'e kaydedilsin mi?"
+  },
+  "pkCreateTitle": {
+    "message": "SovKey'de Passkey oluşturulsun mu?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Bu hesap için SovKey'de zaten bir Passkey var. Windows Hello kullanabilir veya yeni bir anahtar oluşturabilirsiniz."
+  },
+  "pkWhereToSave": {
+    "message": "Anahtar nereye kaydedilsin"
+  },
+  "pkAttachTo": {
+    "message": "Şuna ekle: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Yeni kayıt oluştur"
+  },
+  "pkSaveBtn": {
+    "message": "Passkey'i SovKey'e kaydet"
+  },
+  "pkLoginPrompt": {
+    "message": "SovKey Passkey ile giriş yapılsın mı?"
+  },
+  "pkConfirmTitle": {
+    "message": "Girişi / İşlemi Onayla (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Onayla"
+  },
+  "cmdAutofillDesc": {
+    "message": "Geçerli sayfada giriş bilgilerini veya 2FA'yı doldur"
+  },
+  "typeLogin": {
+    "message": "Giriş"
+  },
+  "typeNote": {
+    "message": "Güvenli Not"
+  },
+  "noteTag": {
+    "message": "NOT"
+  },
+  "tipFavorite": {
+    "message": "Favorilere sabitle"
+  },
+  "tipCopyNote": {
+    "message": "Notu kopyala"
+  },
+  "toastNoteCopied": {
+    "message": "Not kopyalandı"
+  },
+  "toastClipboardCleared": {
+    "message": "Pano temizlendi"
+  },
+  "toastFavAdded": {
+    "message": "Favorilere eklendi"
+  },
+  "toastFavRemoved": {
+    "message": "Favorilerden çıkarıldı"
+  },
+  "genOptionsTitle": {
+    "message": "Üretici ayarları"
+  },
+  "genModePassword": {
+    "message": "Parola"
+  },
+  "genModePassphrase": {
+    "message": "Parola cümlesi"
+  },
+  "genLength": {
+    "message": "Uzunluk"
+  },
+  "genWords": {
+    "message": "Kelime"
+  },
+  "genSeparator": {
+    "message": "Ayırıcı"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "0Ol1 yok"
+  },
+  "genCapitalize": {
+    "message": "Büyük harf"
+  },
+  "genAddNumber": {
+    "message": "Rakam"
+  },
+  "genHistoryTitle": {
+    "message": "Son üretilenler (oturum)"
+  },
+  "genHistoryEmpty": {
+    "message": "Henüz üretilen parola yok"
+  },
+  "genUseBtn": {
+    "message": "Kullan"
+  },
+  "strengthWeak": {
+    "message": "Zayıf"
+  },
+  "strengthFair": {
+    "message": "Orta"
+  },
+  "strengthGood": {
+    "message": "İyi"
+  },
+  "strengthStrong": {
+    "message": "Güçlü"
+  },
+  "optPromptSave": {
+    "message": "Yeni parolaları kaydetmeyi veya güncellemeyi öner"
+  },
+  "hotkeyHint": {
+    "message": "Kısayol: Ctrl+Shift+L aktif sayfada bilgileri doldurur."
+  },
+  "clipboardClearLabel": {
+    "message": "Panoyu otomatik temizle"
+  },
+  "clipOff": {
+    "message": "Kapalı"
+  },
+  "clip15s": {
+    "message": "15 saniye sonra"
+  },
+  "clip30s": {
+    "message": "30 saniye sonra"
+  },
+  "clip60s": {
+    "message": "60 saniye sonra"
+  },
+  "changeMasterBtn": {
+    "message": "Ana Parolayı Değiştir"
+  },
+  "currentPassLabel": {
+    "message": "Mevcut ana parola"
+  },
+  "newPassLabel": {
+    "message": "Yeni ana parola (en az 8 karakter)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Yeni ana parolayı tekrarlayın"
+  },
+  "saveNewMasterBtn": {
+    "message": "Ana Parolayı Güncelle"
+  },
+  "toastMasterChanged": {
+    "message": "Ana parola güncellendi!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Parola güncellendi. Windows Hello'yu yeniden bağlayın."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Mevcut ana parola hatalı"
+  },
+  "healthCardTitle": {
+    "message": "Parola Sağlığı (Çevrimdışı)"
+  },
+  "healthAllGood": {
+    "message": "Tüm parolalar güçlü ve benzersiz!"
+  },
+  "healthSummary": {
+    "message": "Zayıf: {weak} • Tekrarlanan: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Zayıf"
+  },
+  "healthReusedTag": {
+    "message": "Tekrar ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Kontrol edilecek parola yok."
+  },
+  "trashCardTitle": {
+    "message": "Çöp Kutusu (30 gün)"
+  },
+  "trashCardDesc": {
+    "message": "Silinen kayıtlar kalıcı silinmeden önce 30 gün saklanır."
+  },
+  "openTrashBtn": {
+    "message": "Çöp Kutusunu Aç ({count})"
+  },
+  "trashTitle": {
+    "message": "Çöp Kutusu"
+  },
+  "emptyTrashBtn": {
+    "message": "Boşalt"
+  },
+  "trashEmpty": {
+    "message": "Çöp kutusu boş."
+  },
+  "trashDaysLeft": {
+    "message": "{days}g kaldı"
+  },
+  "restoreBtn": {
+    "message": "Geri yükle"
+  },
+  "deleteForeverBtn": {
+    "message": "Kalıcı sil"
+  },
+  "toastMovedToTrash": {
+    "message": "Çöp kutusuna taşındı (30 gün)"
+  },
+  "toastRestored": {
+    "message": "Kayıt geri yüklendi"
+  },
+  "confirmDeleteForever": {
+    "message": "Bu kayıt kalıcı olarak silinsin mi? Geri alınamaz."
+  },
+  "confirmEmptyTrash": {
+    "message": "Çöp kutusundaki TÜM kayıtlar kalıcı olarak silinsin mi?"
+  },
+  "toastTrashEmptied": {
+    "message": "Çöp kutusu boşaltıldı"
+  },
+  "plainExportTitle": {
+    "message": "Şifresiz Dışa Aktarma (Taşıma)"
+  },
+  "plainExportWarn": {
+    "message": "Uyarı: CSV/JSON dosyası şifreli DEĞİLDİR! Taşıdıktan sonra silin."
+  },
+  "exportCsvBtn": {
+    "message": "CSV Dışa Aktar"
+  },
+  "exportJsonBtn": {
+    "message": "JSON Dışa Aktar"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Dışa aktarmak için ana parolayı girin"
+  },
+  "toastPlainExported": {
+    "message": "Dışa aktarıldı ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Giriş SovKey'e kaydedilsin mi?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "SovKey'deki parola güncellensin mi?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Kaydet"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Güncelle"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Yeni olarak"
+  },
+  "saveBarDismissBtn": {
+    "message": "Şimdi değil"
+  },
+  "saveBarSavedMsg": {
+    "message": "SovKey'e kaydedildi!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey kilitli. Açmak için araç çubuğu simgesine tıklayın."
+  },
+  "pageToastNoMatch": {
+    "message": "Bu site için kayıtlı bilgi bulunamadı."
+  },
+  "pageToastFilled": {
+    "message": "SovKey ile dolduruldu"
+  },
+  "urlMatchLabel": {
+    "message": "URL eşleştirme"
+  },
+  "matchBase": {
+    "message": "Temel alan adı (varsayılan)"
+  },
+  "matchHost": {
+    "message": "Tam sunucu adı"
+  },
+  "matchOrigin": {
+    "message": "Tam sunucu + port"
+  },
+  "matchNever": {
+    "message": "Asla otomatik doldurma"
+  },
+  "passHistoryTitle": {
+    "message": "Parola geçmişi ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Önceki parola yok"
+  },
+  "toastOldPassCopied": {
+    "message": "Eski parola kopyalandı"
+  },
+  "toastOldPassRestored": {
+    "message": "Eski parola geri yüklendi"
+  },
+  "customFieldsTitle": {
+    "message": "Özel alanlar"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Alan ekle"
+  },
+  "customFieldNamePh": {
+    "message": "Ad (örn. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Değer"
+  },
+  "customFieldHiddenTip": {
+    "message": "Değeri gizle"
+  },
+  "toastFieldCopied": {
+    "message": "{name} kopyalandı"
+  },
+  "ctxFill": {
+    "message": "SovKey: Giriş / 2FA doldur"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Güçlü parola oluştur ve ekle"
+  },
+  "pageToastPassGen": {
+    "message": "Güçlü parola eklendi ve kopyalandı"
+  },
+  "hibpCheckBtn": {
+    "message": "Veri ihlali kontrolü (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Güvenli kontrol (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Yalnızca SHA-1 özetinin ilk 5 karakteri gönderilir — parolalarınız cihazdan çıkmaz."
+  },
+  "hibpAllClean": {
+    "message": "İhlale uğramış parola bulunamadı!"
+  },
+  "hibpFoundCount": {
+    "message": "İhlalde bulunan parola: {count}"
+  },
+  "hibpError": {
+    "message": "HIBP servisine ulaşılamadı"
+  },
+  "healthBreachedTag": {
+    "message": "İhlal"
+  },
+  "aliasCardTitle": {
+    "message": "E-posta Takma Adları (İsteğe bağlı)"
+  },
+  "aliasCardDesc": {
+    "message": "Kendi SimpleLogin veya Addy.io API anahtarınızla tek tıkla gizli e-posta oluşturun (kasada şifrelenir)."
+  },
+  "aliasProviderLabel": {
+    "message": "Sağlayıcı"
+  },
+  "aliasOff": {
+    "message": "Kapalı"
+  },
+  "aliasApiKeyLabel": {
+    "message": "API Anahtarı"
+  },
+  "aliasApiKeyPh": {
+    "message": "API anahtarınızı yapıştırın"
+  },
+  "aliasSaveBtn": {
+    "message": "Takma Ad Ayarlarını Kaydet"
+  },
+  "aliasGenBtn": {
+    "message": "+ Takma ad"
+  },
+  "toastAliasSaved": {
+    "message": "Takma ad ayarları kaydedildi"
+  },
+  "toastAliasCreated": {
+    "message": "E-posta takma adı oluşturuldu"
+  },
+  "toastAliasErr": {
+    "message": "Takma ad hatası: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Genel"
+  },
+  "settingsTabSecurity": {
+    "message": "Güvenlik"
+  },
+  "settingsTabData": {
+    "message": "Veri"
+  },
+  "optWideLayout": {
+    "message": "Geniş 2 sütunlu pencere (Proton Pass gibi)"
+  },
+  "optShowFavicons": {
+    "message": "Site simgelerini yükle (alan adını DuckDuckGo'ya gönderir)"
+  },
+  "duplicateBtn": {
+    "message": "Çoğalt"
+  },
+  "toastDuplicated": {
+    "message": "Kayıt çoğaltıldı"
+  },
+  "copySuffix": {
+    "message": "(Kopya)"
+  },
+  "detailSelectPrompt": {
+    "message": "Ayrıntılar için soldan bir kayıt seçin"
+  },
+  "openUrlTip": {
+    "message": "Siteyi aç"
+  },
+  "updatedLabel": {
+    "message": "Güncellendi:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "Doldur"
+  },
+  "copyBtn": {
+    "message": "Kopyala"
+  },
+  "copiedShort": {
+    "message": "Kopyalandı"
+  },
+  "cmdLockDesc": {
+    "message": "SovKey'i hemen kilitle"
+  },
+  "optLockOnSystemLock": {
+    "message": "Windows / cihaz kilitlendiğinde kasayı kilitle"
+  },
+  "hotkeyHintV17": {
+    "message": "Kısayollar: Ctrl+Shift+L doldurur • Ctrl+Shift+K kilitler."
+  },
+  "unlockCooldownMsg": {
+    "message": "Çok fazla deneme. {sec} sn bekleyin..."
+  },
+  "backupReminderText": {
+    "message": "Yedek önerilir: uzun süredir şifreli yedek almadınız."
+  },
+  "emergencySheetBtn": {
+    "message": "Yazdırılabilir Kurtarma Sayfası"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Acil Durum Kurtarma Sayfası"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Bu sayfayı yazdırın, elle doldurun ve güvenli bir yerde saklayın."
+  },
+  "emergencyPrintBtn": {
+    "message": "Yazdır / PDF Kaydet"
+  },
+  "emergencyFieldMaster": {
+    "message": "Ana Parola (veya kişisel ipucu):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Şifreli yedeklerin (.skdb / .vkdb / .json) saklandığı yer:"
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV URL ve kullanıcı adı (varsa):"
+  },
+  "emergencyFieldDate": {
+    "message": "Tarih:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Yeni cihazda geri yükleme:"
+  },
+  "emergencyStep1": {
+    "message": "1. Brave, Chrome veya Firefox'a (PC/Android) SovKey kurun."
+  },
+  "emergencyStep2": {
+    "message": "2. 'Yedekten geri yükle' seçin veya WebDAV bağlayın."
+  },
+  "emergencyStep3": {
+    "message": "3. Yukarıdaki ana parola ile kilidi açın."
+  },
+  "syncTabTitle": {
+    "message": "Eşitle"
+  },
+  "syncCardTitle": {
+    "message": "Bulut Eşitleme"
+  },
+  "syncCardDesc": {
+    "message": "AES-256-GCM şifreli tek bir dosyayı (sovkey-vault.skdb) ücretsiz gizli GitHub Gist veya kendi WebDAV sunucunuzla eşitler."
+  },
+  "syncPresetLabel": {
+    "message": "Bulut servisi"
+  },
+  "syncPresetOff": {
+    "message": "Kapalı"
+  },
+  "syncPresetCustom": {
+    "message": "Özel WebDAV URL"
+  },
+  "syncUrlLabel": {
+    "message": "WebDAV Dosya URL"
+  },
+  "syncUserLabel": {
+    "message": "Kullanıcı adı"
+  },
+  "syncPassLabel": {
+    "message": "Uygulama parolası"
+  },
+  "syncAutoLabel": {
+    "message": "Değişikliklerden sonra otomatik eşitle"
+  },
+  "syncSaveBtn": {
+    "message": "Eşitleme ayarlarını kaydet"
+  },
+  "syncNowBtn": {
+    "message": "Şimdi eşitle"
+  },
+  "syncRemotePassPh": {
+    "message": "Uzak kasa ana parolası (farklı salt ise)"
+  },
+  "syncStatusNever": {
+    "message": "Henüz eşitlenmedi"
+  },
+  "syncStatusOk": {
+    "message": "Son eşitleme: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Eşitleniyor..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Bulut kasasıyla birleştirmek için ana parolanızı girin (yalnızca 1 kez)."
+  },
+  "toastSyncSaved": {
+    "message": "Eşitleme ayarları kaydedildi"
+  },
+  "toastSyncSuccess": {
+    "message": "Eşitlendi! +{added} eklendi, {updated} güncellendi."
+  },
+  "toastSyncErr": {
+    "message": "Eşitleme hatası: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Doğrudan Cihaz Aktarımı (Bulutsuz / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Şifreli kasanızı QR kod veya dosya ile doğrudan aktarın ve birleştirin — bulut sunucusu yok."
+  },
+  "p2pSendBtn": {
+    "message": "QR / Kod ile Gönder"
+  },
+  "p2pReceiveBtn": {
+    "message": "Al ve Birleştir"
+  },
+  "mergeFileBtn": {
+    "message": "Dosyayı Akıllı Birleştir (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Şifreli Kasa Gönder"
+  },
+  "p2pSendHint": {
+    "message": "QR kodları telefonunuzda (Firefox Android) tarayın veya şifreli kodu kopyalayın."
+  },
+  "p2pFrameLabel": {
+    "message": "Bölüm {cur} / {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Duraklat"
+  },
+  "p2pPlayBtn": {
+    "message": "Oynat"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Aktarım Kodunu Kopyala"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Şifreli aktarım kodu kopyalandı"
+  },
+  "p2pReceiveTitle": {
+    "message": "Kasa Al ve Birleştir"
+  },
+  "p2pCameraBtn": {
+    "message": "Kamera ile Tara"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Kamerayı Durdur"
+  },
+  "p2pScanTabBtn": {
+    "message": "Sekmeden Tara"
+  },
+  "p2pProgress": {
+    "message": "{got} / {total} bölüm alındı"
+  },
+  "p2pPastePh": {
+    "message": "Veya VK1:... kodunu buraya yapıştırın"
+  },
+  "p2pMasterPassPh": {
+    "message": "Gelen kasa ana parolası (gerekirse)"
+  },
+  "p2pApplyBtn": {
+    "message": "Kasa ile Birleştir"
+  },
+  "toastMergeDone": {
+    "message": "Birleştirildi! +{added} eklendi, {updated} güncellendi."
+  },
+  "toastCameraErr": {
+    "message": "Kamera kullanılamıyor veya izin verilmedi"
+  },
+  "toastInvalidTransfer": {
+    "message": "Geçersiz veya eksik aktarım verisi"
+  },
+  "ssoProviderLabel": {
+    "message": "Giriş yöntemi"
+  },
+  "ssoNone": {
+    "message": "Parola / Standart"
+  },
+  "ssoWallet": {
+    "message": "Web3 Cüzdanı"
+  },
+  "ssoSignInWith": {
+    "message": "{provider} ile giriş yap"
+  },
+  "ssoReminderTitle": {
+    "message": "{provider} ile giriş yap"
+  },
+  "ssoReminderHint": {
+    "message": "Bu sayfadaki {provider} düğmesini kullanın"
+  },
+  "ssoSaveBarTitle": {
+    "message": "{provider} ile giriş hatırlansın mı?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Düğmeyi göster"
+  },
+  "healthSharedWith": {
+    "message": "Aynı parola: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Etiketler (virgülle ayrılmış)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Kripto, E-posta, Banka..."
+  },
+  "emptyTagFilter": {
+    "message": "Bu etikete sahip kayıt yok."
+  },
+  "optHideTotp": {
+    "message": "2FA kodlarını tıklayana kadar noktalarla gizle"
+  },
+  "tipRevealTotp": {
+    "message": "2FA kodunu göstermek için tıklayın"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Görmek için tıklayın"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA kodu kopyalandı (gizli)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Ücretsiz ve Önerilen)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID (isteğe bağlı — otomatik oluşturulur)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Otomatik bulmak/oluşturmak için boş bırakın"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub Token (yalnızca gist izni)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "GitHub token oluştur (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "%100 ücretsiz ve şifreli (AES-256-GCM). Yalnızca 'gist' işaretli klasik bir token oluşturup aşağıya yapıştırın."
+  },
+  "optCompactCards": {
+    "message": "Kompakt liste kartları"
+  },
+  "shortcutsCardTitle": {
+    "message": "Klavye Kısayolları"
+  },
+  "shortcutsCardDesc": {
+    "message": "Açılır pencerede ve hızlı görünümde her klavye düzeninde çalışır."
+  },
+  "kbdSearchDesc": {
+    "message": "Aramaya odaklan"
+  },
+  "kbdNavDesc": {
+    "message": "Kayıt seç"
+  },
+  "kbdOpenDesc": {
+    "message": "Seçileni aç veya doldur"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Kullanıcı adını kopyala"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Parolayı kopyala"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "2FA kodunu kopyala"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Yeni kayıt ekle"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Aktif sayfayı doldur (genel)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Kasayı kilitle (genel)"
+  },
+  "setupGistBtn": {
+    "message": "GitHub Gist ile giriş yap"
+  },
+  "setupGistTitle": {
+    "message": "Mevcut GitHub Gist'i Bağla"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub token (ghp_...) veya SKGH:... eşleştirme kodu"
+  },
+  "setupGistConnectBtn": {
+    "message": "İndir ve Kilidi Aç"
+  },
+  "setupGistCancelBtn": {
+    "message": "Geri"
+  },
+  "setupGistLoading": {
+    "message": "Şifreli kasa GitHub'dan indiriliyor..."
+  },
+  "pairDeviceBtn": {
+    "message": "2. Cihazı Eşleştir (QR / Kod)"
+  },
+  "pairDeviceTitle": {
+    "message": "GitHub Gist ile 2. Cihazı Eşleştir"
+  },
+  "pairDeviceHint": {
+    "message": "QR'ı tarayın veya kodu ikinci cihazınıza kopyalayın. Yalnızca gist token içerir (ana parola yok)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Eşleştirme Kodunu Kopyala"
+  },
+  "pairCloseBtn": {
+    "message": "Kapat"
+  },
+  "toastPairCodeCopied": {
+    "message": "Eşleştirme kodu kopyalandı (gizli tutun!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Kod uygulandı! Ana parolayı girin veya eşitleyin."
+  },
+  "toastSaltAligned": {
+    "message": "Eşitleme anahtarları birleştirildi!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Anahtarlar birleştirildi! Güvenlik'ten parmak izini yeniden bağlayın."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Şifre Sağlığı"
+  },
+  "sortBtnTitle": {
+    "message": "Sıralama"
+  },
+  "sortRecent": {
+    "message": "Son"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Güncel"
+  },
+  "optFavoritesStrip": {
+    "message": "Arama altında favoriler çubuğu"
+  },
+  "kdfLabel": {
+    "message": "Şifreleme (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Argon2id (v2) sürümüne yükselt"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Daha güçlü GPU koruması için kasanızı Argon2id (64 MB, 3 yineleme) ile yeniden şifreler."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Şimdi Yükselt"
+  },
+  "toastKdfUpgraded": {
+    "message": "Kasa Argon2id (v2) sürümüne yükseltildi!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Argon2id (v2) yükseltildi! Biyometriği yeniden bağlayın."
+  },
+  "tabCards": {
+    "message": "Kartlar"
+  },
+  "typeCard": {
+    "message": "Kart"
+  },
+  "cardTag": {
+    "message": "KART"
+  },
+  "otpTypeLabel": {
+    "message": "2FA türü"
+  },
+  "hotpCounterLabel": {
+    "message": "Sayaç"
+  },
+  "hotpNextBtn": {
+    "message": "Sonraki ↻"
+  },
+  "toastHotpNext": {
+    "message": "HOTP sayacı ilerletildi (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Kart sahibi"
+  },
+  "cardNumberLabel": {
+    "message": "Kart numarası"
+  },
+  "cardExpiryLabel": {
+    "message": "Son kullanma"
+  },
+  "cardExpMonthLabel": {
+    "message": "Ay (AA)"
+  },
+  "cardExpYearLabel": {
+    "message": "Yıl (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (isteğe bağlı)"
+  },
+  "fillCardBtn": {
+    "message": "Kartı sitede doldur"
+  },
+  "toastCardFilled": {
+    "message": "Kart bilgileri sayfaya dolduruldu"
+  },
+  "toastNoCardFields": {
+    "message": "Bu sayfada kart alanı bulunamadı"
+  },
+  "toastCardNumCopied": {
+    "message": "Kart numarası kopyalandı"
+  },
+  "toastCardHolderCopied": {
+    "message": "Kart sahibi kopyalandı"
+  },
+  "toastCardExpCopied": {
+    "message": "Son kullanma tarihi kopyalandı"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV kopyalandı"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN kopyalandı"
+  },
+  "attachmentsTitle": {
+    "message": "Şifreli Ekler (maks. 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Dosya ekle"
+  },
+  "attachmentSingleLabel": {
+    "message": "Dosya"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Şifresi çözülmüş dosyayı indir"
+  },
+  "storageCardTitle": {
+    "message": "Şifreli Ek Depolama"
+  },
+  "storageUsageSummary": {
+    "message": "{count} dosya · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Eklendi: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Dosya çözüldü ve indirildi"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Dosya 1 MB sınırını aşıyor"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Kasa ek sınırı (5 MB) aşıldı"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Ekler ({count}) QR'da atlandı — Gist/WebDAV veya yedek ile aktarın"
+  },
+  "tabIdentity": {
+    "message": "Kimlik"
+  },
+  "typeIdentity": {
+    "message": "Kimlik"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Ad Soyad"
+  },
+  "idEmailLabel": {
+    "message": "E-posta"
+  },
+  "idPhoneLabel": {
+    "message": "Telefon"
+  },
+  "idCompanyLabel": {
+    "message": "Şirket"
+  },
+  "idAddressLabel": {
+    "message": "Adres"
+  },
+  "idCityLabel": {
+    "message": "Şehir"
+  },
+  "idPostalLabel": {
+    "message": "Posta kodu"
+  },
+  "idCountryLabel": {
+    "message": "Ülke"
+  },
+  "idNumberLabel": {
+    "message": "Kimlik / Pasaport No"
+  },
+  "fillIdentityBtn": {
+    "message": "Kimliği sitede doldur"
+  },
+  "toastIdentityFilled": {
+    "message": "Kimlik bilgileri sayfaya dolduruldu"
+  },
+  "toastNoIdentityFields": {
+    "message": "Bu sayfada kimlik veya adres alanı bulunamadı"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} kopyalandı"
+  },
+  "verifyBackupBtn": {
+    "message": "Yedeği Doğrula"
+  },
+  "verifyBackupTitle": {
+    "message": "Salt Okunur Yedek Doğrulama"
+  },
+  "verifyBackupDesc": {
+    "message": "Mevcut kasanızı değiştirmeden .skdb/.vkdb dosyasının şifre çözmesini bellekte test eder."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Yedeği Kontrol Et"
+  },
+  "verifyBackupOk": {
+    "message": "Yedek geçerli · {kdf} · {total} kayıt ({logins} giriş, {cards} kart, {identities} kimlik, {notes} not) · {attachments} dosya"
+  },
+  "verifyBackupBadPass": {
+    "message": "Bu yedek dosyası için ana parola yanlış"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Dosya geçerli bir SovKey yedeği değil (.skdb / .vkdb)"
+  }
+}

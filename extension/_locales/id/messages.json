@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Kata Sandi, 2FA & Passkey"
+  },
+  "extDescription": {
+    "message": "Pengelola kata sandi terenkripsi lokal, autentikator 2FA (TOTP), dan Passkey (WebAuthn) dengan isi otomatis, pemindai QR, dan Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Buat Brankas"
+  },
+  "setupSubtitle": {
+    "message": "Kata sandi utama mengenkripsi brankas secara lokal (AES-256-GCM). Tidak dapat dipulihkan jika hilang."
+  },
+  "masterPassLabel": {
+    "message": "Kata sandi utama (min. 8 karakter)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Buat kata sandi yang kuat"
+  },
+  "confirmPassLabel": {
+    "message": "Ulangi kata sandi utama"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Ulangi kata sandi"
+  },
+  "createAndOpen": {
+    "message": "Buat & Buka"
+  },
+  "orDivider": {
+    "message": "atau"
+  },
+  "restoreFromBackup": {
+    "message": "Pulihkan dari cadangan (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey Terkunci"
+  },
+  "unlockSubtitle": {
+    "message": "Masukkan kata sandi utama atau gunakan sidik jari."
+  },
+  "masterPassShort": {
+    "message": "Kata sandi utama"
+  },
+  "enterMasterPass": {
+    "message": "Masukkan kata sandi utama"
+  },
+  "unlockBtn": {
+    "message": "Buka Kunci"
+  },
+  "unlockBioBtn": {
+    "message": "Masuk dengan Sidik Jari (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Buka di tab terpisah"
+  },
+  "settingsTitle": {
+    "message": "Pengaturan, sidik jari, impor & cadangan"
+  },
+  "lockTitle": {
+    "message": "Kunci brankas"
+  },
+  "addBtn": {
+    "message": "+ Tambah"
+  },
+  "searchPlaceholder": {
+    "message": "Cari situs, nama, atau login..."
+  },
+  "tabAll": {
+    "message": "Semua"
+  },
+  "tabSite": {
+    "message": "Situs"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Kembali"
+  },
+  "newItemTitle": {
+    "message": "Entri Baru"
+  },
+  "editItemTitle": {
+    "message": "Edit Entri"
+  },
+  "deleteBtn": {
+    "message": "Hapus"
+  },
+  "fieldName": {
+    "message": "Nama"
+  },
+  "fieldNamePlaceholder": {
+    "message": "mis. Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Domain / URL (satu per baris)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Situs saat ini"
+  },
+  "fieldUsername": {
+    "message": "Login / Email"
+  },
+  "fieldPassword": {
+    "message": "Kata Sandi"
+  },
+  "showBtn": {
+    "message": "Tampilkan"
+  },
+  "hideBtn": {
+    "message": "Sembunyikan"
+  },
+  "generateBtn": {
+    "message": "Buat Acak"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Kata sandi akun"
+  },
+  "fieldTotp": {
+    "message": "Kunci Rahasia 2FA (Base32 atau QR)"
+  },
+  "scanScreenBtn": {
+    "message": "Dari layar"
+  },
+  "scanImageBtn": {
+    "message": "Dari gambar"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Kunci, otpauth:// atau tempel QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "Pratinjau kode 2FA:"
+  },
+  "attachedPasskeys": {
+    "message": "Passkey Terkait"
+  },
+  "fieldNotes": {
+    "message": "Catatan"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Kode cadangan atau catatan"
+  },
+  "saveItemBtn": {
+    "message": "Simpan Entri"
+  },
+  "settingsHeader": {
+    "message": "Pengaturan & Impor"
+  },
+  "popupFileNotice": {
+    "message": "Untuk memilih file atau mengatur Windows Hello di Firefox, buka halaman ini di tab baru. Tempel tangkapan QR di sini dengan Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Buka di tab terpisah"
+  },
+  "appearanceCardTitle": {
+    "message": "Tampilan & Bahasa"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeAuto": {
+    "message": "Sistem (Otomatis)"
+  },
+  "themeDark": {
+    "message": "Gelap"
+  },
+  "themeLight": {
+    "message": "Terang"
+  },
+  "languageLabel": {
+    "message": "Bahasa"
+  },
+  "languageAuto": {
+    "message": "Otomatis (Browser)"
+  },
+  "bioCardTitle": {
+    "message": "Sidik Jari (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Memeriksa dukungan Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "Login sidik jari aktif. Kata sandi utama tetap diperlukan untuk cadangan."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello tersedia. Hubungkan sidik jari untuk membuka tanpa kata sandi."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello tidak tersedia di browser ini. Gunakan kata sandi utama."
+  },
+  "bioEnableBtn": {
+    "message": "Aktifkan Sidik Jari"
+  },
+  "bioRelinkBtn": {
+    "message": "Hubungkan ulang"
+  },
+  "bioUnavailableBtn": {
+    "message": "Tidak tersedia"
+  },
+  "bioDisableBtn": {
+    "message": "Nonaktifkan"
+  },
+  "autofillCardTitle": {
+    "message": "Isi Otomatis & Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Isi login dan kata sandi secara otomatis"
+  },
+  "optAutofillTotp": {
+    "message": "Isi kode 2FA otomatis (matikan untuk bursa kripto — pakai tombol 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "Tampilkan tombol SovKey di kolom input"
+  },
+  "optEquivDomains": {
+    "message": "Cocokkan cermin resmi & domain regional"
+  },
+  "optEnablePasskeys": {
+    "message": "Simpan dan gunakan Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "Saat membuat Passkey di situs, SovKey akan menawarkan menautkannya ke entri atau memakai Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Impor 2FA via QR & Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Mendukung QR otpauth:// dan ekspor Google Authenticator (otpauth-migration://). Tekan Ctrl+V untuk menempel QR."
+  },
+  "qrFromTabBtn": {
+    "message": "QR dari tab"
+  },
+  "qrFromImgBtn": {
+    "message": "QR dari gambar"
+  },
+  "qrUriPlaceholder": {
+    "message": "Atau tempel otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Impor tautan 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "Impor dari File"
+  },
+  "importFileCardDesc": {
+    "message": "CSV Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// dan otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Pilih file (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Cadangan Terenkripsi (Lintas Browser)"
+  },
+  "backupCardDesc": {
+    "message": "Menyimpan sandi, 2FA, dan Passkey dalam satu file terenkripsi untuk Brave dan Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Unduh Cadangan"
+  },
+  "restoreBackupBtn": {
+    "message": "Pulihkan"
+  },
+  "securityCardTitle": {
+    "message": "Keamanan"
+  },
+  "autoLockLabel": {
+    "message": "Kunci otomatis"
+  },
+  "lock5m": {
+    "message": "Setelah 5 menit"
+  },
+  "lock15m": {
+    "message": "Setelah 15 menit"
+  },
+  "lock30m": {
+    "message": "Setelah 30 menit"
+  },
+  "lock60m": {
+    "message": "Setelah 1 jam"
+  },
+  "lockNever": {
+    "message": "Hanya saat browser ditutup"
+  },
+  "dangerCardTitle": {
+    "message": "Reset Brankas"
+  },
+  "dangerCardDesc": {
+    "message": "Menghapus permanen semua data lokal (sandi, 2FA, dan Passkey) dari browser ini."
+  },
+  "wipeVaultBtn": {
+    "message": "Hapus Semua Data"
+  },
+  "emptyVault": {
+    "message": "Brankas kosong. Tambahkan entri atau impor data di Pengaturan."
+  },
+  "emptyCurrent": {
+    "message": "Belum ada entri untuk domain ini. Buka «Semua» lalu klik 🔗 untuk menautkan situs."
+  },
+  "emptyPasskey": {
+    "message": "Belum ada Passkey tersimpan. Buat Passkey di situs mana saja."
+  },
+  "emptySearch": {
+    "message": "Tidak ada hasil yang cocok."
+  },
+  "untitled": {
+    "message": "Tanpa judul"
+  },
+  "noLogin": {
+    "message": "Tanpa login"
+  },
+  "secSuffix": {
+    "message": "d"
+  },
+  "errorWord": {
+    "message": "Kesalahan"
+  },
+  "tipLinkSite": {
+    "message": "Tautkan {host} dan isi"
+  },
+  "tipFillPage": {
+    "message": "Isi di situs saat ini"
+  },
+  "tipCopyUser": {
+    "message": "Salin login"
+  },
+  "tipCopyPass": {
+    "message": "Salin kata sandi"
+  },
+  "tipEdit": {
+    "message": "Edit"
+  },
+  "tipCopyTotp": {
+    "message": "Klik untuk menyalin kode 2FA"
+  },
+  "toastLoginCopied": {
+    "message": "Login disalin"
+  },
+  "toastPassCopied": {
+    "message": "Kata sandi disalin"
+  },
+  "toastTotpCopied": {
+    "message": "Kode 2FA ({code}) disalin"
+  },
+  "toastImportSummary": {
+    "message": "{format}: ditambah {added}, duplikat dilewati {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Entri ditambahkan: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Buka SovKey dengan mengeklik ikonnya di halaman tujuan"
+  },
+  "toastQrNoTotp": {
+    "message": "Kunci 2FA tidak ditemukan di kode QR"
+  },
+  "toastQrLoaded": {
+    "message": "Kunci 2FA dipindai dari kode QR"
+  },
+  "toastFilled": {
+    "message": "Data diisikan ke halaman"
+  },
+  "toastNoFields": {
+    "message": "Kolom login atau 2FA tidak ditemukan"
+  },
+  "toastReloadPage": {
+    "message": "Muat ulang halaman (F5) lalu coba lagi"
+  },
+  "toastLinkedSite": {
+    "message": "{host} ditautkan ke entri"
+  },
+  "toastImportErr": {
+    "message": "Kesalahan impor: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Bukan file cadangan SovKey yang valid"
+  },
+  "confirmRestoreBackup": {
+    "message": "Ganti brankas saat ini dengan cadangan ini? Diperlukan kata sandi utama cadangan."
+  },
+  "toastBackupLoaded": {
+    "message": "Cadangan dimuat. Masukkan kata sandi utama."
+  },
+  "toastVaultEmpty": {
+    "message": "Brankas kosong"
+  },
+  "toastBackupDownloaded": {
+    "message": "Cadangan terenkripsi diunduh"
+  },
+  "toastMin8Chars": {
+    "message": "Minimal 8 karakter"
+  },
+  "toastPassMismatch": {
+    "message": "Kata sandi tidak cocok"
+  },
+  "toastVaultCreated": {
+    "message": "Brankas dibuat"
+  },
+  "toastWrongPass": {
+    "message": "Kata sandi utama salah"
+  },
+  "toastVaultOpened": {
+    "message": "Brankas terbuka!"
+  },
+  "toastBioOpened": {
+    "message": "Dibuka dengan sidik jari"
+  },
+  "toastBioLinked": {
+    "message": "Sidik jari (Windows Hello) diaktifkan"
+  },
+  "toastBioDisabled": {
+    "message": "Login sidik jari dinonaktifkan"
+  },
+  "toastLocked": {
+    "message": "Brankas dikunci"
+  },
+  "toastDomainAdded": {
+    "message": "Domain {host} ditambahkan"
+  },
+  "toastDomainExists": {
+    "message": "Situs ini sudah ada di daftar"
+  },
+  "toastPassGenerated": {
+    "message": "Kata sandi kuat dibuat"
+  },
+  "toastInvalidTotp": {
+    "message": "Format kunci 2FA tidak valid (Base32 atau otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Entri disimpan"
+  },
+  "confirmDeleteItem": {
+    "message": "Hapus entri ini (termasuk 2FA dan Passkey)?"
+  },
+  "toastDeleted": {
+    "message": "Entri dihapus"
+  },
+  "confirmDeletePasskey": {
+    "message": "Hapus Passkey untuk {rpId}? Anda bisa kehilangan akses jika tidak ada metode lain."
+  },
+  "toastPasteOtpUri": {
+    "message": "Tempel tautan otpauth:// atau otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "Pengaturan disimpan"
+  },
+  "confirmWipeVault": {
+    "message": "Hapus permanen SEMUA kata sandi, 2FA, dan Passkey?"
+  },
+  "toastWiped": {
+    "message": "Brankas dikosongkan"
+  },
+  "bioErrCancelled": {
+    "message": "Login sidik jari dibatalkan atau habis waktu"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox memblokir WebAuthn: perbarui Firefox 150+ dan aktifkan izin di about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Browser memblokir WebAuthn di halaman ekstensi"
+  },
+  "bioErrNoPrf": {
+    "message": "Kunci PRF Windows Hello tidak didukung di versi ini"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / pemindai sidik jari tidak tersedia"
+  },
+  "bioErrDecrypt": {
+    "message": "Gagal mendekripsi. Buka dengan kata sandi utama lalu tautkan ulang sidik jari."
+  },
+  "qrErrNotFound": {
+    "message": "Kode QR tidak ditemukan pada gambar"
+  },
+  "impErrBadFile": {
+    "message": "File impor kosong atau tidak didukung"
+  },
+  "widgetPassword": {
+    "message": "Kata Sandi"
+  },
+  "widgetLockedInfo": {
+    "message": "Brankas terkunci. Klik ikon SovKey di bilah alat browser."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey terkunci. Buka kunci lewat ikon bilah alat lalu klik Lanjutkan."
+  },
+  "pkSite": {
+    "message": "Situs"
+  },
+  "pkDomain": {
+    "message": "Domain"
+  },
+  "pkAccount": {
+    "message": "Akun"
+  },
+  "pkUnnamed": {
+    "message": "Tanpa nama"
+  },
+  "pkContinueUnlocked": {
+    "message": "Sudah dibuka — Lanjutkan"
+  },
+  "pkCancel": {
+    "message": "Batal"
+  },
+  "pkSavePrompt": {
+    "message": "Simpan Passkey di SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Buat Passkey di SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Passkey untuk akun ini sudah ada di SovKey. Anda dapat menggunakan Windows Hello atau membuat kunci baru."
+  },
+  "pkWhereToSave": {
+    "message": "Tempat menyimpan kunci"
+  },
+  "pkAttachTo": {
+    "message": "Lampirkan ke: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Buat entri baru"
+  },
+  "pkSaveBtn": {
+    "message": "Simpan Passkey di SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Masuk dengan Passkey dari SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Konfirmasi Masuk / Tindakan (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Konfirmasi"
+  },
+  "cmdAutofillDesc": {
+    "message": "Isi otomatis login atau 2FA di halaman saat ini"
+  },
+  "typeLogin": {
+    "message": "Login"
+  },
+  "typeNote": {
+    "message": "Catatan Aman"
+  },
+  "noteTag": {
+    "message": "CATATAN"
+  },
+  "tipFavorite": {
+    "message": "Sematkan ke favorit"
+  },
+  "tipCopyNote": {
+    "message": "Salin catatan"
+  },
+  "toastNoteCopied": {
+    "message": "Catatan disalin"
+  },
+  "toastClipboardCleared": {
+    "message": "Papan klip dibersihkan"
+  },
+  "toastFavAdded": {
+    "message": "Ditambahkan ke favorit"
+  },
+  "toastFavRemoved": {
+    "message": "Dihapus dari favorit"
+  },
+  "genOptionsTitle": {
+    "message": "Pengaturan generator"
+  },
+  "genModePassword": {
+    "message": "Kata Sandi"
+  },
+  "genModePassphrase": {
+    "message": "Frasa Sandi"
+  },
+  "genLength": {
+    "message": "Panjang"
+  },
+  "genWords": {
+    "message": "Kata"
+  },
+  "genSeparator": {
+    "message": "Pemisah"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Tanpa 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Kapital"
+  },
+  "genAddNumber": {
+    "message": "Angka"
+  },
+  "genHistoryTitle": {
+    "message": "Baru dibuat (sesi)"
+  },
+  "genHistoryEmpty": {
+    "message": "Belum ada riwayat"
+  },
+  "genUseBtn": {
+    "message": "Pakai"
+  },
+  "strengthWeak": {
+    "message": "Lemah"
+  },
+  "strengthFair": {
+    "message": "Sedang"
+  },
+  "strengthGood": {
+    "message": "Baik"
+  },
+  "strengthStrong": {
+    "message": "Kuat"
+  },
+  "optPromptSave": {
+    "message": "Tawarkan simpan atau perbarui kata sandi baru"
+  },
+  "hotkeyHint": {
+    "message": "Pintasan: Ctrl+Shift+L mengisi kredensial di halaman aktif."
+  },
+  "clipboardClearLabel": {
+    "message": "Bersihkan papan klip otomatis"
+  },
+  "clipOff": {
+    "message": "Mati"
+  },
+  "clip15s": {
+    "message": "Setelah 15 detik"
+  },
+  "clip30s": {
+    "message": "Setelah 30 detik"
+  },
+  "clip60s": {
+    "message": "Setelah 60 detik"
+  },
+  "changeMasterBtn": {
+    "message": "Ubah Kata Sandi Utama"
+  },
+  "currentPassLabel": {
+    "message": "Kata sandi utama saat ini"
+  },
+  "newPassLabel": {
+    "message": "Kata sandi utama baru (min. 8 karakter)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Ulangi kata sandi utama baru"
+  },
+  "saveNewMasterBtn": {
+    "message": "Perbarui Kata Sandi Utama"
+  },
+  "toastMasterChanged": {
+    "message": "Kata sandi utama diperbarui!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Kata sandi diperbarui. Tautkan ulang Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Kata sandi utama saat ini salah"
+  },
+  "healthCardTitle": {
+    "message": "Kesehatan Sandi (Offline)"
+  },
+  "healthAllGood": {
+    "message": "Semua kata sandi kuat dan unik!"
+  },
+  "healthSummary": {
+    "message": "Lemah: {weak} • Dipakai ulang: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Lemah"
+  },
+  "healthReusedTag": {
+    "message": "Ulang ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Belum ada sandi untuk diperiksa."
+  },
+  "trashCardTitle": {
+    "message": "Sampah (30 hari)"
+  },
+  "trashCardDesc": {
+    "message": "Entri terhapus disimpan 30 hari sebelum dihapus permanen."
+  },
+  "openTrashBtn": {
+    "message": "Buka Sampah ({count})"
+  },
+  "trashTitle": {
+    "message": "Sampah"
+  },
+  "emptyTrashBtn": {
+    "message": "Kosongkan"
+  },
+  "trashEmpty": {
+    "message": "Sampah kosong."
+  },
+  "trashDaysLeft": {
+    "message": "Sisa {days}h"
+  },
+  "restoreBtn": {
+    "message": "Pulihkan"
+  },
+  "deleteForeverBtn": {
+    "message": "Hapus permanen"
+  },
+  "toastMovedToTrash": {
+    "message": "Dipindahkan ke Sampah (30 hari)"
+  },
+  "toastRestored": {
+    "message": "Entri dipulihkan"
+  },
+  "confirmDeleteForever": {
+    "message": "Hapus entri ini secara permanen? Tidak bisa dibatalkan."
+  },
+  "confirmEmptyTrash": {
+    "message": "Hapus permanen SEMUA entri di Sampah?"
+  },
+  "toastTrashEmptied": {
+    "message": "Sampah dikosongkan"
+  },
+  "plainExportTitle": {
+    "message": "Ekspor Tanpa Enkripsi (Migrasi)"
+  },
+  "plainExportWarn": {
+    "message": "Peringatan: CSV/JSON TIDAK terenkripsi! Hapus file setelah impor."
+  },
+  "exportCsvBtn": {
+    "message": "Ekspor CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Ekspor JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Konfirmasi kata sandi utama untuk ekspor"
+  },
+  "toastPlainExported": {
+    "message": "Diekspor ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Simpan login di SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Perbarui kata sandi di SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Simpan"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Perbarui"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Simpan baru"
+  },
+  "saveBarDismissBtn": {
+    "message": "Nanti"
+  },
+  "saveBarSavedMsg": {
+    "message": "Disimpan ke SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey terkunci. Klik ikon di bilah alat."
+  },
+  "pageToastNoMatch": {
+    "message": "Tidak ada entri tersimpan untuk situs ini."
+  },
+  "pageToastFilled": {
+    "message": "Diisi oleh SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "Pencocokan URL"
+  },
+  "matchBase": {
+    "message": "Domain dasar (bawaan)"
+  },
+  "matchHost": {
+    "message": "Host persis"
+  },
+  "matchOrigin": {
+    "message": "Host persis + port"
+  },
+  "matchNever": {
+    "message": "Jangan isi otomatis"
+  },
+  "passHistoryTitle": {
+    "message": "Riwayat kata sandi ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Belum ada sandi sebelumnya"
+  },
+  "toastOldPassCopied": {
+    "message": "Sandi lama disalin"
+  },
+  "toastOldPassRestored": {
+    "message": "Sandi lama dipulihkan"
+  },
+  "customFieldsTitle": {
+    "message": "Bidang khusus"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Tambah bidang"
+  },
+  "customFieldNamePh": {
+    "message": "Nama (mis. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Nilai"
+  },
+  "customFieldHiddenTip": {
+    "message": "Sembunyikan nilai"
+  },
+  "toastFieldCopied": {
+    "message": "{name} disalin"
+  },
+  "ctxFill": {
+    "message": "SovKey: Isi login / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Buat & masukkan kata sandi"
+  },
+  "pageToastPassGen": {
+    "message": "Kata sandi kuat dimasukkan & disalin"
+  },
+  "hibpCheckBtn": {
+    "message": "Periksa kebocoran (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Memeriksa dengan aman (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Hanya 5 karakter pertama hash SHA-1 yang dikirim — sandi tidak pernah meninggalkan perangkat."
+  },
+  "hibpAllClean": {
+    "message": "Tidak ada kata sandi yang bocor!"
+  },
+  "hibpFoundCount": {
+    "message": "Kata sandi bocor ditemukan: {count}"
+  },
+  "hibpError": {
+    "message": "Tidak dapat menghubungi HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "Bocor"
+  },
+  "aliasCardTitle": {
+    "message": "Alias Email (Opsional)"
+  },
+  "aliasCardDesc": {
+    "message": "Buat email samaran 1 klik dengan kunci API SimpleLogin atau Addy.io Anda (terenkripsi di brankas)."
+  },
+  "aliasProviderLabel": {
+    "message": "Penyedia"
+  },
+  "aliasOff": {
+    "message": "Mati"
+  },
+  "aliasApiKeyLabel": {
+    "message": "Kunci API"
+  },
+  "aliasApiKeyPh": {
+    "message": "Tempel kunci API Anda"
+  },
+  "aliasSaveBtn": {
+    "message": "Simpan Pengaturan Alias"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Pengaturan alias disimpan"
+  },
+  "toastAliasCreated": {
+    "message": "Alias email dibuat"
+  },
+  "toastAliasErr": {
+    "message": "Kesalahan alias: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Umum"
+  },
+  "settingsTabSecurity": {
+    "message": "Keamanan"
+  },
+  "settingsTabData": {
+    "message": "Data"
+  },
+  "optWideLayout": {
+    "message": "Jendela lebar 2 kolom (seperti Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Muat ikon situs (mengirim domain ke DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Duplikat"
+  },
+  "toastDuplicated": {
+    "message": "Entri diduplikasi"
+  },
+  "copySuffix": {
+    "message": "(Salinan)"
+  },
+  "detailSelectPrompt": {
+    "message": "Pilih entri di kiri untuk melihat detail"
+  },
+  "openUrlTip": {
+    "message": "Buka situs"
+  },
+  "updatedLabel": {
+    "message": "Diperbarui:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "Isi"
+  },
+  "copyBtn": {
+    "message": "Salin"
+  },
+  "copiedShort": {
+    "message": "Disalin"
+  },
+  "cmdLockDesc": {
+    "message": "Kunci SovKey segera"
+  },
+  "optLockOnSystemLock": {
+    "message": "Kunci brankas saat Windows / perangkat dikunci"
+  },
+  "hotkeyHintV17": {
+    "message": "Pintasan: Ctrl+Shift+L isi • Ctrl+Shift+K kunci brankas."
+  },
+  "unlockCooldownMsg": {
+    "message": "Terlalu banyak percobaan. Tunggu {sec} dtk..."
+  },
+  "backupReminderText": {
+    "message": "Disarankan cadangkan: sudah lama tidak mengunduh cadangan terenkripsi."
+  },
+  "emergencySheetBtn": {
+    "message": "Lembar Pemulihan (Cetak/PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Lembar Pemulihan Darurat"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Cetak lembar ini, isi manual, dan simpan di tempat aman."
+  },
+  "emergencyPrintBtn": {
+    "message": "Cetak / Simpan PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Kata Sandi Utama (atau petunjuk):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Lokasi cadangan terenkripsi (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "URL WebDAV & pengguna (jika digunakan):"
+  },
+  "emergencyFieldDate": {
+    "message": "Tanggal:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Cara memulihkan di perangkat baru:"
+  },
+  "emergencyStep1": {
+    "message": "1. Pasang SovKey di Brave, Chrome, atau Firefox (PC/Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Pilih 'Pulihkan dari cadangan' atau sambungkan WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Buka dengan kata sandi utama di atas."
+  },
+  "syncTabTitle": {
+    "message": "Sinkron"
+  },
+  "syncCardTitle": {
+    "message": "Sinkronisasi Cloud"
+  },
+  "syncCardDesc": {
+    "message": "Menyinkronkan satu file terenkripsi AES-256-GCM (sovkey-vault.skdb) melalui GitHub Gist rahasia gratis atau server WebDAV Anda."
+  },
+  "syncPresetLabel": {
+    "message": "Layanan"
+  },
+  "syncPresetOff": {
+    "message": "Mati"
+  },
+  "syncPresetCustom": {
+    "message": "URL WebDAV Kustom"
+  },
+  "syncUrlLabel": {
+    "message": "URL File WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "Nama Pengguna"
+  },
+  "syncPassLabel": {
+    "message": "Kata Sandi Aplikasi"
+  },
+  "syncAutoLabel": {
+    "message": "Sinkronisasi otomatis setelah perubahan"
+  },
+  "syncSaveBtn": {
+    "message": "Simpan Pengaturan Sinkron"
+  },
+  "syncNowBtn": {
+    "message": "Sinkronkan Sekarang"
+  },
+  "syncRemotePassPh": {
+    "message": "Kata sandi utama jarak jauh (jika salt berbeda)"
+  },
+  "syncStatusNever": {
+    "message": "Belum disinkronkan"
+  },
+  "syncStatusOk": {
+    "message": "Sinkron terakhir: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Menyinkronkan..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Masukkan kata sandi utama untuk menggabungkan dengan cloud (hanya sekali)."
+  },
+  "toastSyncSaved": {
+    "message": "Pengaturan sinkron disimpan"
+  },
+  "toastSyncSuccess": {
+    "message": "Tersinkronisasi! +{added} baru, {updated} diperbarui."
+  },
+  "toastSyncErr": {
+    "message": "Kesalahan sinkron: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Sinkronisasi Langsung (Tanpa Cloud / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Transfer & gabungkan brankas terenkripsi via QR atau file lokal — tanpa server cloud."
+  },
+  "p2pSendBtn": {
+    "message": "Kirim via QR / Kode"
+  },
+  "p2pReceiveBtn": {
+    "message": "Terima & Gabung"
+  },
+  "mergeFileBtn": {
+    "message": "Gabung Cerdas dari File (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Kirim Brankas Terenkripsi"
+  },
+  "p2pSendHint": {
+    "message": "Pindai QR di ponsel (Firefox Android) atau salin kode transfer."
+  },
+  "p2pFrameLabel": {
+    "message": "Bagian {cur} dari {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Jeda"
+  },
+  "p2pPlayBtn": {
+    "message": "Putar"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Salin Kode Transfer"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Kode transfer terenkripsi disalin"
+  },
+  "p2pReceiveTitle": {
+    "message": "Terima & Gabung Brankas"
+  },
+  "p2pCameraBtn": {
+    "message": "Pindai dengan Kamera"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Hentikan Kamera"
+  },
+  "p2pScanTabBtn": {
+    "message": "Pindai dari Tab"
+  },
+  "p2pProgress": {
+    "message": "Diterima {got} dari {total} bagian"
+  },
+  "p2pPastePh": {
+    "message": "Atau tempel kode VK1:... di sini"
+  },
+  "p2pMasterPassPh": {
+    "message": "Kata sandi utama masuk (jika salt berbeda)"
+  },
+  "p2pApplyBtn": {
+    "message": "Gabungkan ke Brankas"
+  },
+  "toastMergeDone": {
+    "message": "Digabungkan! +{added} baru, {updated} diperbarui."
+  },
+  "toastCameraErr": {
+    "message": "Kamera tidak tersedia atau izin ditolak"
+  },
+  "toastInvalidTransfer": {
+    "message": "Data transfer tidak valid atau tidak lengkap"
+  },
+  "ssoProviderLabel": {
+    "message": "Metode masuk"
+  },
+  "ssoNone": {
+    "message": "Kata Sandi / Standar"
+  },
+  "ssoWallet": {
+    "message": "Dompet Web3"
+  },
+  "ssoSignInWith": {
+    "message": "Masuk dengan {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Masuk dengan {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Gunakan tombol {provider} di halaman ini"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Ingat login dengan {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Cari tombol"
+  },
+  "healthSharedWith": {
+    "message": "Sandi sama dengan: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Tag (dipisahkan koma)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Kripto, Email, Bank..."
+  },
+  "emptyTagFilter": {
+    "message": "Tidak ada entri dengan tag ini."
+  },
+  "optHideTotp": {
+    "message": "Sembunyikan kode 2FA dengan titik hingga diklik"
+  },
+  "tipRevealTotp": {
+    "message": "Klik untuk menampilkan kode 2FA"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Klik untuk menampilkan"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "Kode 2FA disalin (tersembunyi)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Gratis & Disarankan)"
+  },
+  "syncGistIdLabel": {
+    "message": "ID Gist (opsional — dibuat otomatis)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Biarkan kosong untuk mencari/membuat otomatis"
+  },
+  "syncGistTokenLabel": {
+    "message": "Token GitHub (hanya cakupan gist)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Buat token GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100% gratis & terenkripsi (AES-256-GCM). Buat token klasik hanya dengan centang 'gist' lalu tempel di bawah."
+  },
+  "optCompactCards": {
+    "message": "Kartu daftar ringkas"
+  },
+  "shortcutsCardTitle": {
+    "message": "Pintasan Keyboard"
+  },
+  "shortcutsCardDesc": {
+    "message": "Berfungsi di tata letak keyboard apa pun pada popup dan tampilan detail."
+  },
+  "kbdSearchDesc": {
+    "message": "Fokus pencarian"
+  },
+  "kbdNavDesc": {
+    "message": "Pilih entri"
+  },
+  "kbdOpenDesc": {
+    "message": "Buka atau isi otomatis"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Salin login"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Salin kata sandi"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Salin kode 2FA"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Tambah entri baru"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Isi halaman aktif (global)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Kunci brankas (global)"
+  },
+  "setupGistBtn": {
+    "message": "Masuk via GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Hubungkan GitHub Gist yang Ada"
+  },
+  "setupGistTokenPh": {
+    "message": "Token GitHub (ghp_...) atau kode pemasangan SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "Unduh & Buka Kunci"
+  },
+  "setupGistCancelBtn": {
+    "message": "Kembali"
+  },
+  "setupGistLoading": {
+    "message": "Mengunduh brankas terenkripsi dari GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Pasangkan Perangkat ke-2 (QR / Kode)"
+  },
+  "pairDeviceTitle": {
+    "message": "Pasangkan Perangkat ke-2 via GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Pindai QR atau salin kode ke ponsel atau browser lain. Hanya berisi token gist (tanpa sandi utama)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Salin Kode Pemasangan"
+  },
+  "pairCloseBtn": {
+    "message": "Tutup"
+  },
+  "toastPairCodeCopied": {
+    "message": "Kode pemasangan disalin (jaga kerahasiaannya!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Kode diterapkan! Masukkan sandi utama atau sinkronkan."
+  },
+  "toastSaltAligned": {
+    "message": "Kunci sinkronisasi disatukan!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Kunci disatukan! Tautkan ulang sidik jari di Keamanan."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Kesehatan Sandi"
+  },
+  "sortBtnTitle": {
+    "message": "Urutan"
+  },
+  "sortRecent": {
+    "message": "Terbaru"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Diperbarui"
+  },
+  "optFavoritesStrip": {
+    "message": "Bilah favorit di bawah pencarian"
+  },
+  "kdfLabel": {
+    "message": "Enkripsi (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Tingkatkan ke Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Mengenkripsi ulang brankas dengan Argon2id (64 MB, 3 iterasi) untuk ketahanan GPU lebih kuat."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Tingkatkan Sekarang"
+  },
+  "toastKdfUpgraded": {
+    "message": "Brankas ditingkatkan ke Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Ditingkatkan ke Argon2id (v2)! Tautkan ulang biometrik."
+  },
+  "tabCards": {
+    "message": "Kartu"
+  },
+  "typeCard": {
+    "message": "Kartu"
+  },
+  "cardTag": {
+    "message": "KARTU"
+  },
+  "otpTypeLabel": {
+    "message": "Tipe 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "Penghitung"
+  },
+  "hotpNextBtn": {
+    "message": "Berikutnya ↻"
+  },
+  "toastHotpNext": {
+    "message": "Penghitung HOTP maju (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Nama pemegang kartu"
+  },
+  "cardNumberLabel": {
+    "message": "Nomor kartu"
+  },
+  "cardExpiryLabel": {
+    "message": "Kedaluwarsa"
+  },
+  "cardExpMonthLabel": {
+    "message": "Bulan (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Tahun (TT)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (opsional)"
+  },
+  "fillCardBtn": {
+    "message": "Isi kartu di situs"
+  },
+  "toastCardFilled": {
+    "message": "Detail kartu diisi di halaman"
+  },
+  "toastNoCardFields": {
+    "message": "Tidak ada kolom kartu pembayaran di halaman ini"
+  },
+  "toastCardNumCopied": {
+    "message": "Nomor kartu disalin"
+  },
+  "toastCardHolderCopied": {
+    "message": "Nama pemegang disalin"
+  },
+  "toastCardExpCopied": {
+    "message": "Tanggal kedaluwarsa disalin"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV disalin"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN disalin"
+  },
+  "attachmentsTitle": {
+    "message": "Lampiran Terenkripsi (maks. 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Lampirkan file"
+  },
+  "attachmentSingleLabel": {
+    "message": "File"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Unduh file terdekripsi"
+  },
+  "storageCardTitle": {
+    "message": "Penyimpanan Lampiran"
+  },
+  "storageUsageSummary": {
+    "message": "{count} file · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Dilampirkan: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "File didekripsi dan diunduh"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "File melebihi batas 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Batas lampiran brankas (5 MB) terlampaui"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Lampiran ({count}) dilewati di QR — sinkronkan via Gist/WebDAV atau cadangan"
+  },
+  "tabIdentity": {
+    "message": "Identitas"
+  },
+  "typeIdentity": {
+    "message": "Identitas"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Nama lengkap"
+  },
+  "idEmailLabel": {
+    "message": "Email"
+  },
+  "idPhoneLabel": {
+    "message": "Telepon"
+  },
+  "idCompanyLabel": {
+    "message": "Perusahaan"
+  },
+  "idAddressLabel": {
+    "message": "Alamat jalan"
+  },
+  "idCityLabel": {
+    "message": "Kota"
+  },
+  "idPostalLabel": {
+    "message": "Kode pos"
+  },
+  "idCountryLabel": {
+    "message": "Negara"
+  },
+  "idNumberLabel": {
+    "message": "Nomor KTP / Paspor"
+  },
+  "fillIdentityBtn": {
+    "message": "Isi identitas di situs"
+  },
+  "toastIdentityFilled": {
+    "message": "Data identitas diisi di halaman"
+  },
+  "toastNoIdentityFields": {
+    "message": "Tidak ada kolom identitas atau alamat di halaman ini"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} disalin"
+  },
+  "verifyBackupBtn": {
+    "message": "Verifikasi Cadangan"
+  },
+  "verifyBackupTitle": {
+    "message": "Verifikasi Cadangan (Baca-Saja)"
+  },
+  "verifyBackupDesc": {
+    "message": "Menguji dekripsi file .skdb/.vkdb di memori tanpa mengubah brankas Anda saat ini."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Periksa Cadangan"
+  },
+  "verifyBackupOk": {
+    "message": "Cadangan valid · {kdf} · {total} entri ({logins} login, {cards} kartu, {identities} ID, {notes} catatan) · {attachments} file"
+  },
+  "verifyBackupBadPass": {
+    "message": "Kata sandi utama salah untuk file cadangan ini"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "File bukan cadangan SovKey yang valid (.skdb / .vkdb)"
+  }
+}

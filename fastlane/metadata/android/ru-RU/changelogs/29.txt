@@ -1,0 +1,7 @@
+SovKey v2.3.0:
+• Обновление под Android 16 (targetSdk 36) и полноценный Edge-to-Edge
+• Векторная адаптивная иконка и монохромная иконка Material You
+• Новый 4-й тип записи: «Личность / Документы» (включая плитку быстрого копирования)
+• Проверка бэкапа (.skdb / .vkdb) в режиме «только чтение»
+• Расширенный импорт: Proton Pass JSON/CSV, Bitwarden Identity, Chrome/Firefox/KeePassXC/1Password CSV, Aegis/2FAS HOTP
+• 100% перевод интерфейса на все 24 языка

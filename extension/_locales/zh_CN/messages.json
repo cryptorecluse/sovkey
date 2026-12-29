@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — 密码、2FA 与 Passkey"
+  },
+  "extDescription": {
+    "message": "本地加密密码管理器、2FA (TOTP) 验证器与 Passkey (WebAuthn) 管理器，支持自动填充、二维码扫描和 Windows Hello。"
+  },
+  "setupTitle": {
+    "message": "创建密码库"
+  },
+  "setupSubtitle": {
+    "message": "主密码用于在本地加密数据 (AES-256-GCM)。一旦遗忘无法找回。"
+  },
+  "masterPassLabel": {
+    "message": "主密码（至少 8 位）"
+  },
+  "masterPassPlaceholder": {
+    "message": "设置强密码"
+  },
+  "confirmPassLabel": {
+    "message": "重复主密码"
+  },
+  "confirmPassPlaceholder": {
+    "message": "再次输入密码"
+  },
+  "createAndOpen": {
+    "message": "创建并打开"
+  },
+  "orDivider": {
+    "message": "或"
+  },
+  "restoreFromBackup": {
+    "message": "从备份恢复 (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey 已锁定"
+  },
+  "unlockSubtitle": {
+    "message": "输入主密码或使用指纹解锁。"
+  },
+  "masterPassShort": {
+    "message": "主密码"
+  },
+  "enterMasterPass": {
+    "message": "输入主密码"
+  },
+  "unlockBtn": {
+    "message": "解锁"
+  },
+  "unlockBioBtn": {
+    "message": "指纹登录 (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "在新标签页打开"
+  },
+  "settingsTitle": {
+    "message": "设置、指纹、导入与备份"
+  },
+  "lockTitle": {
+    "message": "锁定密码库"
+  },
+  "addBtn": {
+    "message": "+ 添加"
+  },
+  "searchPlaceholder": {
+    "message": "按网站、名称或账号搜索..."
+  },
+  "tabAll": {
+    "message": "全部"
+  },
+  "tabSite": {
+    "message": "当前"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← 返回"
+  },
+  "newItemTitle": {
+    "message": "新建条目"
+  },
+  "editItemTitle": {
+    "message": "编辑条目"
+  },
+  "deleteBtn": {
+    "message": "删除"
+  },
+  "fieldName": {
+    "message": "名称"
+  },
+  "fieldNamePlaceholder": {
+    "message": "例如：Binance、GitHub"
+  },
+  "fieldUrl": {
+    "message": "域名 / 网址（每行一个）"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ 当前网站"
+  },
+  "fieldUsername": {
+    "message": "账号 / 邮箱"
+  },
+  "fieldPassword": {
+    "message": "密码"
+  },
+  "showBtn": {
+    "message": "显示"
+  },
+  "hideBtn": {
+    "message": "隐藏"
+  },
+  "generateBtn": {
+    "message": "生成"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "账号密码"
+  },
+  "fieldTotp": {
+    "message": "2FA 密钥（Base32 或二维码）"
+  },
+  "scanScreenBtn": {
+    "message": "屏幕扫码"
+  },
+  "scanImageBtn": {
+    "message": "选择图片"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "密钥、otpauth:// 或粘贴二维码截图 (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "2FA 验证码预览："
+  },
+  "attachedPasskeys": {
+    "message": "已绑定 Passkey"
+  },
+  "fieldNotes": {
+    "message": "备注"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "备用恢复码或说明"
+  },
+  "saveItemBtn": {
+    "message": "保存条目"
+  },
+  "settingsHeader": {
+    "message": "设置与导入"
+  },
+  "popupFileNotice": {
+    "message": "在 Firefox 中选择文件或配置 Windows Hello 时，请在新标签页打开。您可直接按 Ctrl+V 粘贴二维码截图。"
+  },
+  "openSettingsTabBtn": {
+    "message": "在新标签页打开"
+  },
+  "appearanceCardTitle": {
+    "message": "外观与语言"
+  },
+  "themeLabel": {
+    "message": "主题"
+  },
+  "themeAuto": {
+    "message": "跟随系统 (自动)"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "languageLabel": {
+    "message": "语言"
+  },
+  "languageAuto": {
+    "message": "自动（浏览器语言）"
+  },
+  "bioCardTitle": {
+    "message": "指纹解锁 (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "正在检测 Windows Hello 支持..."
+  },
+  "bioEnabledDesc": {
+    "message": "已启用指纹登录。备份恢复仍需使用主密码。"
+  },
+  "bioAvailableDesc": {
+    "message": "支持 Windows Hello。绑定指纹即可免输主密码解锁。"
+  },
+  "bioUnavailableDesc": {
+    "message": "当前浏览器未检测到 Windows Hello，请使用主密码。"
+  },
+  "bioEnableBtn": {
+    "message": "启用指纹"
+  },
+  "bioRelinkBtn": {
+    "message": "重新绑定"
+  },
+  "bioUnavailableBtn": {
+    "message": "不可用"
+  },
+  "bioDisableBtn": {
+    "message": "停用"
+  },
+  "autofillCardTitle": {
+    "message": "自动填充与 Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "自动填充账号和密码"
+  },
+  "optAutofillTotp": {
+    "message": "自动填充 2FA 验证码（交易所建议关闭 — 使用 2FA 按钮）"
+  },
+  "optInlineWidget": {
+    "message": "在输入框内显示 SovKey 按钮"
+  },
+  "optEquivDomains": {
+    "message": "识别官方镜像与区域域名"
+  },
+  "optEnablePasskeys": {
+    "message": "保存并使用 Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "在网站创建 Passkey 时，SovKey 会提示将其绑定到已有条目或使用 Windows Hello。"
+  },
+  "qrCardTitle": {
+    "message": "通过二维码 / Google Authenticator 导入 2FA"
+  },
+  "qrCardDesc": {
+    "message": "支持 otpauth:// 二维码与 Google Authenticator 导出 (otpauth-migration://)。可按 Ctrl+V 粘贴截图。"
+  },
+  "qrFromTabBtn": {
+    "message": "扫描当前页"
+  },
+  "qrFromImgBtn": {
+    "message": "从图片导入"
+  },
+  "qrUriPlaceholder": {
+    "message": "或粘贴 otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "导入 2FA 链接"
+  },
+  "importFileCardTitle": {
+    "message": "从文件导入"
+  },
+  "importFileCardDesc": {
+    "message": "支持 Brave/Chrome/Firefox CSV、Bitwarden (JSON/CSV)、Aegis、2FAS 及 otpauth 文本。"
+  },
+  "chooseFileBtn": {
+    "message": "选择文件 (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "加密备份（跨浏览器迁移）"
+  },
+  "backupCardDesc": {
+    "message": "将密码、2FA 与 Passkey 打包为一个加密文件，便于在 Brave 和 Firefox 间同步。"
+  },
+  "exportBackupBtn": {
+    "message": "下载备份"
+  },
+  "restoreBackupBtn": {
+    "message": "恢复备份"
+  },
+  "securityCardTitle": {
+    "message": "安全"
+  },
+  "autoLockLabel": {
+    "message": "自动锁定"
+  },
+  "lock5m": {
+    "message": "5 分钟后"
+  },
+  "lock15m": {
+    "message": "15 分钟后"
+  },
+  "lock30m": {
+    "message": "30 分钟后"
+  },
+  "lock60m": {
+    "message": "1 小时后"
+  },
+  "lockNever": {
+    "message": "仅在关闭浏览器时"
+  },
+  "dangerCardTitle": {
+    "message": "重置密码库"
+  },
+  "dangerCardDesc": {
+    "message": "永久删除此浏览器中的所有本地数据（密码、2FA 和 Passkey）。"
+  },
+  "wipeVaultBtn": {
+    "message": "删除所有数据"
+  },
+  "emptyVault": {
+    "message": "密码库为空。请添加条目或在设置中导入密码和 2FA。"
+  },
+  "emptyCurrent": {
+    "message": "当前网站无记录。打开“全部”并点击条目上的 🔗 即可绑定。"
+  },
+  "emptyPasskey": {
+    "message": "暂无 Passkey。在网站安全设置中创建时，SovKey 会提示保存。"
+  },
+  "emptySearch": {
+    "message": "没有匹配的结果。"
+  },
+  "untitled": {
+    "message": "未命名"
+  },
+  "noLogin": {
+    "message": "无账号"
+  },
+  "secSuffix": {
+    "message": "秒"
+  },
+  "errorWord": {
+    "message": "错误"
+  },
+  "tipLinkSite": {
+    "message": "将 {host} 绑定到此条目并填充"
+  },
+  "tipFillPage": {
+    "message": "填充到当前网页"
+  },
+  "tipCopyUser": {
+    "message": "复制账号"
+  },
+  "tipCopyPass": {
+    "message": "复制密码"
+  },
+  "tipEdit": {
+    "message": "编辑"
+  },
+  "tipCopyTotp": {
+    "message": "点击复制 2FA 验证码"
+  },
+  "toastLoginCopied": {
+    "message": "账号已复制"
+  },
+  "toastPassCopied": {
+    "message": "密码已复制"
+  },
+  "toastTotpCopied": {
+    "message": "2FA 验证码 ({code}) 已复制"
+  },
+  "toastImportSummary": {
+    "message": "{format}：已添加 {added} 条，跳过重复 {skipped} 条。"
+  },
+  "toastAddedCount": {
+    "message": "已添加 {added} 条记录"
+  },
+  "toastOpenOnSite": {
+    "message": "请在目标网页上点击 SovKey 图标打开"
+  },
+  "toastQrNoTotp": {
+    "message": "二维码中未找到 2FA 密钥"
+  },
+  "toastQrLoaded": {
+    "message": "已从二维码读取 2FA 密钥"
+  },
+  "toastFilled": {
+    "message": "已填充到当前页面"
+  },
+  "toastNoFields": {
+    "message": "未找到登录或 2FA 输入框"
+  },
+  "toastReloadPage": {
+    "message": "请刷新页面 (F5) 后重试"
+  },
+  "toastLinkedSite": {
+    "message": "已将 {host} 绑定到该条目"
+  },
+  "toastImportErr": {
+    "message": "导入失败：{msg}"
+  },
+  "toastNotBackup": {
+    "message": "不是有效的 SovKey 加密备份"
+  },
+  "confirmRestoreBackup": {
+    "message": "确定用此备份替换当前密码库？恢复后需输入该备份的主密码。"
+  },
+  "toastBackupLoaded": {
+    "message": "备份已加载，请输入主密码。"
+  },
+  "toastVaultEmpty": {
+    "message": "密码库为空"
+  },
+  "toastBackupDownloaded": {
+    "message": "加密备份已下载"
+  },
+  "toastMin8Chars": {
+    "message": "至少需要 8 个字符"
+  },
+  "toastPassMismatch": {
+    "message": "两次输入的密码不一致"
+  },
+  "toastVaultCreated": {
+    "message": "密码库已创建"
+  },
+  "toastWrongPass": {
+    "message": "主密码错误"
+  },
+  "toastVaultOpened": {
+    "message": "密码库已解锁！"
+  },
+  "toastBioOpened": {
+    "message": "已通过指纹解锁"
+  },
+  "toastBioLinked": {
+    "message": "已启用指纹 (Windows Hello)"
+  },
+  "toastBioDisabled": {
+    "message": "已停用指纹登录"
+  },
+  "toastLocked": {
+    "message": "密码库已锁定"
+  },
+  "toastDomainAdded": {
+    "message": "已添加域名 {host}"
+  },
+  "toastDomainExists": {
+    "message": "该网站已在列表中"
+  },
+  "toastPassGenerated": {
+    "message": "已生成强密码"
+  },
+  "toastInvalidTotp": {
+    "message": "2FA 密钥格式无效（需 Base32 或 otpauth://）"
+  },
+  "toastSaved": {
+    "message": "条目已保存"
+  },
+  "confirmDeleteItem": {
+    "message": "确定删除此条目（包含 2FA 和 Passkey）？"
+  },
+  "toastDeleted": {
+    "message": "条目已删除"
+  },
+  "confirmDeletePasskey": {
+    "message": "删除 {rpId} 的 Passkey？若无其他登录方式可能无法访问。"
+  },
+  "toastPasteOtpUri": {
+    "message": "请粘贴 otpauth:// 或 otpauth-migration:// 链接"
+  },
+  "toastSettingSaved": {
+    "message": "设置已保存"
+  },
+  "confirmWipeVault": {
+    "message": "确定永久删除此浏览器中的所有密码、2FA 和 Passkey？"
+  },
+  "toastWiped": {
+    "message": "密码库已清空"
+  },
+  "bioErrCancelled": {
+    "message": "指纹验证已取消或超时"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox 阻止了 WebAuthn：请升级至 Firefox 150+ 并在 about:addons → SovKey 中开启权限"
+  },
+  "bioErrSecurity": {
+    "message": "浏览器在扩展页面阻止了 WebAuthn"
+  },
+  "bioErrNoPrf": {
+    "message": "当前 Windows 或浏览器版本不支持 Windows Hello PRF 密钥"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / 指纹设备不可用"
+  },
+  "bioErrDecrypt": {
+    "message": "解密失败。请用主密码登录后重新绑定指纹。"
+  },
+  "qrErrNotFound": {
+    "message": "图片中未检测到二维码"
+  },
+  "impErrBadFile": {
+    "message": "不支持或空的导入文件"
+  },
+  "widgetPassword": {
+    "message": "密码"
+  },
+  "widgetLockedInfo": {
+    "message": "密码库已锁定。请点击浏览器工具栏上的 SovKey 图标。"
+  },
+  "pkLockedDesc": {
+    "message": "SovKey 已锁定。请点击工具栏图标解锁后，再点击“继续”。"
+  },
+  "pkSite": {
+    "message": "网站"
+  },
+  "pkDomain": {
+    "message": "域名"
+  },
+  "pkAccount": {
+    "message": "账号"
+  },
+  "pkUnnamed": {
+    "message": "未命名"
+  },
+  "pkContinueUnlocked": {
+    "message": "已解锁 — 继续"
+  },
+  "pkCancel": {
+    "message": "取消"
+  },
+  "pkSavePrompt": {
+    "message": "将 Passkey 保存到 SovKey？"
+  },
+  "pkCreateTitle": {
+    "message": "在 SovKey 中创建 Passkey？"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "SovKey 中已存在该账号的 Passkey。您可以使用 Windows Hello 或再创建一个密钥。"
+  },
+  "pkWhereToSave": {
+    "message": "保存到"
+  },
+  "pkAttachTo": {
+    "message": "绑定到：{name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ 创建新条目"
+  },
+  "pkSaveBtn": {
+    "message": "保存 Passkey 到 SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "使用 SovKey 的 Passkey 登录？"
+  },
+  "pkConfirmTitle": {
+    "message": "确认登录 / 操作 (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "确认"
+  },
+  "cmdAutofillDesc": {
+    "message": "自动填充当前页面的登录信息或 2FA"
+  },
+  "typeLogin": {
+    "message": "登录信息"
+  },
+  "typeNote": {
+    "message": "安全笔记"
+  },
+  "noteTag": {
+    "message": "笔记"
+  },
+  "tipFavorite": {
+    "message": "置顶收藏"
+  },
+  "tipCopyNote": {
+    "message": "复制笔记"
+  },
+  "toastNoteCopied": {
+    "message": "笔记已复制"
+  },
+  "toastClipboardCleared": {
+    "message": "剪贴板已清空"
+  },
+  "toastFavAdded": {
+    "message": "已添加到收藏"
+  },
+  "toastFavRemoved": {
+    "message": "已取消收藏"
+  },
+  "genOptionsTitle": {
+    "message": "生成器设置"
+  },
+  "genModePassword": {
+    "message": "随机密码"
+  },
+  "genModePassphrase": {
+    "message": "助记短语"
+  },
+  "genLength": {
+    "message": "长度"
+  },
+  "genWords": {
+    "message": "词数"
+  },
+  "genSeparator": {
+    "message": "分隔符"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "排除 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "首字母大写"
+  },
+  "genAddNumber": {
+    "message": "含数字"
+  },
+  "genHistoryTitle": {
+    "message": "最近生成（本次会话）"
+  },
+  "genHistoryEmpty": {
+    "message": "暂无生成记录"
+  },
+  "genUseBtn": {
+    "message": "使用"
+  },
+  "strengthWeak": {
+    "message": "弱"
+  },
+  "strengthFair": {
+    "message": "一般"
+  },
+  "strengthGood": {
+    "message": "良好"
+  },
+  "strengthStrong": {
+    "message": "强"
+  },
+  "optPromptSave": {
+    "message": "登录或修改密码后提示保存/更新"
+  },
+  "hotkeyHint": {
+    "message": "快捷键：Ctrl+Shift+L 快速填充当前页面。"
+  },
+  "clipboardClearLabel": {
+    "message": "自动清空剪贴板"
+  },
+  "clipOff": {
+    "message": "关闭"
+  },
+  "clip15s": {
+    "message": "15 秒后"
+  },
+  "clip30s": {
+    "message": "30 秒后"
+  },
+  "clip60s": {
+    "message": "60 秒后"
+  },
+  "changeMasterBtn": {
+    "message": "修改主密码"
+  },
+  "currentPassLabel": {
+    "message": "当前主密码"
+  },
+  "newPassLabel": {
+    "message": "新主密码（至少 8 位）"
+  },
+  "confirmNewPassLabel": {
+    "message": "重复新主密码"
+  },
+  "saveNewMasterBtn": {
+    "message": "更新主密码"
+  },
+  "toastMasterChanged": {
+    "message": "主密码已更新！"
+  },
+  "toastMasterChangedBio": {
+    "message": "主密码已更新，请重新绑定 Windows Hello。"
+  },
+  "toastCurrentPassWrong": {
+    "message": "当前主密码错误"
+  },
+  "healthCardTitle": {
+    "message": "密码健康检查（离线）"
+  },
+  "healthAllGood": {
+    "message": "所有密码均足够安全且唯一！"
+  },
+  "healthSummary": {
+    "message": "弱密码：{weak} • 重复使用：{reused}"
+  },
+  "healthWeakTag": {
+    "message": "弱密码"
+  },
+  "healthReusedTag": {
+    "message": "重复 ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "暂无可检查的密码。"
+  },
+  "trashCardTitle": {
+    "message": "回收站（30 天）"
+  },
+  "trashCardDesc": {
+    "message": "删除的条目将保留 30 天，之后永久清除。"
+  },
+  "openTrashBtn": {
+    "message": "打开回收站 ({count})"
+  },
+  "trashTitle": {
+    "message": "回收站"
+  },
+  "emptyTrashBtn": {
+    "message": "清空"
+  },
+  "trashEmpty": {
+    "message": "回收站为空。"
+  },
+  "trashDaysLeft": {
+    "message": "剩余 {days} 天"
+  },
+  "restoreBtn": {
+    "message": "恢复"
+  },
+  "deleteForeverBtn": {
+    "message": "彻底删除"
+  },
+  "toastMovedToTrash": {
+    "message": "已移至回收站（保留 30 天）"
+  },
+  "toastRestored": {
+    "message": "条目已恢复"
+  },
+  "confirmDeleteForever": {
+    "message": "确定彻底删除此条目？此操作不可撤销。"
+  },
+  "confirmEmptyTrash": {
+    "message": "确定永久删除回收站中的所有条目？"
+  },
+  "toastTrashEmptied": {
+    "message": "回收站已清空"
+  },
+  "plainExportTitle": {
+    "message": "明文导出（用于迁移）"
+  },
+  "plainExportWarn": {
+    "message": "警告：CSV/JSON 文件未加密！迁移完成后请立即删除。"
+  },
+  "exportCsvBtn": {
+    "message": "导出 CSV"
+  },
+  "exportJsonBtn": {
+    "message": "导出 JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "输入主密码以确认导出"
+  },
+  "toastPlainExported": {
+    "message": "已导出 ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "保存登录信息到 SovKey？"
+  },
+  "saveBarUpdateTitle": {
+    "message": "更新 SovKey 中的密码？"
+  },
+  "saveBarSaveBtn": {
+    "message": "保存"
+  },
+  "saveBarUpdateBtn": {
+    "message": "更新"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "另存为新条目"
+  },
+  "saveBarDismissBtn": {
+    "message": "暂不"
+  },
+  "saveBarSavedMsg": {
+    "message": "已保存到 SovKey！"
+  },
+  "pageToastLocked": {
+    "message": "SovKey 已锁定，请点击工具栏图标解锁。"
+  },
+  "pageToastNoMatch": {
+    "message": "未找到此网站的保存记录。"
+  },
+  "pageToastFilled": {
+    "message": "已由 SovKey 填充"
+  },
+  "urlMatchLabel": {
+    "message": "网址匹配规则"
+  },
+  "matchBase": {
+    "message": "主域名（默认）"
+  },
+  "matchHost": {
+    "message": "精确主机名"
+  },
+  "matchOrigin": {
+    "message": "精确主机名 + 端口"
+  },
+  "matchNever": {
+    "message": "从不自动填充"
+  },
+  "passHistoryTitle": {
+    "message": "密码历史 ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "暂无历史密码"
+  },
+  "toastOldPassCopied": {
+    "message": "已复制旧密码"
+  },
+  "toastOldPassRestored": {
+    "message": "已恢复旧密码"
+  },
+  "customFieldsTitle": {
+    "message": "自定义字段"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ 添加字段"
+  },
+  "customFieldNamePh": {
+    "message": "字段名（如 PIN、UID）"
+  },
+  "customFieldValPh": {
+    "message": "值"
+  },
+  "customFieldHiddenTip": {
+    "message": "隐藏内容"
+  },
+  "toastFieldCopied": {
+    "message": "已复制 {name}"
+  },
+  "ctxFill": {
+    "message": "SovKey：填充登录 / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey：生成并插入强密码"
+  },
+  "pageToastPassGen": {
+    "message": "已插入并复制强密码"
+  },
+  "hibpCheckBtn": {
+    "message": "检查数据泄露 (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "安全检查中 (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "仅发送 SHA-1 哈希的前 5 位字符，您的密码永远不会离开本机。"
+  },
+  "hibpAllClean": {
+    "message": "未发现泄露的密码！"
+  },
+  "hibpFoundCount": {
+    "message": "发现已泄露密码：{count}"
+  },
+  "hibpError": {
+    "message": "无法连接到 HIBP 服务"
+  },
+  "healthBreachedTag": {
+    "message": "已泄露"
+  },
+  "aliasCardTitle": {
+    "message": "邮箱别名（可选）"
+  },
+  "aliasCardDesc": {
+    "message": "使用您自己的 SimpleLogin 或 Addy.io API 密钥一键生成匿名邮箱（加密保存在密码库中）。"
+  },
+  "aliasProviderLabel": {
+    "message": "服务商"
+  },
+  "aliasOff": {
+    "message": "关闭"
+  },
+  "aliasApiKeyLabel": {
+    "message": "API 密钥"
+  },
+  "aliasApiKeyPh": {
+    "message": "粘贴您的 API 密钥"
+  },
+  "aliasSaveBtn": {
+    "message": "保存别名设置"
+  },
+  "aliasGenBtn": {
+    "message": "+ 别名"
+  },
+  "toastAliasSaved": {
+    "message": "别名设置已保存"
+  },
+  "toastAliasCreated": {
+    "message": "已生成邮箱别名"
+  },
+  "toastAliasErr": {
+    "message": "别名错误：{msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "常规"
+  },
+  "settingsTabSecurity": {
+    "message": "安全"
+  },
+  "settingsTabData": {
+    "message": "数据"
+  },
+  "optWideLayout": {
+    "message": "宽屏双栏窗口（类似 Proton Pass）"
+  },
+  "optShowFavicons": {
+    "message": "加载网站图标（向 DuckDuckGo 请求域名图标）"
+  },
+  "duplicateBtn": {
+    "message": "复制条目"
+  },
+  "toastDuplicated": {
+    "message": "已复制条目"
+  },
+  "copySuffix": {
+    "message": "(副本)"
+  },
+  "detailSelectPrompt": {
+    "message": "选择左侧条目以查看详情"
+  },
+  "openUrlTip": {
+    "message": "打开网站"
+  },
+  "updatedLabel": {
+    "message": "更新于："
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "填充"
+  },
+  "copyBtn": {
+    "message": "复制"
+  },
+  "copiedShort": {
+    "message": "已复制"
+  },
+  "cmdLockDesc": {
+    "message": "立即锁定 SovKey"
+  },
+  "optLockOnSystemLock": {
+    "message": "Windows / 设备锁屏时自动锁定"
+  },
+  "hotkeyHintV17": {
+    "message": "快捷键：Ctrl+Shift+L 自动填充 • Ctrl+Shift+K 立即锁定。"
+  },
+  "unlockCooldownMsg": {
+    "message": "尝试次数过多，请等待 {sec} 秒..."
+  },
+  "backupReminderText": {
+    "message": "建议备份：您最近尚未下载加密备份文件。"
+  },
+  "emergencySheetBtn": {
+    "message": "可打印紧急恢复表 (PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — 紧急恢复表"
+  },
+  "emergencySheetSubtitle": {
+    "message": "请打印此表并手写填写，妥善保管。SovKey 绝不会打印您的实际密码。"
+  },
+  "emergencyPrintBtn": {
+    "message": "打印 / 保存为 PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "主密码（或个人提示）："
+  },
+  "emergencyFieldBackup": {
+    "message": "加密备份文件 (.skdb / .vkdb / .json) 存放位置："
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV 同步地址与用户名（如启用）："
+  },
+  "emergencyFieldDate": {
+    "message": "更新日期："
+  },
+  "emergencyChecklistTitle": {
+    "message": "如何在新设备上恢复："
+  },
+  "emergencyStep1": {
+    "message": "1. 在 Brave、Chrome 或 Firefox（电脑或 Android）安装 SovKey。"
+  },
+  "emergencyStep2": {
+    "message": "2. 选择“从备份恢复”或连接 WebDAV 同步。"
+  },
+  "emergencyStep3": {
+    "message": "3. 使用上方记录的主密码解锁。"
+  },
+  "syncTabTitle": {
+    "message": "同步"
+  },
+  "syncCardTitle": {
+    "message": "云端同步"
+  },
+  "syncCardDesc": {
+    "message": "通过免费私密 GitHub Gist 或自建 WebDAV 服务器同步单个 AES-256-GCM 加密文件 (sovkey-vault.skdb)。"
+  },
+  "syncPresetLabel": {
+    "message": "云服务预设"
+  },
+  "syncPresetOff": {
+    "message": "关闭"
+  },
+  "syncPresetCustom": {
+    "message": "自定义 WebDAV 地址"
+  },
+  "syncUrlLabel": {
+    "message": "WebDAV 文件地址"
+  },
+  "syncUserLabel": {
+    "message": "用户名"
+  },
+  "syncPassLabel": {
+    "message": "应用专用密码"
+  },
+  "syncAutoLabel": {
+    "message": "修改后自动同步"
+  },
+  "syncSaveBtn": {
+    "message": "保存同步设置"
+  },
+  "syncNowBtn": {
+    "message": "立即同步"
+  },
+  "syncRemotePassPh": {
+    "message": "远程密码库主密码（仅盐值不同时需要）"
+  },
+  "syncStatusNever": {
+    "message": "尚未同步"
+  },
+  "syncStatusOk": {
+    "message": "上次同步：{time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "正在同步..."
+  },
+  "syncNeedMasterPass": {
+    "message": "请在下方输入主密码以首次合并云端密码库（仅需一次）。"
+  },
+  "toastSyncSaved": {
+    "message": "同步设置已保存"
+  },
+  "toastSyncSuccess": {
+    "message": "同步完成！新增 {added}，更新 {updated}。"
+  },
+  "toastSyncErr": {
+    "message": "同步失败：{msg}"
+  },
+  "p2pCardTitle": {
+    "message": "设备直传（无云端 / Android）"
+  },
+  "p2pCardDesc": {
+    "message": "通过二维码或本地文件直接传输并智能合并加密库，无需任何云服务器。"
+  },
+  "p2pSendBtn": {
+    "message": "通过二维码 / 代码发送"
+  },
+  "p2pReceiveBtn": {
+    "message": "接收并合并"
+  },
+  "mergeFileBtn": {
+    "message": "智能合并文件 (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "发送加密密码库"
+  },
+  "p2pSendHint": {
+    "message": "使用手机（Firefox Android）或另一浏览器扫描二维码，或复制加密传输代码。"
+  },
+  "p2pFrameLabel": {
+    "message": "第 {cur} / {total} 部分"
+  },
+  "p2pPauseBtn": {
+    "message": "暂停"
+  },
+  "p2pPlayBtn": {
+    "message": "继续"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "复制传输代码"
+  },
+  "toastTransferCodeCopied": {
+    "message": "已复制加密传输代码"
+  },
+  "p2pReceiveTitle": {
+    "message": "接收并合并密码库"
+  },
+  "p2pCameraBtn": {
+    "message": "摄像头扫码"
+  },
+  "p2pStopCameraBtn": {
+    "message": "关闭摄像头"
+  },
+  "p2pScanTabBtn": {
+    "message": "扫描当前标签页"
+  },
+  "p2pProgress": {
+    "message": "已接收 {got} / {total} 部分"
+  },
+  "p2pPastePh": {
+    "message": "或在此粘贴 VK1:... 传输代码"
+  },
+  "p2pMasterPassPh": {
+    "message": "传入库的主密码（盐值不同时需要）"
+  },
+  "p2pApplyBtn": {
+    "message": "合并到密码库"
+  },
+  "toastMergeDone": {
+    "message": "合并完成！新增 {added}，更新 {updated}。"
+  },
+  "toastCameraErr": {
+    "message": "摄像头不可用或未授权"
+  },
+  "toastInvalidTransfer": {
+    "message": "传输数据无效或不完整"
+  },
+  "ssoProviderLabel": {
+    "message": "登录方式"
+  },
+  "ssoNone": {
+    "message": "密码 / 常规"
+  },
+  "ssoWallet": {
+    "message": "Web3 钱包"
+  },
+  "ssoSignInWith": {
+    "message": "通过 {provider} 登录"
+  },
+  "ssoReminderTitle": {
+    "message": "通过 {provider} 登录"
+  },
+  "ssoReminderHint": {
+    "message": "请点击页面上的 {provider} 登录按钮"
+  },
+  "ssoSaveBarTitle": {
+    "message": "记住通过 {provider} 登录？"
+  },
+  "ssoHighlightBtn": {
+    "message": "定位按钮"
+  },
+  "healthSharedWith": {
+    "message": "密码与以下重复：{names}"
+  },
+  "tagsFieldLabel": {
+    "message": "标签（逗号分隔）"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "加密, 邮箱, 银行..."
+  },
+  "emptyTagFilter": {
+    "message": "没有包含此标签的条目。"
+  },
+  "optHideTotp": {
+    "message": "点击前用圆点隐藏 2FA 验证码（隐私模式）"
+  },
+  "tipRevealTotp": {
+    "message": "点击显示 2FA 验证码"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • 点击显示"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "已复制 2FA 验证码（隐藏）"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist（免费推荐）"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID（可选 — 自动创建）"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "留空以自动查找或创建私密 Gist"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub 令牌（仅需 gist 权限）"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "创建 GitHub 令牌 (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100% 免费且本地 AES-256-GCM 加密。创建仅勾选 'gist' 权限的经典令牌并粘贴到下方。"
+  },
+  "optCompactCards": {
+    "message": "紧凑列表卡片"
+  },
+  "shortcutsCardTitle": {
+    "message": "键盘快捷键"
+  },
+  "shortcutsCardDesc": {
+    "message": "在弹窗与详情页中支持任意键盘布局。"
+  },
+  "kbdSearchDesc": {
+    "message": "聚焦搜索框"
+  },
+  "kbdNavDesc": {
+    "message": "选择条目"
+  },
+  "kbdOpenDesc": {
+    "message": "打开或自动填充选中项"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "复制账号"
+  },
+  "kbdCopyPassDesc": {
+    "message": "复制密码"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "复制 2FA 验证码"
+  },
+  "kbdNewEntryDesc": {
+    "message": "新建条目"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "填充当前网页（全局）"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "锁定密码库（全局）"
+  },
+  "setupGistBtn": {
+    "message": "通过 GitHub Gist 登录"
+  },
+  "setupGistTitle": {
+    "message": "连接已有 GitHub Gist"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub 令牌 (ghp_...) 或 SKGH:... 配对码"
+  },
+  "setupGistConnectBtn": {
+    "message": "下载并解锁"
+  },
+  "setupGistCancelBtn": {
+    "message": "返回"
+  },
+  "setupGistLoading": {
+    "message": "正在从 GitHub 下载加密密码库..."
+  },
+  "pairDeviceBtn": {
+    "message": "配对第二台设备（二维码 / 配对码）"
+  },
+  "pairDeviceTitle": {
+    "message": "通过 GitHub Gist 配对设备"
+  },
+  "pairDeviceHint": {
+    "message": "在手机或另一台浏览器上扫描二维码或复制配对码。仅包含 gist 令牌，不含主密码。"
+  },
+  "pairCopyCodeBtn": {
+    "message": "复制配对码"
+  },
+  "pairCloseBtn": {
+    "message": "关闭"
+  },
+  "toastPairCodeCopied": {
+    "message": "已复制配对码（请妥善保密！）"
+  },
+  "toastPairCodeApplied": {
+    "message": "已应用配对码！请输入主密码或开始同步。"
+  },
+  "toastSaltAligned": {
+    "message": "同步密钥已统一！"
+  },
+  "toastSaltAlignedBio": {
+    "message": "同步密钥已统一！请在安全设置中重新绑定生物识别。"
+  },
+  "healthAuditBtnTitle": {
+    "message": "密码健康"
+  },
+  "sortBtnTitle": {
+    "message": "排序方式"
+  },
+  "sortRecent": {
+    "message": "最近"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "已更新"
+  },
+  "optFavoritesStrip": {
+    "message": "搜索栏下方显示收藏栏"
+  },
+  "kdfLabel": {
+    "message": "加密算法 (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "升级加密至 Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "使用 Argon2id（64 MB，3 次迭代）重新加密密码库，大幅提升抗 GPU 暴力破解能力。"
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "立即升级"
+  },
+  "toastKdfUpgraded": {
+    "message": "密码库已升级至 Argon2id (v2)！"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "已升级至 Argon2id (v2)！请重新绑定指纹/生物识别。"
+  },
+  "tabCards": {
+    "message": "银行卡"
+  },
+  "typeCard": {
+    "message": "银行卡"
+  },
+  "cardTag": {
+    "message": "卡"
+  },
+  "otpTypeLabel": {
+    "message": "2FA 类型"
+  },
+  "hotpCounterLabel": {
+    "message": "计数器"
+  },
+  "hotpNextBtn": {
+    "message": "下一个 ↻"
+  },
+  "toastHotpNext": {
+    "message": "HOTP 计数器已更新 (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "持卡人姓名"
+  },
+  "cardNumberLabel": {
+    "message": "卡号"
+  },
+  "cardExpiryLabel": {
+    "message": "有效期"
+  },
+  "cardExpMonthLabel": {
+    "message": "月份 (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "年份 (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN（可选）"
+  },
+  "fillCardBtn": {
+    "message": "在网页填入银行卡"
+  },
+  "toastCardFilled": {
+    "message": "银行卡信息已填入页面"
+  },
+  "toastNoCardFields": {
+    "message": "当前页面未找到银行卡输入框"
+  },
+  "toastCardNumCopied": {
+    "message": "卡号已复制"
+  },
+  "toastCardHolderCopied": {
+    "message": "持卡人已复制"
+  },
+  "toastCardExpCopied": {
+    "message": "有效期已复制"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV 已复制"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN 已复制"
+  },
+  "attachmentsTitle": {
+    "message": "加密附件（单个限 1 MB）"
+  },
+  "attachFileBtn": {
+    "message": "+ 添加附件"
+  },
+  "attachmentSingleLabel": {
+    "message": "文件"
+  },
+  "downloadAttachmentBtn": {
+    "message": "下载解密后的文件"
+  },
+  "storageCardTitle": {
+    "message": "加密附件空间"
+  },
+  "storageUsageSummary": {
+    "message": "{count} 个文件 · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "已附加：{name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "文件已解密并下载"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "文件超过 1 MB 限制"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "已超过密码库附件总限额 (5 MB)"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "二维码传输已跳过 {count} 个附件 — 请通过 Gist/WebDAV 或备份同步"
+  },
+  "tabIdentity": {
+    "message": "身份"
+  },
+  "typeIdentity": {
+    "message": "身份"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "姓名"
+  },
+  "idEmailLabel": {
+    "message": "邮箱"
+  },
+  "idPhoneLabel": {
+    "message": "电话"
+  },
+  "idCompanyLabel": {
+    "message": "公司 / 组织"
+  },
+  "idAddressLabel": {
+    "message": "街道地址"
+  },
+  "idCityLabel": {
+    "message": "城市"
+  },
+  "idPostalLabel": {
+    "message": "邮编"
+  },
+  "idCountryLabel": {
+    "message": "国家/地区"
+  },
+  "idNumberLabel": {
+    "message": "证件 / 护照号"
+  },
+  "fillIdentityBtn": {
+    "message": "在网页填入身份信息"
+  },
+  "toastIdentityFilled": {
+    "message": "身份信息已填入页面"
+  },
+  "toastNoIdentityFields": {
+    "message": "当前页面未找到姓名或地址输入框"
+  },
+  "toastIdFieldCopied": {
+    "message": "已复制 {label}"
+  },
+  "verifyBackupBtn": {
+    "message": "校验备份"
+  },
+  "verifyBackupTitle": {
+    "message": "只读备份校验"
+  },
+  "verifyBackupDesc": {
+    "message": "在内存中测试解密 .skdb/.vkdb 备份文件，不会修改当前密码库。"
+  },
+  "verifyBackupRunBtn": {
+    "message": "开始校验"
+  },
+  "verifyBackupOk": {
+    "message": "备份有效 · {kdf} · 共 {total} 条（登录 {logins}，银行卡 {cards}，身份 {identities}，笔记 {notes}）· 附件 {attachments} 个"
+  },
+  "verifyBackupBadPass": {
+    "message": "此备份文件的主密码不正确"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "文件不是有效的 SovKey 备份 (.skdb / .vkdb)"
+  }
+}

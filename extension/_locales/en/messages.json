@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Passwords, 2FA & Passkey"
+  },
+  "extDescription": {
+    "message": "Local encrypted password manager, 2FA (TOTP) authenticator, and Passkey (WebAuthn) manager with autofill, QR scanner, and Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Create Vault"
+  },
+  "setupSubtitle": {
+    "message": "Your master password encrypts the vault locally (AES-256-GCM). It cannot be recovered if lost."
+  },
+  "masterPassLabel": {
+    "message": "Master password (min 8 chars)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Create a strong password"
+  },
+  "confirmPassLabel": {
+    "message": "Repeat master password"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Repeat password"
+  },
+  "createAndOpen": {
+    "message": "Create & Open"
+  },
+  "orDivider": {
+    "message": "or"
+  },
+  "restoreFromBackup": {
+    "message": "Restore from backup (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey is Locked"
+  },
+  "unlockSubtitle": {
+    "message": "Enter your master password or use your fingerprint."
+  },
+  "masterPassShort": {
+    "message": "Master password"
+  },
+  "enterMasterPass": {
+    "message": "Enter master password"
+  },
+  "unlockBtn": {
+    "message": "Unlock"
+  },
+  "unlockBioBtn": {
+    "message": "Sign in with Fingerprint (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Open in a separate tab"
+  },
+  "settingsTitle": {
+    "message": "Settings, fingerprint, import & backup"
+  },
+  "lockTitle": {
+    "message": "Lock vault"
+  },
+  "addBtn": {
+    "message": "+ Add"
+  },
+  "searchPlaceholder": {
+    "message": "Search by site, name, or login..."
+  },
+  "tabAll": {
+    "message": "All"
+  },
+  "tabSite": {
+    "message": "Site"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Back"
+  },
+  "newItemTitle": {
+    "message": "New Entry"
+  },
+  "editItemTitle": {
+    "message": "Edit Entry"
+  },
+  "deleteBtn": {
+    "message": "Delete"
+  },
+  "fieldName": {
+    "message": "Name"
+  },
+  "fieldNamePlaceholder": {
+    "message": "e.g., Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Domains / URLs (one per line)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Current site"
+  },
+  "fieldUsername": {
+    "message": "Login / Email"
+  },
+  "fieldPassword": {
+    "message": "Password"
+  },
+  "showBtn": {
+    "message": "Show"
+  },
+  "hideBtn": {
+    "message": "Hide"
+  },
+  "generateBtn": {
+    "message": "Generate"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Account password"
+  },
+  "fieldTotp": {
+    "message": "2FA Secret Key (Base32 or QR)"
+  },
+  "scanScreenBtn": {
+    "message": "From screen"
+  },
+  "scanImageBtn": {
+    "message": "From image"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Key, otpauth:// or paste QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "2FA code preview:"
+  },
+  "attachedPasskeys": {
+    "message": "Linked Passkeys"
+  },
+  "fieldNotes": {
+    "message": "Notes"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Backup codes or comments"
+  },
+  "saveItemBtn": {
+    "message": "Save Entry"
+  },
+  "settingsHeader": {
+    "message": "Settings & Import"
+  },
+  "popupFileNotice": {
+    "message": "To pick files or set up Windows Hello in Firefox, open this page in a tab. You can paste QR screenshots right here with Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Open in a separate tab"
+  },
+  "appearanceCardTitle": {
+    "message": "Appearance & Language"
+  },
+  "themeLabel": {
+    "message": "Theme"
+  },
+  "themeAuto": {
+    "message": "System (Auto)"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "languageLabel": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Auto (Browser)"
+  },
+  "bioCardTitle": {
+    "message": "Fingerprint (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Checking Windows Hello support..."
+  },
+  "bioEnabledDesc": {
+    "message": "Fingerprint sign-in is enabled. Your master password remains primary for backups."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello is available. Link your fingerprint to unlock without a password."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello is not available in this browser. Use your master password."
+  },
+  "bioEnableBtn": {
+    "message": "Enable Fingerprint"
+  },
+  "bioRelinkBtn": {
+    "message": "Re-link"
+  },
+  "bioUnavailableBtn": {
+    "message": "Unavailable"
+  },
+  "bioDisableBtn": {
+    "message": "Disable"
+  },
+  "autofillCardTitle": {
+    "message": "Autofill & Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Auto-fill login and password"
+  },
+  "optAutofillTotp": {
+    "message": "Auto-fill 2FA code (keep off for exchanges — use 2FA button)"
+  },
+  "optInlineWidget": {
+    "message": "Show SovKey button inside input fields"
+  },
+  "optEquivDomains": {
+    "message": "Match official mirrors & regional domains"
+  },
+  "optEnablePasskeys": {
+    "message": "Save and use Passkeys (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "When creating a Passkey on a site, SovKey will offer to attach it to an existing entry or use Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Import 2FA via QR & Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Supports otpauth:// QR codes and Google Authenticator export (otpauth-migration://). Press Ctrl+V to paste a QR screenshot."
+  },
+  "qrFromTabBtn": {
+    "message": "QR from tab"
+  },
+  "qrFromImgBtn": {
+    "message": "QR from image"
+  },
+  "qrUriPlaceholder": {
+    "message": "Or paste otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Import 2FA links"
+  },
+  "importFileCardTitle": {
+    "message": "Import from File"
+  },
+  "importFileCardDesc": {
+    "message": "CSV from Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// and otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Choose file (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Encrypted Backup (Cross-Browser)"
+  },
+  "backupCardDesc": {
+    "message": "Saves passwords, 2FA, and Passkeys into one encrypted file for transfer between Brave and Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Download Backup"
+  },
+  "restoreBackupBtn": {
+    "message": "Restore"
+  },
+  "securityCardTitle": {
+    "message": "Security"
+  },
+  "autoLockLabel": {
+    "message": "Auto-lock vault"
+  },
+  "lock5m": {
+    "message": "After 5 minutes"
+  },
+  "lock15m": {
+    "message": "After 15 minutes"
+  },
+  "lock30m": {
+    "message": "After 30 minutes"
+  },
+  "lock60m": {
+    "message": "After 1 hour"
+  },
+  "lockNever": {
+    "message": "Only when browser closes"
+  },
+  "dangerCardTitle": {
+    "message": "Reset Vault"
+  },
+  "dangerCardDesc": {
+    "message": "Permanently deletes local data (passwords, 2FA, and Passkeys) from this browser."
+  },
+  "wipeVaultBtn": {
+    "message": "Delete All Data"
+  },
+  "emptyVault": {
+    "message": "Your vault is empty. Add an entry or import passwords and 2FA in Settings."
+  },
+  "emptyCurrent": {
+    "message": "No entries for this domain. Open All and click the link icon on an entry to bind this site."
+  },
+  "emptyPasskey": {
+    "message": "No saved Passkeys yet. Create a Passkey on any site — SovKey will offer to save it."
+  },
+  "emptySearch": {
+    "message": "Nothing matches your filter."
+  },
+  "untitled": {
+    "message": "Untitled"
+  },
+  "noLogin": {
+    "message": "No login"
+  },
+  "secSuffix": {
+    "message": "s"
+  },
+  "errorWord": {
+    "message": "Error"
+  },
+  "tipLinkSite": {
+    "message": "Link {host} to this entry and fill"
+  },
+  "tipFillPage": {
+    "message": "Fill on current site"
+  },
+  "tipCopyUser": {
+    "message": "Copy login"
+  },
+  "tipCopyPass": {
+    "message": "Copy password"
+  },
+  "tipEdit": {
+    "message": "Edit"
+  },
+  "tipCopyTotp": {
+    "message": "Click to copy 2FA code"
+  },
+  "toastLoginCopied": {
+    "message": "Login copied"
+  },
+  "toastPassCopied": {
+    "message": "Password copied"
+  },
+  "toastTotpCopied": {
+    "message": "2FA code ({code}) copied"
+  },
+  "toastImportSummary": {
+    "message": "{format}: added {added}, skipped duplicates {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Entries added: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Open SovKey by clicking its icon on the target page"
+  },
+  "toastQrNoTotp": {
+    "message": "No 2FA key found in QR code"
+  },
+  "toastQrLoaded": {
+    "message": "2FA key scanned from QR code"
+  },
+  "toastFilled": {
+    "message": "Credentials filled on page"
+  },
+  "toastNoFields": {
+    "message": "No login or 2FA fields found on this page"
+  },
+  "toastReloadPage": {
+    "message": "Reload the page (F5) and try again"
+  },
+  "toastLinkedSite": {
+    "message": "Linked {host} to entry"
+  },
+  "toastImportErr": {
+    "message": "Import error: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Not a valid SovKey encrypted backup"
+  },
+  "confirmRestoreBackup": {
+    "message": "Replace your current vault with this backup? You will need the backup's master password."
+  },
+  "toastBackupLoaded": {
+    "message": "Backup loaded. Enter master password."
+  },
+  "toastVaultEmpty": {
+    "message": "Vault is empty"
+  },
+  "toastBackupDownloaded": {
+    "message": "Encrypted backup downloaded"
+  },
+  "toastMin8Chars": {
+    "message": "Minimum 8 characters"
+  },
+  "toastPassMismatch": {
+    "message": "Passwords do not match"
+  },
+  "toastVaultCreated": {
+    "message": "Vault created"
+  },
+  "toastWrongPass": {
+    "message": "Incorrect master password"
+  },
+  "toastVaultOpened": {
+    "message": "Vault unlocked!"
+  },
+  "toastBioOpened": {
+    "message": "Unlocked with fingerprint"
+  },
+  "toastBioLinked": {
+    "message": "Fingerprint (Windows Hello) enabled"
+  },
+  "toastBioDisabled": {
+    "message": "Fingerprint sign-in disabled"
+  },
+  "toastLocked": {
+    "message": "Vault locked"
+  },
+  "toastDomainAdded": {
+    "message": "Added domain {host}"
+  },
+  "toastDomainExists": {
+    "message": "This site is already in the list"
+  },
+  "toastPassGenerated": {
+    "message": "Strong password generated"
+  },
+  "toastInvalidTotp": {
+    "message": "Invalid 2FA key format (Base32 or otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Entry saved"
+  },
+  "confirmDeleteItem": {
+    "message": "Delete this entry (including its 2FA and Passkeys)?"
+  },
+  "toastDeleted": {
+    "message": "Entry deleted"
+  },
+  "confirmDeletePasskey": {
+    "message": "Delete Passkey for {rpId}? You may lose access if no other login method remains."
+  },
+  "toastPasteOtpUri": {
+    "message": "Paste an otpauth:// or otpauth-migration:// link"
+  },
+  "toastSettingSaved": {
+    "message": "Setting saved"
+  },
+  "confirmWipeVault": {
+    "message": "Permanently delete ALL passwords, 2FA codes, and Passkeys from this browser?"
+  },
+  "toastWiped": {
+    "message": "Vault cleared"
+  },
+  "bioErrCancelled": {
+    "message": "Fingerprint sign-in was cancelled or timed out"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox blocked WebAuthn: update Firefox to 150+ and enable site permissions in about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Browser blocked WebAuthn on the extension page"
+  },
+  "bioErrNoPrf": {
+    "message": "Windows Hello PRF key is not supported in this Windows or browser build"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / fingerprint scanner is unavailable"
+  },
+  "bioErrDecrypt": {
+    "message": "Failed to decrypt key. Unlock with master password and re-link fingerprint."
+  },
+  "qrErrNotFound": {
+    "message": "No QR code found in the image"
+  },
+  "impErrBadFile": {
+    "message": "Unsupported or empty import file"
+  },
+  "widgetPassword": {
+    "message": "Password"
+  },
+  "widgetLockedInfo": {
+    "message": "Vault is locked. Click the SovKey icon on the browser toolbar."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey is locked. Click the SovKey icon on the toolbar, unlock it, and press Continue."
+  },
+  "pkSite": {
+    "message": "Site"
+  },
+  "pkDomain": {
+    "message": "Domain"
+  },
+  "pkAccount": {
+    "message": "Account"
+  },
+  "pkUnnamed": {
+    "message": "Unnamed"
+  },
+  "pkContinueUnlocked": {
+    "message": "I unlocked it — Continue"
+  },
+  "pkCancel": {
+    "message": "Cancel"
+  },
+  "pkSavePrompt": {
+    "message": "Save Passkey in SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Create Passkey in SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "A Passkey for this account already exists in SovKey. You can use Windows Hello or create another key."
+  },
+  "pkWhereToSave": {
+    "message": "Where to save this key"
+  },
+  "pkAttachTo": {
+    "message": "Attach to: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Create new entry"
+  },
+  "pkSaveBtn": {
+    "message": "Save Passkey in SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Sign in with Passkey from SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Confirm Sign-in / Action (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Confirm"
+  },
+  "cmdAutofillDesc": {
+    "message": "Autofill login or 2FA on current page"
+  },
+  "typeLogin": {
+    "message": "Login"
+  },
+  "typeNote": {
+    "message": "Secure Note"
+  },
+  "noteTag": {
+    "message": "NOTE"
+  },
+  "tipFavorite": {
+    "message": "Pin to favorites"
+  },
+  "tipCopyNote": {
+    "message": "Copy note"
+  },
+  "toastNoteCopied": {
+    "message": "Note copied"
+  },
+  "toastClipboardCleared": {
+    "message": "Clipboard cleared"
+  },
+  "toastFavAdded": {
+    "message": "Pinned to favorites"
+  },
+  "toastFavRemoved": {
+    "message": "Removed from favorites"
+  },
+  "genOptionsTitle": {
+    "message": "Generator settings"
+  },
+  "genModePassword": {
+    "message": "Password"
+  },
+  "genModePassphrase": {
+    "message": "Passphrase"
+  },
+  "genLength": {
+    "message": "Length"
+  },
+  "genWords": {
+    "message": "Words"
+  },
+  "genSeparator": {
+    "message": "Separator"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "No 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Capitalize"
+  },
+  "genAddNumber": {
+    "message": "Number"
+  },
+  "genHistoryTitle": {
+    "message": "Recent generated (session)"
+  },
+  "genHistoryEmpty": {
+    "message": "No recent passwords yet"
+  },
+  "genUseBtn": {
+    "message": "Use"
+  },
+  "strengthWeak": {
+    "message": "Weak"
+  },
+  "strengthFair": {
+    "message": "Fair"
+  },
+  "strengthGood": {
+    "message": "Good"
+  },
+  "strengthStrong": {
+    "message": "Strong"
+  },
+  "optPromptSave": {
+    "message": "Offer to save or update new passwords"
+  },
+  "hotkeyHint": {
+    "message": "Shortcut: Ctrl+Shift+L fills credentials on the active page."
+  },
+  "clipboardClearLabel": {
+    "message": "Auto-clear clipboard"
+  },
+  "clipOff": {
+    "message": "Off"
+  },
+  "clip15s": {
+    "message": "After 15 seconds"
+  },
+  "clip30s": {
+    "message": "After 30 seconds"
+  },
+  "clip60s": {
+    "message": "After 60 seconds"
+  },
+  "changeMasterBtn": {
+    "message": "Change Master Password"
+  },
+  "currentPassLabel": {
+    "message": "Current master password"
+  },
+  "newPassLabel": {
+    "message": "New master password (min 8 chars)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Repeat new master password"
+  },
+  "saveNewMasterBtn": {
+    "message": "Update Master Password"
+  },
+  "toastMasterChanged": {
+    "message": "Master password updated!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Master password updated. Please re-link Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Current master password is incorrect"
+  },
+  "healthCardTitle": {
+    "message": "Password Health (Offline)"
+  },
+  "healthAllGood": {
+    "message": "All passwords look strong and unique!"
+  },
+  "healthSummary": {
+    "message": "Weak: {weak} • Reused: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Weak"
+  },
+  "healthReusedTag": {
+    "message": "Reused ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "No saved passwords to check yet."
+  },
+  "trashCardTitle": {
+    "message": "Trash (30 days)"
+  },
+  "trashCardDesc": {
+    "message": "Deleted entries are kept for 30 days before permanent removal."
+  },
+  "openTrashBtn": {
+    "message": "Open Trash ({count})"
+  },
+  "trashTitle": {
+    "message": "Trash"
+  },
+  "emptyTrashBtn": {
+    "message": "Empty"
+  },
+  "trashEmpty": {
+    "message": "Trash is empty."
+  },
+  "trashDaysLeft": {
+    "message": "{days}d left"
+  },
+  "restoreBtn": {
+    "message": "Restore"
+  },
+  "deleteForeverBtn": {
+    "message": "Delete forever"
+  },
+  "toastMovedToTrash": {
+    "message": "Moved to Trash (30 days)"
+  },
+  "toastRestored": {
+    "message": "Entry restored"
+  },
+  "confirmDeleteForever": {
+    "message": "Permanently delete this entry? This cannot be undone."
+  },
+  "confirmEmptyTrash": {
+    "message": "Permanently delete ALL entries in Trash?"
+  },
+  "toastTrashEmptied": {
+    "message": "Trash emptied"
+  },
+  "plainExportTitle": {
+    "message": "Unencrypted Export (Migration)"
+  },
+  "plainExportWarn": {
+    "message": "Warning: CSV/JSON export is NOT encrypted! Delete the file after importing elsewhere."
+  },
+  "exportCsvBtn": {
+    "message": "Export CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Export JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Confirm master password to export"
+  },
+  "toastPlainExported": {
+    "message": "Exported ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Save login in SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Update password in SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Save"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Update"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Save as new"
+  },
+  "saveBarDismissBtn": {
+    "message": "Not now"
+  },
+  "saveBarSavedMsg": {
+    "message": "Saved to SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey is locked. Click the toolbar icon to unlock."
+  },
+  "pageToastNoMatch": {
+    "message": "No saved entry found for this site."
+  },
+  "pageToastFilled": {
+    "message": "Filled by SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "URL matching"
+  },
+  "matchBase": {
+    "message": "Base domain (default)"
+  },
+  "matchHost": {
+    "message": "Exact host"
+  },
+  "matchOrigin": {
+    "message": "Exact host + port"
+  },
+  "matchNever": {
+    "message": "Never auto-fill"
+  },
+  "passHistoryTitle": {
+    "message": "Password history ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "No previous passwords"
+  },
+  "toastOldPassCopied": {
+    "message": "Previous password copied"
+  },
+  "toastOldPassRestored": {
+    "message": "Previous password restored"
+  },
+  "customFieldsTitle": {
+    "message": "Custom fields"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Add field"
+  },
+  "customFieldNamePh": {
+    "message": "Name (e.g. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Value"
+  },
+  "customFieldHiddenTip": {
+    "message": "Mask value"
+  },
+  "toastFieldCopied": {
+    "message": "{name} copied"
+  },
+  "ctxFill": {
+    "message": "SovKey: Fill login / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Generate & insert password"
+  },
+  "pageToastPassGen": {
+    "message": "Strong password inserted & copied"
+  },
+  "hibpCheckBtn": {
+    "message": "Check data breaches (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Checking securely (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Only the first 5 characters of a SHA-1 hash are sent — your passwords never leave this device."
+  },
+  "hibpAllClean": {
+    "message": "No breached passwords found!"
+  },
+  "hibpFoundCount": {
+    "message": "Breached passwords found: {count}"
+  },
+  "hibpError": {
+    "message": "Could not reach HIBP service"
+  },
+  "healthBreachedTag": {
+    "message": "Breached"
+  },
+  "aliasCardTitle": {
+    "message": "Email Aliases (Optional)"
+  },
+  "aliasCardDesc": {
+    "message": "Generate masked emails in 1 click using your own SimpleLogin or Addy.io API key (encrypted in vault)."
+  },
+  "aliasProviderLabel": {
+    "message": "Provider"
+  },
+  "aliasOff": {
+    "message": "Off"
+  },
+  "aliasApiKeyLabel": {
+    "message": "API Key"
+  },
+  "aliasApiKeyPh": {
+    "message": "Paste your API key"
+  },
+  "aliasSaveBtn": {
+    "message": "Save Alias Settings"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Alias settings saved"
+  },
+  "toastAliasCreated": {
+    "message": "Email alias generated"
+  },
+  "toastAliasErr": {
+    "message": "Alias error: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "General"
+  },
+  "settingsTabSecurity": {
+    "message": "Security"
+  },
+  "settingsTabData": {
+    "message": "Data"
+  },
+  "optWideLayout": {
+    "message": "Wide 2-column window (like Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Load website icons (sends domain to DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Duplicate"
+  },
+  "toastDuplicated": {
+    "message": "Entry duplicated"
+  },
+  "copySuffix": {
+    "message": "(Copy)"
+  },
+  "detailSelectPrompt": {
+    "message": "Select an entry to view details"
+  },
+  "openUrlTip": {
+    "message": "Open website"
+  },
+  "updatedLabel": {
+    "message": "Updated:"
+  },
+  "passkeysLabel": {
+    "message": "Passkeys"
+  },
+  "fillBtn": {
+    "message": "Fill on site"
+  },
+  "copyBtn": {
+    "message": "Copy"
+  },
+  "copiedShort": {
+    "message": "Copied"
+  },
+  "cmdLockDesc": {
+    "message": "Lock SovKey immediately"
+  },
+  "optLockOnSystemLock": {
+    "message": "Lock vault when Windows / device locks"
+  },
+  "hotkeyHintV17": {
+    "message": "Shortcuts: Ctrl+Shift+L fills credentials • Ctrl+Shift+K locks vault."
+  },
+  "unlockCooldownMsg": {
+    "message": "Too many attempts. Wait {sec}s..."
+  },
+  "backupReminderText": {
+    "message": "Backup recommended: you haven't saved an encrypted backup recently."
+  },
+  "emergencySheetBtn": {
+    "message": "Printable Recovery Sheet"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Emergency Recovery Sheet"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Print this sheet, fill it in by hand, and store it in a safe place. SovKey never prints your actual password."
+  },
+  "emergencyPrintBtn": {
+    "message": "Print / Save as PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Master Password (or private hint):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Where encrypted backups (.skdb / .vkdb / .json) are stored:"
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV Sync URL & Username (if used):"
+  },
+  "emergencyFieldDate": {
+    "message": "Date updated:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "How to restore on a new device:"
+  },
+  "emergencyStep1": {
+    "message": "1. Install SovKey in Brave, Chrome, or Firefox (PC or Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Choose 'Restore from backup (.json)' or connect WebDAV sync."
+  },
+  "emergencyStep3": {
+    "message": "3. Unlock with the master password written above."
+  },
+  "syncTabTitle": {
+    "message": "Sync"
+  },
+  "syncCardTitle": {
+    "message": "Cloud Sync"
+  },
+  "syncCardDesc": {
+    "message": "Syncs one AES-256-GCM encrypted file (sovkey-vault.skdb) via free secret GitHub Gist or your own WebDAV server."
+  },
+  "syncPresetLabel": {
+    "message": "Cloud preset"
+  },
+  "syncPresetOff": {
+    "message": "Off"
+  },
+  "syncPresetCustom": {
+    "message": "Custom WebDAV URL"
+  },
+  "syncUrlLabel": {
+    "message": "WebDAV File URL"
+  },
+  "syncUserLabel": {
+    "message": "Username / Login"
+  },
+  "syncPassLabel": {
+    "message": "App Password"
+  },
+  "syncAutoLabel": {
+    "message": "Auto-sync after vault changes"
+  },
+  "syncSaveBtn": {
+    "message": "Save Sync Settings"
+  },
+  "syncNowBtn": {
+    "message": "Sync Now"
+  },
+  "syncRemotePassPh": {
+    "message": "Remote vault master password (if different salt)"
+  },
+  "syncStatusNever": {
+    "message": "Not synced yet"
+  },
+  "syncStatusOk": {
+    "message": "Last sync: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Syncing..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Enter your master password below to merge with the remote vault (only needed once)."
+  },
+  "toastSyncSaved": {
+    "message": "Sync settings saved"
+  },
+  "toastSyncSuccess": {
+    "message": "Synced! Added {added}, updated {updated}."
+  },
+  "toastSyncErr": {
+    "message": "Sync error: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Direct Device Sync (No Cloud / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Transfer & smart-merge your encrypted vault directly via QR codes or a local file — zero cloud servers."
+  },
+  "p2pSendBtn": {
+    "message": "Send via QR / Code"
+  },
+  "p2pReceiveBtn": {
+    "message": "Receive & Merge"
+  },
+  "mergeFileBtn": {
+    "message": "Smart Merge File (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Send Encrypted Vault"
+  },
+  "p2pSendHint": {
+    "message": "Scan these QR codes on your phone (Firefox for Android) or second browser, or copy the encrypted transfer code."
+  },
+  "p2pFrameLabel": {
+    "message": "Part {cur} of {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Pause"
+  },
+  "p2pPlayBtn": {
+    "message": "Play"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Copy Transfer Code"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Encrypted transfer code copied"
+  },
+  "p2pReceiveTitle": {
+    "message": "Receive & Merge Vault"
+  },
+  "p2pCameraBtn": {
+    "message": "Scan with Camera"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Stop Camera"
+  },
+  "p2pScanTabBtn": {
+    "message": "Scan from Tab"
+  },
+  "p2pProgress": {
+    "message": "Received {got} of {total} parts"
+  },
+  "p2pPastePh": {
+    "message": "Or paste VK1:... transfer code(s) here"
+  },
+  "p2pMasterPassPh": {
+    "message": "Master password of incoming vault (if different salt)"
+  },
+  "p2pApplyBtn": {
+    "message": "Merge into Vault"
+  },
+  "toastMergeDone": {
+    "message": "Merged! Added {added}, updated {updated}."
+  },
+  "toastCameraErr": {
+    "message": "Camera unavailable or permission denied"
+  },
+  "toastInvalidTransfer": {
+    "message": "Invalid or incomplete transfer data"
+  },
+  "ssoProviderLabel": {
+    "message": "Sign-in method"
+  },
+  "ssoNone": {
+    "message": "Password / Standard"
+  },
+  "ssoWallet": {
+    "message": "Web3 Wallet"
+  },
+  "ssoSignInWith": {
+    "message": "Sign in with {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Sign in with {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Use the {provider} button on this page"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Remember sign-in with {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Find button"
+  },
+  "healthSharedWith": {
+    "message": "Same password as: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Tags (comma-separated)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Crypto, Mail, Banking..."
+  },
+  "emptyTagFilter": {
+    "message": "No entries with this tag."
+  },
+  "optHideTotp": {
+    "message": "Hide 2FA codes with dots until clicked (Privacy mode)"
+  },
+  "tipRevealTotp": {
+    "message": "Click to reveal 2FA code"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Click to reveal"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA code copied (hidden)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Free & Recommended)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID (optional — auto-created)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Leave blank to auto-find or create secret Gist"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub Token (gist scope only)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Create GitHub token (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100% free & encrypted (AES-256-GCM). Create a classic token with ONLY the 'gist' checkbox and paste it below."
+  },
+  "optCompactCards": {
+    "message": "Compact list cards"
+  },
+  "shortcutsCardTitle": {
+    "message": "Keyboard Shortcuts"
+  },
+  "shortcutsCardDesc": {
+    "message": "Work in any keyboard layout inside the popup and Quick View."
+  },
+  "kbdSearchDesc": {
+    "message": "Focus search"
+  },
+  "kbdNavDesc": {
+    "message": "Select entry"
+  },
+  "kbdOpenDesc": {
+    "message": "Open or autofill selected"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Copy login"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Copy password"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Copy 2FA code"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Add new entry"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Autofill active page (global)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Lock vault (global)"
+  },
+  "setupGistBtn": {
+    "message": "Sign in via GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Connect Existing GitHub Gist"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub token (ghp_...) or SKGH:... pairing code"
+  },
+  "setupGistConnectBtn": {
+    "message": "Download & Unlock"
+  },
+  "setupGistCancelBtn": {
+    "message": "Back"
+  },
+  "setupGistLoading": {
+    "message": "Downloading encrypted vault from GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Pair 2nd Device (QR / Code)"
+  },
+  "pairDeviceTitle": {
+    "message": "Pair 2nd Device via GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Scan this QR or copy the code on your phone or second browser. Contains only your gist token (no master password)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Copy Pairing Code"
+  },
+  "pairCloseBtn": {
+    "message": "Close"
+  },
+  "toastPairCodeCopied": {
+    "message": "Pairing code copied (keep private!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Pairing code applied! Enter master password or sync."
+  },
+  "toastSaltAligned": {
+    "message": "Sync keys unified — no more password prompts!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Sync keys unified! Re-link fingerprint in Security."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Password Health"
+  },
+  "sortBtnTitle": {
+    "message": "Sort order"
+  },
+  "sortRecent": {
+    "message": "Recent"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Updated"
+  },
+  "optFavoritesStrip": {
+    "message": "Favorites strip under search"
+  },
+  "kdfLabel": {
+    "message": "Encryption (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Upgrade Encryption to Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Re-encrypts your vault with Argon2id (64 MB, 3 iterations) for stronger GPU resistance."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Upgrade Now"
+  },
+  "toastKdfUpgraded": {
+    "message": "Vault upgraded to Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Upgraded to Argon2id (v2)! Please re-link fingerprint."
+  },
+  "tabCards": {
+    "message": "Cards"
+  },
+  "typeCard": {
+    "message": "Bank Card"
+  },
+  "cardTag": {
+    "message": "CARD"
+  },
+  "otpTypeLabel": {
+    "message": "2FA type"
+  },
+  "hotpCounterLabel": {
+    "message": "Counter"
+  },
+  "hotpNextBtn": {
+    "message": "Next ↻"
+  },
+  "toastHotpNext": {
+    "message": "HOTP counter advanced (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Cardholder name"
+  },
+  "cardNumberLabel": {
+    "message": "Card number"
+  },
+  "cardExpiryLabel": {
+    "message": "Expiry"
+  },
+  "cardExpMonthLabel": {
+    "message": "Month (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Year (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (optional)"
+  },
+  "fillCardBtn": {
+    "message": "Fill card on site"
+  },
+  "toastCardFilled": {
+    "message": "Card details filled on page"
+  },
+  "toastNoCardFields": {
+    "message": "No payment card fields found on this page"
+  },
+  "toastCardNumCopied": {
+    "message": "Card number copied"
+  },
+  "toastCardHolderCopied": {
+    "message": "Cardholder copied"
+  },
+  "toastCardExpCopied": {
+    "message": "Expiry date copied"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV copied"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN copied"
+  },
+  "attachmentsTitle": {
+    "message": "Encrypted Attachments (max 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Attach file"
+  },
+  "attachmentSingleLabel": {
+    "message": "File"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Download decrypted file"
+  },
+  "storageCardTitle": {
+    "message": "Encrypted Attachments Storage"
+  },
+  "storageUsageSummary": {
+    "message": "{count} files · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Attached: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "File decrypted and downloaded"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "File exceeds 1 MB limit"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Vault attachment limit (5 MB) exceeded"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Attachments ({count}) skipped in QR — sync via Gist/WebDAV or backup"
+  },
+  "tabIdentity": {
+    "message": "Identity"
+  },
+  "typeIdentity": {
+    "message": "Identity"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Full name"
+  },
+  "idEmailLabel": {
+    "message": "Email"
+  },
+  "idPhoneLabel": {
+    "message": "Phone"
+  },
+  "idCompanyLabel": {
+    "message": "Company / Organization"
+  },
+  "idAddressLabel": {
+    "message": "Street address"
+  },
+  "idCityLabel": {
+    "message": "City"
+  },
+  "idPostalLabel": {
+    "message": "Postal code"
+  },
+  "idCountryLabel": {
+    "message": "Country"
+  },
+  "idNumberLabel": {
+    "message": "ID / Passport number"
+  },
+  "fillIdentityBtn": {
+    "message": "Fill identity on site"
+  },
+  "toastIdentityFilled": {
+    "message": "Identity details filled on page"
+  },
+  "toastNoIdentityFields": {
+    "message": "No identity or address fields found on this page"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} copied"
+  },
+  "verifyBackupBtn": {
+    "message": "Verify Backup"
+  },
+  "verifyBackupTitle": {
+    "message": "Read-Only Backup Verification"
+  },
+  "verifyBackupDesc": {
+    "message": "Tests decryption of a .skdb / .vkdb file in memory without modifying your current vault."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Check Backup"
+  },
+  "verifyBackupOk": {
+    "message": "Backup valid · {kdf} · {total} entries ({logins} logins, {cards} cards, {identities} IDs, {notes} notes) · {attachments} files"
+  },
+  "verifyBackupBadPass": {
+    "message": "Wrong master password for this backup file"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "File is not a valid SovKey (.skdb / .vkdb) backup"
+  }
+}

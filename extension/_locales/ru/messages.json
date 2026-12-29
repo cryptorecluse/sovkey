@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Пароли, 2FA и Passkey"
+  },
+  "extDescription": {
+    "message": "Локальный зашифрованный менеджер паролей, 2FA-кодов (TOTP) и Passkey (WebAuthn) с автозаполнением, QR-сканером и Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Создать хранилище"
+  },
+  "setupSubtitle": {
+    "message": "Мастер-пароль шифрует базу локально (AES-256-GCM). Восстановить его при утере невозможно."
+  },
+  "masterPassLabel": {
+    "message": "Мастер-пароль (от 8 символов)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Придумайте надёжный пароль"
+  },
+  "confirmPassLabel": {
+    "message": "Повторите мастер-пароль"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Повторите пароль"
+  },
+  "createAndOpen": {
+    "message": "Создать и открыть"
+  },
+  "orDivider": {
+    "message": "или"
+  },
+  "restoreFromBackup": {
+    "message": "Восстановить из бэкапа (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey заблокирован"
+  },
+  "unlockSubtitle": {
+    "message": "Введите мастер-пароль или используйте отпечаток пальца."
+  },
+  "masterPassShort": {
+    "message": "Мастер-пароль"
+  },
+  "enterMasterPass": {
+    "message": "Введите мастер-пароль"
+  },
+  "unlockBtn": {
+    "message": "Разблокировать"
+  },
+  "unlockBioBtn": {
+    "message": "Войти по отпечатку (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Открыть в отдельной вкладке"
+  },
+  "settingsTitle": {
+    "message": "Настройки, отпечаток, импорт и бэкап"
+  },
+  "lockTitle": {
+    "message": "Заблокировать"
+  },
+  "addBtn": {
+    "message": "+ Добавить"
+  },
+  "searchPlaceholder": {
+    "message": "Поиск по сайту, названию или логину..."
+  },
+  "tabAll": {
+    "message": "Все"
+  },
+  "tabSite": {
+    "message": "Сайт"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Назад"
+  },
+  "newItemTitle": {
+    "message": "Новая запись"
+  },
+  "editItemTitle": {
+    "message": "Редактировать запись"
+  },
+  "deleteBtn": {
+    "message": "Удалить"
+  },
+  "fieldName": {
+    "message": "Название"
+  },
+  "fieldNamePlaceholder": {
+    "message": "Например: Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Домены / URL (каждый с новой строки)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Текущий сайт"
+  },
+  "fieldUsername": {
+    "message": "Логин / Email"
+  },
+  "fieldPassword": {
+    "message": "Пароль"
+  },
+  "showBtn": {
+    "message": "Показать"
+  },
+  "hideBtn": {
+    "message": "Скрыть"
+  },
+  "generateBtn": {
+    "message": "Сгенерировать"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Пароль от аккаунта"
+  },
+  "fieldTotp": {
+    "message": "Секретный ключ 2FA (Base32 или QR)"
+  },
+  "scanScreenBtn": {
+    "message": "С экрана"
+  },
+  "scanImageBtn": {
+    "message": "Из картинки"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Ключ, otpauth:// или вставьте QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "Проверка 2FA-кода:"
+  },
+  "attachedPasskeys": {
+    "message": "Привязанные Passkey"
+  },
+  "fieldNotes": {
+    "message": "Заметка"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Резервные коды или комментарий"
+  },
+  "saveItemBtn": {
+    "message": "Сохранить запись"
+  },
+  "settingsHeader": {
+    "message": "Настройки и импорт"
+  },
+  "popupFileNotice": {
+    "message": "Для выбора файлов и настройки Windows Hello в Firefox откройте этот раздел во вкладке. Скриншоты QR можно вставлять прямо здесь через Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Открыть в отдельной вкладке"
+  },
+  "appearanceCardTitle": {
+    "message": "Оформление и язык"
+  },
+  "themeLabel": {
+    "message": "Тема"
+  },
+  "themeAuto": {
+    "message": "Как в системе (Авто)"
+  },
+  "themeDark": {
+    "message": "Тёмная"
+  },
+  "themeLight": {
+    "message": "Светлая"
+  },
+  "languageLabel": {
+    "message": "Язык"
+  },
+  "languageAuto": {
+    "message": "Авто (как в браузере)"
+  },
+  "bioCardTitle": {
+    "message": "Отпечаток пальца (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Проверяем поддержку Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "Вход по отпечатку включён. Мастер-пароль остаётся основным для бэкапов."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello доступен. Привяжите отпечаток, чтобы входить без пароля."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello недоступен в этом браузере. Используйте мастер-пароль."
+  },
+  "bioEnableBtn": {
+    "message": "Включить отпечаток"
+  },
+  "bioRelinkBtn": {
+    "message": "Перепривязать"
+  },
+  "bioUnavailableBtn": {
+    "message": "Недоступно"
+  },
+  "bioDisableBtn": {
+    "message": "Отключить"
+  },
+  "autofillCardTitle": {
+    "message": "Автозаполнение и Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Автоматически подставлять логин и пароль"
+  },
+  "optAutofillTotp": {
+    "message": "Автоподстановка 2FA-кода (лучше выкл. для бирж — вставлять кнопкой 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "Показывать кнопку SovKey у полей ввода"
+  },
+  "optEquivDomains": {
+    "message": "Учитывать официальные зеркала и региональные домены"
+  },
+  "optEnablePasskeys": {
+    "message": "Сохранять и использовать Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "При создании Passkey на сайте SovKey предложит прикрепить ключ к существующей записи или использовать Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Импорт 2FA по QR и Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Поддерживаются QR-коды otpauth:// и экспорт Google Authenticator (otpauth-migration://). Нажмите Ctrl+V со скриншотом QR."
+  },
+  "qrFromTabBtn": {
+    "message": "QR с вкладки"
+  },
+  "qrFromImgBtn": {
+    "message": "QR из картинки"
+  },
+  "qrUriPlaceholder": {
+    "message": "Или вставьте otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Импортировать ссылки 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "Импорт из файла"
+  },
+  "importFileCardDesc": {
+    "message": "CSV из Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// и otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Выбрать файл (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Зашифрованный бэкап (перенос)"
+  },
+  "backupCardDesc": {
+    "message": "Сохраняет пароли, 2FA и Passkey в один зашифрованный файл для переноса между Brave и Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Скачать бэкап"
+  },
+  "restoreBackupBtn": {
+    "message": "Восстановить"
+  },
+  "securityCardTitle": {
+    "message": "Безопасность"
+  },
+  "autoLockLabel": {
+    "message": "Автоблокировка хранилища"
+  },
+  "lock5m": {
+    "message": "Через 5 минут"
+  },
+  "lock15m": {
+    "message": "Через 15 минут"
+  },
+  "lock30m": {
+    "message": "Через 30 минут"
+  },
+  "lock60m": {
+    "message": "Через 1 час"
+  },
+  "lockNever": {
+    "message": "Только при закрытии браузера"
+  },
+  "dangerCardTitle": {
+    "message": "Сброс хранилища"
+  },
+  "dangerCardDesc": {
+    "message": "Удалит локальную базу (пароли, 2FA и Passkey) из этого браузера без возможности восстановления."
+  },
+  "wipeVaultBtn": {
+    "message": "Удалить все данные"
+  },
+  "emptyVault": {
+    "message": "В хранилище пока пусто. Добавьте запись или импортируйте пароли и 2FA в настройках."
+  },
+  "emptyCurrent": {
+    "message": "Для этого домена записей нет. Откройте «Все» и нажмите 🔗 на нужной записи, чтобы привязать этот сайт."
+  },
+  "emptyPasskey": {
+    "message": "Сохранённых Passkey пока нет. Создайте Passkey на любом сайте — SovKey предложит сохранить его."
+  },
+  "emptySearch": {
+    "message": "Ничего не найдено по выбранному фильтру."
+  },
+  "untitled": {
+    "message": "Без названия"
+  },
+  "noLogin": {
+    "message": "Без логина"
+  },
+  "secSuffix": {
+    "message": "с"
+  },
+  "errorWord": {
+    "message": "Ошибка"
+  },
+  "tipLinkSite": {
+    "message": "Привязать {host} к этой записи и подставить"
+  },
+  "tipFillPage": {
+    "message": "Подставить на текущем сайте"
+  },
+  "tipCopyUser": {
+    "message": "Копировать логин"
+  },
+  "tipCopyPass": {
+    "message": "Копировать пароль"
+  },
+  "tipEdit": {
+    "message": "Редактировать"
+  },
+  "tipCopyTotp": {
+    "message": "Нажмите, чтобы скопировать 2FA-код"
+  },
+  "toastLoginCopied": {
+    "message": "Логин скопирован"
+  },
+  "toastPassCopied": {
+    "message": "Пароль скопирован"
+  },
+  "toastTotpCopied": {
+    "message": "Код 2FA ({code}) скопирован"
+  },
+  "toastImportSummary": {
+    "message": "{format}: добавлено {added}, пропущено дублей {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Добавлено записей: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Откройте расширение кликом по иконке на нужной странице"
+  },
+  "toastQrNoTotp": {
+    "message": "В QR-коде не найден ключ 2FA"
+  },
+  "toastQrLoaded": {
+    "message": "2FA-ключ считан из QR-кода"
+  },
+  "toastFilled": {
+    "message": "Данные подставлены на страницу"
+  },
+  "toastNoFields": {
+    "message": "Поля входа или 2FA на странице не найдены"
+  },
+  "toastReloadPage": {
+    "message": "Обновите страницу (F5) и попробуйте снова"
+  },
+  "toastLinkedSite": {
+    "message": "Сайт {host} привязан к записи"
+  },
+  "toastImportErr": {
+    "message": "Ошибка импорта: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Это не зашифрованный бэкап SovKey"
+  },
+  "confirmRestoreBackup": {
+    "message": "Заменить текущее хранилище файлом бэкапа? Потребуется мастер-пароль от бэкапа."
+  },
+  "toastBackupLoaded": {
+    "message": "Бэкап загружен. Введите мастер-пароль."
+  },
+  "toastVaultEmpty": {
+    "message": "Хранилище пусто"
+  },
+  "toastBackupDownloaded": {
+    "message": "Зашифрованный бэкап скачан"
+  },
+  "toastMin8Chars": {
+    "message": "Минимум 8 символов"
+  },
+  "toastPassMismatch": {
+    "message": "Пароли не совпадают"
+  },
+  "toastVaultCreated": {
+    "message": "Хранилище создано"
+  },
+  "toastWrongPass": {
+    "message": "Неверный мастер-пароль"
+  },
+  "toastVaultOpened": {
+    "message": "Хранилище открыто!"
+  },
+  "toastBioOpened": {
+    "message": "Хранилище открыто по отпечатку"
+  },
+  "toastBioLinked": {
+    "message": "Отпечаток пальца (Windows Hello) подключён"
+  },
+  "toastBioDisabled": {
+    "message": "Вход по отпечатку отключён"
+  },
+  "toastLocked": {
+    "message": "Хранилище заблокировано"
+  },
+  "toastDomainAdded": {
+    "message": "Добавлен домен {host}"
+  },
+  "toastDomainExists": {
+    "message": "Этот сайт уже есть в списке"
+  },
+  "toastPassGenerated": {
+    "message": "Надёжный пароль сгенерирован"
+  },
+  "toastInvalidTotp": {
+    "message": "Неверный формат ключа 2FA (Base32 или otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Запись сохранена"
+  },
+  "confirmDeleteItem": {
+    "message": "Удалить эту запись (включая её 2FA и Passkey)?"
+  },
+  "toastDeleted": {
+    "message": "Запись удалена"
+  },
+  "confirmDeletePasskey": {
+    "message": "Удалить Passkey для {rpId}? Если других способов входа нет, доступ может быть потерян."
+  },
+  "toastPasteOtpUri": {
+    "message": "Вставьте ссылку otpauth:// или otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "Настройка сохранена"
+  },
+  "confirmWipeVault": {
+    "message": "Точно удалить ВСЕ пароли, 2FA-коды и Passkey из этого браузера?"
+  },
+  "toastWiped": {
+    "message": "Хранилище очищено"
+  },
+  "bioErrCancelled": {
+    "message": "Вход по отпечатку отменён или истекло время ожидания"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox заблокировал WebAuthn: обновите Firefox до 150+ и включите разрешения в about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Браузер заблокировал WebAuthn на странице расширения"
+  },
+  "bioErrNoPrf": {
+    "message": "Ключ PRF от Windows Hello не поддерживается в этой сборке Windows или браузера"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / сканер отпечатков недоступен"
+  },
+  "bioErrDecrypt": {
+    "message": "Не удалось расшифровать ключ. Войдите по мастер-паролю и переподключите отпечаток."
+  },
+  "qrErrNotFound": {
+    "message": "QR-код на изображении не найден"
+  },
+  "impErrBadFile": {
+    "message": "Неподдерживаемый или пустой файл импорта"
+  },
+  "widgetPassword": {
+    "message": "Пароль"
+  },
+  "widgetLockedInfo": {
+    "message": "Хранилище заблокировано. Нажмите на иконку SovKey на панели браузера."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey заблокирован. Нажмите на иконку SovKey на панели браузера, разблокируйте его и нажмите «Продолжить»."
+  },
+  "pkSite": {
+    "message": "Сайт"
+  },
+  "pkDomain": {
+    "message": "Домен"
+  },
+  "pkAccount": {
+    "message": "Аккаунт"
+  },
+  "pkUnnamed": {
+    "message": "Без имени"
+  },
+  "pkContinueUnlocked": {
+    "message": "Я разблокировал — продолжить"
+  },
+  "pkCancel": {
+    "message": "Отмена"
+  },
+  "pkSavePrompt": {
+    "message": "Сохранить Passkey в SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Создать Passkey в SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Для этого аккаунта уже есть Passkey в SovKey. Можно использовать Windows Hello или создать ещё один ключ."
+  },
+  "pkWhereToSave": {
+    "message": "Куда сохранить ключ"
+  },
+  "pkAttachTo": {
+    "message": "Прикрепить к: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Создать новую запись"
+  },
+  "pkSaveBtn": {
+    "message": "Сохранить Passkey в SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Войти по Passkey из SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Подтвердить вход / действие (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Подтвердить"
+  },
+  "cmdAutofillDesc": {
+    "message": "Автозаполнение логина или 2FA на текущей странице"
+  },
+  "typeLogin": {
+    "message": "Логин"
+  },
+  "typeNote": {
+    "message": "Заметка"
+  },
+  "noteTag": {
+    "message": "ЗАМЕТКА"
+  },
+  "tipFavorite": {
+    "message": "Закрепить в избранном"
+  },
+  "tipCopyNote": {
+    "message": "Копировать заметку"
+  },
+  "toastNoteCopied": {
+    "message": "Заметка скопирована"
+  },
+  "toastClipboardCleared": {
+    "message": "Буфер обмена очищен"
+  },
+  "toastFavAdded": {
+    "message": "Добавлено в избранное"
+  },
+  "toastFavRemoved": {
+    "message": "Убрано из избранного"
+  },
+  "genOptionsTitle": {
+    "message": "Настройки генератора"
+  },
+  "genModePassword": {
+    "message": "Пароль"
+  },
+  "genModePassphrase": {
+    "message": "Фраза"
+  },
+  "genLength": {
+    "message": "Длина"
+  },
+  "genWords": {
+    "message": "Слов"
+  },
+  "genSeparator": {
+    "message": "Разделитель"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Без 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Заглавные"
+  },
+  "genAddNumber": {
+    "message": "Цифра"
+  },
+  "genHistoryTitle": {
+    "message": "Последние сгенерированные (сессия)"
+  },
+  "genHistoryEmpty": {
+    "message": "История генератора пока пуста"
+  },
+  "genUseBtn": {
+    "message": "Взять"
+  },
+  "strengthWeak": {
+    "message": "Слабый"
+  },
+  "strengthFair": {
+    "message": "Средний"
+  },
+  "strengthGood": {
+    "message": "Хороший"
+  },
+  "strengthStrong": {
+    "message": "Надёжный"
+  },
+  "optPromptSave": {
+    "message": "Предлагать сохранить или обновить пароль"
+  },
+  "hotkeyHint": {
+    "message": "Горячая клавиша: Ctrl+Shift+L — быстрое заполнение на сайте."
+  },
+  "clipboardClearLabel": {
+    "message": "Автоочистка буфера обмена"
+  },
+  "clipOff": {
+    "message": "Выкл."
+  },
+  "clip15s": {
+    "message": "Через 15 секунд"
+  },
+  "clip30s": {
+    "message": "Через 30 секунд"
+  },
+  "clip60s": {
+    "message": "Через 60 секунд"
+  },
+  "changeMasterBtn": {
+    "message": "Сменить мастер-пароль"
+  },
+  "currentPassLabel": {
+    "message": "Текущий мастер-пароль"
+  },
+  "newPassLabel": {
+    "message": "Новый мастер-пароль (от 8 символов)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Повторите новый мастер-пароль"
+  },
+  "saveNewMasterBtn": {
+    "message": "Обновить мастер-пароль"
+  },
+  "toastMasterChanged": {
+    "message": "Мастер-пароль обновлён!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Мастер-пароль обновлён. Переподключите отпечаток Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Неверный текущий мастер-пароль"
+  },
+  "healthCardTitle": {
+    "message": "Проверка паролей (офлайн)"
+  },
+  "healthAllGood": {
+    "message": "Все пароли надёжные и уникальные!"
+  },
+  "healthSummary": {
+    "message": "Слабых: {weak} • Повторяющихся: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Слабый"
+  },
+  "healthReusedTag": {
+    "message": "Повтор ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Пока нет сохранённых паролей для проверки."
+  },
+  "trashCardTitle": {
+    "message": "Корзина (30 дней)"
+  },
+  "trashCardDesc": {
+    "message": "Удалённые записи хранятся 30 дней перед окончательным удалением."
+  },
+  "openTrashBtn": {
+    "message": "Открыть корзину ({count})"
+  },
+  "trashTitle": {
+    "message": "Корзина"
+  },
+  "emptyTrashBtn": {
+    "message": "Очистить"
+  },
+  "trashEmpty": {
+    "message": "Корзина пуста."
+  },
+  "trashDaysLeft": {
+    "message": "Осталось {days} дн."
+  },
+  "restoreBtn": {
+    "message": "Восстановить"
+  },
+  "deleteForeverBtn": {
+    "message": "Удалить навсегда"
+  },
+  "toastMovedToTrash": {
+    "message": "Перемещено в корзину (30 дней)"
+  },
+  "toastRestored": {
+    "message": "Запись восстановлена"
+  },
+  "confirmDeleteForever": {
+    "message": "Удалить запись навсегда? Это действие нельзя отменить."
+  },
+  "confirmEmptyTrash": {
+    "message": "Удалить навсегда ВСЕ записи из корзины?"
+  },
+  "toastTrashEmptied": {
+    "message": "Корзина очищена"
+  },
+  "plainExportTitle": {
+    "message": "Открытый экспорт (для переноса)"
+  },
+  "plainExportWarn": {
+    "message": "Внимание: файл CSV/JSON НЕ зашифрован! Удалите его сразу после переноса."
+  },
+  "exportCsvBtn": {
+    "message": "Экспорт CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Экспорт JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Введите мастер-пароль для экспорта"
+  },
+  "toastPlainExported": {
+    "message": "Экспортировано ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Сохранить вход в SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Обновить пароль в SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Сохранить"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Обновить"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Как новый"
+  },
+  "saveBarDismissBtn": {
+    "message": "Не сейчас"
+  },
+  "saveBarSavedMsg": {
+    "message": "Сохранено в SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey заблокирован. Нажмите на иконку на панели браузера."
+  },
+  "pageToastNoMatch": {
+    "message": "Для этого сайта нет сохранённых записей."
+  },
+  "pageToastFilled": {
+    "message": "Заполнено через SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "Совпадение URL"
+  },
+  "matchBase": {
+    "message": "Базовый домен (по умолчанию)"
+  },
+  "matchHost": {
+    "message": "Точный хост"
+  },
+  "matchOrigin": {
+    "message": "Точный хост и порт"
+  },
+  "matchNever": {
+    "message": "Не подставлять автоматически"
+  },
+  "passHistoryTitle": {
+    "message": "История паролей ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Предыдущих паролей нет"
+  },
+  "toastOldPassCopied": {
+    "message": "Старый пароль скопирован"
+  },
+  "toastOldPassRestored": {
+    "message": "Старый пароль подставлен"
+  },
+  "customFieldsTitle": {
+    "message": "Дополнительные поля"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Добавить поле"
+  },
+  "customFieldNamePh": {
+    "message": "Название (PIN, UID...)"
+  },
+  "customFieldValPh": {
+    "message": "Значение"
+  },
+  "customFieldHiddenTip": {
+    "message": "Скрыть значение"
+  },
+  "toastFieldCopied": {
+    "message": "Скопировано: {name}"
+  },
+  "ctxFill": {
+    "message": "SovKey: Заполнить логин / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Сгенерировать и вставить пароль"
+  },
+  "pageToastPassGen": {
+    "message": "Надёжный пароль вставлен и скопирован"
+  },
+  "hibpCheckBtn": {
+    "message": "Проверить утечки (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Безопасная проверка (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Отправляются только первые 5 символов SHA-1 хеша — сами пароли никогда не покидают ПК."
+  },
+  "hibpAllClean": {
+    "message": "Утечек среди ваших паролей не найдено!"
+  },
+  "hibpFoundCount": {
+    "message": "Найдено паролей в утечках: {count}"
+  },
+  "hibpError": {
+    "message": "Не удалось связаться с сервисом HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "Утечка"
+  },
+  "aliasCardTitle": {
+    "message": "Email-алиасы (по желанию)"
+  },
+  "aliasCardDesc": {
+    "message": "Создание одноразовых почт в 1 клик через ваш API-ключ SimpleLogin или Addy.io (шифруется в базе)."
+  },
+  "aliasProviderLabel": {
+    "message": "Сервис"
+  },
+  "aliasOff": {
+    "message": "Выкл."
+  },
+  "aliasApiKeyLabel": {
+    "message": "API-ключ"
+  },
+  "aliasApiKeyPh": {
+    "message": "Вставьте ваш API-ключ"
+  },
+  "aliasSaveBtn": {
+    "message": "Сохранить настройки алиасов"
+  },
+  "aliasGenBtn": {
+    "message": "+ Алиас"
+  },
+  "toastAliasSaved": {
+    "message": "Настройки алиасов сохранены"
+  },
+  "toastAliasCreated": {
+    "message": "Email-алиас создан"
+  },
+  "toastAliasErr": {
+    "message": "Ошибка алиаса: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Общие"
+  },
+  "settingsTabSecurity": {
+    "message": "Безопасность"
+  },
+  "settingsTabData": {
+    "message": "Данные"
+  },
+  "optWideLayout": {
+    "message": "Широкое окно в 2 колонки (как в Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Загружать иконки сайтов (отправляет домен в DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Дублировать"
+  },
+  "toastDuplicated": {
+    "message": "Запись продублирована"
+  },
+  "copySuffix": {
+    "message": "(копия)"
+  },
+  "detailSelectPrompt": {
+    "message": "Выберите запись слева для просмотра"
+  },
+  "openUrlTip": {
+    "message": "Открыть сайт"
+  },
+  "updatedLabel": {
+    "message": "Обновлено:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "Заполнить"
+  },
+  "copyBtn": {
+    "message": "Копировать"
+  },
+  "copiedShort": {
+    "message": "Скопировано"
+  },
+  "cmdLockDesc": {
+    "message": "Мгновенно заблокировать SovKey"
+  },
+  "optLockOnSystemLock": {
+    "message": "Блокировать при блокировке Windows / экрана (Win+L)"
+  },
+  "hotkeyHintV17": {
+    "message": "Клавиши: Ctrl+Shift+L — заполнить • Ctrl+Shift+K — заблокировать."
+  },
+  "unlockCooldownMsg": {
+    "message": "Слишком много попыток. Подождите {sec}с..."
+  },
+  "backupReminderText": {
+    "message": "Рекомендуем сделать резервную копию — давно не сохраняли бэкап."
+  },
+  "emergencySheetBtn": {
+    "message": "Лист восстановления (PDF / печать)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Лист экстренного восстановления"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Распечатайте лист, заполните от руки и храните в надёжном месте. SovKey никогда не печатает ваш реальный пароль."
+  },
+  "emergencyPrintBtn": {
+    "message": "Печать / Сохранить в PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Мастер-пароль (или личная подсказка):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Где хранятся зашифрованные бэкапы (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "Адрес WebDAV и логин (если используется):"
+  },
+  "emergencyFieldDate": {
+    "message": "Дата обновления:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Как восстановить базу на новом устройстве:"
+  },
+  "emergencyStep1": {
+    "message": "1. Установите SovKey в Brave, Chrome или Firefox (ПК или Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Нажмите «Восстановить из бэкапа» или подключите WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Разблокируйте хранилище мастер-паролем, записанным выше."
+  },
+  "syncTabTitle": {
+    "message": "Синхр."
+  },
+  "syncCardTitle": {
+    "message": "Облачная синхронизация"
+  },
+  "syncCardDesc": {
+    "message": "Синхронизирует один зашифрованный файл (sovkey-vault.skdb, AES-256-GCM) через бесплатный секретный GitHub Gist или ваш WebDAV-сервер."
+  },
+  "syncPresetLabel": {
+    "message": "Сервис облака"
+  },
+  "syncPresetOff": {
+    "message": "Выкл."
+  },
+  "syncPresetCustom": {
+    "message": "Свой адрес WebDAV"
+  },
+  "syncUrlLabel": {
+    "message": "URL файла WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "Логин / Email"
+  },
+  "syncPassLabel": {
+    "message": "Пароль приложения"
+  },
+  "syncAutoLabel": {
+    "message": "Автосинхронизация при изменениях"
+  },
+  "syncSaveBtn": {
+    "message": "Сохранить настройки синхронизации"
+  },
+  "syncNowBtn": {
+    "message": "Синхронизировать"
+  },
+  "syncRemotePassPh": {
+    "message": "Мастер-пароль удалённой базы (если другая соль)"
+  },
+  "syncStatusNever": {
+    "message": "Ещё не синхронизировано"
+  },
+  "syncStatusOk": {
+    "message": "Синхронизировано: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Синхронизация..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Введите мастер-пароль ниже для первого слияния с облачной базой (нужно только 1 раз)."
+  },
+  "toastSyncSaved": {
+    "message": "Настройки синхронизации сохранены"
+  },
+  "toastSyncSuccess": {
+    "message": "Синхронизировано! Добавлено: {added}, обновлено: {updated}."
+  },
+  "toastSyncErr": {
+    "message": "Ошибка синхронизации: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Прямой обмен с телефоном (без облаков / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Передайте и объедините зашифрованную базу напрямую по QR-коду или через файл — без облачных серверов."
+  },
+  "p2pSendBtn": {
+    "message": "Отправить по QR / коду"
+  },
+  "p2pReceiveBtn": {
+    "message": "Принять и объединить"
+  },
+  "mergeFileBtn": {
+    "message": "Умное слияние из файла (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Отправка зашифрованной базы"
+  },
+  "p2pSendHint": {
+    "message": "Отсканируйте QR-коды на телефоне (Firefox для Android) или во втором браузере, либо скопируйте зашифрованный код переноса."
+  },
+  "p2pFrameLabel": {
+    "message": "Часть {cur} из {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Пауза"
+  },
+  "p2pPlayBtn": {
+    "message": "Пуск"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Копировать код переноса"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Зашифрованный код переноса скопирован"
+  },
+  "p2pReceiveTitle": {
+    "message": "Приём и слияние базы"
+  },
+  "p2pCameraBtn": {
+    "message": "Сканировать камерой"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Остановить камеру"
+  },
+  "p2pScanTabBtn": {
+    "message": "Сканировать со вкладки"
+  },
+  "p2pProgress": {
+    "message": "Получено {got} из {total} частей"
+  },
+  "p2pPastePh": {
+    "message": "Или вставьте код переноса VK1:... сюда"
+  },
+  "p2pMasterPassPh": {
+    "message": "Мастер-пароль входящей базы (если другая соль)"
+  },
+  "p2pApplyBtn": {
+    "message": "Объединить с базой"
+  },
+  "toastMergeDone": {
+    "message": "Объединено! Добавлено: {added}, обновлено: {updated}."
+  },
+  "toastCameraErr": {
+    "message": "Камера недоступна или нет разрешения"
+  },
+  "toastInvalidTransfer": {
+    "message": "Некорректные или неполные данные переноса"
+  },
+  "ssoProviderLabel": {
+    "message": "Способ входа"
+  },
+  "ssoNone": {
+    "message": "Пароль / Обычный"
+  },
+  "ssoWallet": {
+    "message": "Web3-кошелёк"
+  },
+  "ssoSignInWith": {
+    "message": "Вход через {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Вход через {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Используйте кнопку {provider} на странице"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Запомнить вход через {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Показать кнопку"
+  },
+  "healthSharedWith": {
+    "message": "Совпадает с: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Теги (через запятую)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Крипта, Почта, Банки..."
+  },
+  "emptyTagFilter": {
+    "message": "Нет записей с этим тегом."
+  },
+  "optHideTotp": {
+    "message": "Скрывать 2FA-коды точками до нажатия (приватность)"
+  },
+  "tipRevealTotp": {
+    "message": "Нажмите, чтобы показать 2FA-код"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Нажмите, чтобы показать"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA-код скопирован (скрыт)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Бесплатно и надёжно)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID (необязательно — создастся сам)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Оставьте пустым — найдётся или создастся сам"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub Token (только право gist)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Создать токен на GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "Бесплатно и без ограничений WebDAV. Создайте классический токен с одной галочкой «gist» и вставьте ниже — база шифруется локально."
+  },
+  "optCompactCards": {
+    "message": "Компактные карточки списка"
+  },
+  "shortcutsCardTitle": {
+    "message": "Горячие клавиши"
+  },
+  "shortcutsCardDesc": {
+    "message": "Работают в любой раскладке клавиатуры прямо из списка и просмотра."
+  },
+  "kbdSearchDesc": {
+    "message": "Фокус в поиск"
+  },
+  "kbdNavDesc": {
+    "message": "Выбор записи в списке"
+  },
+  "kbdOpenDesc": {
+    "message": "Открыть или автозаполнить"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Копировать логин"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Копировать пароль"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Копировать 2FA-код"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Новая запись"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Автозаполнить сайт (глобально)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Заблокировать базу (глобально)"
+  },
+  "setupGistBtn": {
+    "message": "Войти через GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Подключение к GitHub Gist"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub токен (ghp_...) или код привязки SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "Загрузить и войти"
+  },
+  "setupGistCancelBtn": {
+    "message": "Назад"
+  },
+  "setupGistLoading": {
+    "message": "Загружаем зашифрованную базу из GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Привязать 2-е устройство (QR / код)"
+  },
+  "pairDeviceTitle": {
+    "message": "Привязка 2-го устройства (GitHub Gist)"
+  },
+  "pairDeviceHint": {
+    "message": "Отсканируйте QR или скопируйте код на телефон или второй браузер. Внутри только gist-токен (без мастер-пароля)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Копировать код привязки"
+  },
+  "pairCloseBtn": {
+    "message": "Закрыть"
+  },
+  "toastPairCodeCopied": {
+    "message": "Код привязки скопирован (держите в тайне!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Код привязки подставлен! Введите мастер-пароль или синхронизируйте."
+  },
+  "toastSaltAligned": {
+    "message": "Ключи синхронизации выровнены — повторных запросов пароля больше не будет!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Ключи синхронизации выровнены! Привяжите отпечаток заново в «Безопасность»."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Аудит паролей"
+  },
+  "sortBtnTitle": {
+    "message": "Порядок сортировки"
+  },
+  "sortRecent": {
+    "message": "Недавние"
+  },
+  "sortName": {
+    "message": "А–Я"
+  },
+  "sortUpdated": {
+    "message": "Обновлённые"
+  },
+  "optFavoritesStrip": {
+    "message": "Полоска избранного под поиском"
+  },
+  "kdfLabel": {
+    "message": "Шифрование (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Обновить шифрование до Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Перешифровывает базу алгоритмом Argon2id (64 МБ, 3 итерации) для усиленной защиты от подбора."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Обновить сейчас"
+  },
+  "toastKdfUpgraded": {
+    "message": "База обновлена до Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "База обновлена до Argon2id (v2)! Привяжите отпечаток заново."
+  },
+  "tabCards": {
+    "message": "Карты"
+  },
+  "typeCard": {
+    "message": "Карта"
+  },
+  "cardTag": {
+    "message": "КАРТА"
+  },
+  "otpTypeLabel": {
+    "message": "Тип 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "Счётчик"
+  },
+  "hotpNextBtn": {
+    "message": "Следующий ↻"
+  },
+  "toastHotpNext": {
+    "message": "Счётчик HOTP обновлён (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Владелец карты"
+  },
+  "cardNumberLabel": {
+    "message": "Номер карты"
+  },
+  "cardExpiryLabel": {
+    "message": "Срок действия"
+  },
+  "cardExpMonthLabel": {
+    "message": "Месяц (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Год (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (необязательно)"
+  },
+  "fillCardBtn": {
+    "message": "Вставить карту на сайт"
+  },
+  "toastCardFilled": {
+    "message": "Данные карты подставлены на страницу"
+  },
+  "toastNoCardFields": {
+    "message": "Поля банковской карты на странице не найдены"
+  },
+  "toastCardNumCopied": {
+    "message": "Номер карты скопирован"
+  },
+  "toastCardHolderCopied": {
+    "message": "Имя владельца скопировано"
+  },
+  "toastCardExpCopied": {
+    "message": "Срок действия скопирован"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV скопирован"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN скопирован"
+  },
+  "attachmentsTitle": {
+    "message": "Зашифрованные файлы (до 1 МБ)"
+  },
+  "attachFileBtn": {
+    "message": "+ Прикрепить файл"
+  },
+  "attachmentSingleLabel": {
+    "message": "Файл"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Скачать расшифрованный файл"
+  },
+  "storageCardTitle": {
+    "message": "Хранилище вложений"
+  },
+  "storageUsageSummary": {
+    "message": "Файлов: {count} · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Прикреплён: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Файл расшифрован и скачан"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Файл больше лимита 1 МБ"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Превышен общий лимит вложений (5 МБ)"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Вложения ({count}) исключены из QR — передайте их через Gist/бэкап"
+  },
+  "tabIdentity": {
+    "message": "Личность"
+  },
+  "typeIdentity": {
+    "message": "Личность"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "ФИО"
+  },
+  "idEmailLabel": {
+    "message": "Email"
+  },
+  "idPhoneLabel": {
+    "message": "Телефон"
+  },
+  "idCompanyLabel": {
+    "message": "Организация"
+  },
+  "idAddressLabel": {
+    "message": "Адрес (улица, дом)"
+  },
+  "idCityLabel": {
+    "message": "Город"
+  },
+  "idPostalLabel": {
+    "message": "Почтовый индекс"
+  },
+  "idCountryLabel": {
+    "message": "Страна"
+  },
+  "idNumberLabel": {
+    "message": "Паспорт / Номер документа"
+  },
+  "fillIdentityBtn": {
+    "message": "Вставить данные на сайт"
+  },
+  "toastIdentityFilled": {
+    "message": "Личные данные подставлены на страницу"
+  },
+  "toastNoIdentityFields": {
+    "message": "Поля имени или адреса на странице не найдены"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} — скопировано"
+  },
+  "verifyBackupBtn": {
+    "message": "Проверить бэкап"
+  },
+  "verifyBackupTitle": {
+    "message": "Проверка бэкапа (без изменения базы)"
+  },
+  "verifyBackupDesc": {
+    "message": "Проверяет расшифровку файла .skdb / .vkdb в памяти, не затрагивая вашу текущую базу."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Проверить файл"
+  },
+  "verifyBackupOk": {
+    "message": "Бэкап исправен · {kdf} · Записей: {total} (логины: {logins}, карты: {cards}, личность: {identities}, заметки: {notes}) · Файлов: {attachments}"
+  },
+  "verifyBackupBadPass": {
+    "message": "Неверный мастер-пароль для этого файла бэкапа"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Файл не является корректным бэкапом SovKey (.skdb / .vkdb)"
+  }
+}

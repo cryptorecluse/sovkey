@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SovKey</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <section id="view-setup" class="view hidden">
+      <div class="auth-card">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+            <path d="M12 13.2V16"/>
+          </svg>
+        </div>
+        <h1 data-i18n="setupTitle">Create Vault</h1>
+        <p class="subtitle" data-i18n="setupSubtitle">Your master password encrypts the vault locally (AES-256-GCM).</p>
+
+        <form id="form-setup" class="form-stack">
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="masterPassLabel">Master password (min 8 chars)</span>
+              <button type="button" class="link-btn" data-toggle-pass="setup-pass" data-i18n="showBtn">Show</button>
+            </div>
+            <input type="password" id="setup-pass" minlength="8" required autocomplete="new-password" data-i18n-placeholder="masterPassPlaceholder" placeholder="Create a strong password" />
+          </label>
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="confirmPassLabel">Repeat master password</span>
+              <button type="button" class="link-btn" data-toggle-pass="setup-pass-confirm" data-i18n="showBtn">Show</button>
+            </div>
+            <input type="password" id="setup-pass-confirm" minlength="8" required autocomplete="new-password" data-i18n-placeholder="confirmPassPlaceholder" placeholder="Repeat password" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="createAndOpen">Create &amp; Open</button>
+        </form>
+
+        <form id="form-setup-gist" class="form-stack hidden">
+          <p class="muted" data-i18n="setupGistTitle">Connect Existing GitHub Gist</p>
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="syncGistTokenLabel">GitHub Token (gist scope only)</span>
+              <button type="button" class="link-btn" data-toggle-pass="setup-gist-token" data-i18n="showBtn">Show</button>
+            </div>
+            <input type="password" id="setup-gist-token" required autocomplete="off" data-i18n-placeholder="setupGistTokenPh" placeholder="GitHub token (ghp_...) or VKGH:... pairing code" />
+          </label>
+          <label class="field">
+            <span data-i18n="syncGistIdLabel">Gist ID (optional — auto-created)</span>
+            <input type="text" id="setup-gist-id" autocomplete="off" data-i18n-placeholder="syncGistIdPlaceholder" placeholder="Leave blank to auto-find or create secret Gist" />
+          </label>
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="masterPassShort">Master password</span>
+              <button type="button" class="link-btn" data-toggle-pass="setup-gist-pass" data-i18n="showBtn">Show</button>
+            </div>
+            <input type="password" id="setup-gist-pass" required autocomplete="current-password" data-i18n-placeholder="enterMasterPass" placeholder="Enter master password" />
+          </label>
+          <div class="btn-row">
+            <button type="button" id="btn-setup-gist-cancel" class="btn btn-secondary" data-i18n="setupGistCancelBtn">Back</button>
+            <button type="submit" id="btn-setup-gist-submit" class="btn btn-primary" data-i18n="setupGistConnectBtn">Download &amp; Unlock</button>
+          </div>
+          <div id="setup-gist-status" class="health-summary hidden"></div>
+        </form>
+
+        <div id="setup-alt-actions">
+          <div class="divider"><span data-i18n="orDivider">or</span></div>
+          <div class="form-stack">
+            <button type="button" id="btn-setup-gist-open" class="btn btn-secondary btn-full" data-i18n="setupGistBtn">
+              Sign in via GitHub Gist
+            </button>
+            <button type="button" id="btn-setup-restore" class="btn btn-secondary btn-full" data-i18n="restoreFromBackup">
+              Restore from backup (.json)
+            </button>
+          </div>
+        </div>
+        <input type="file" id="input-setup-restore" accept=".skdb,.vkdb,.json" class="hidden" />
+      </div>
+    </section>
+
+    <section id="view-unlock" class="view hidden">
+      <div class="auth-card">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+        </div>
+        <h1 data-i18n="unlockTitle">SovKey is Locked</h1>
+        <p class="subtitle" data-i18n="unlockSubtitle">Enter your master password or use your fingerprint.</p>
+
+        <form id="form-unlock" class="form-stack">
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="masterPassShort">Master password</span>
+              <button type="button" class="link-btn" data-toggle-pass="unlock-pass" data-i18n="showBtn">Show</button>
+            </div>
+            <input type="password" id="unlock-pass" required autocomplete="current-password" data-i18n-placeholder="enterMasterPass" placeholder="Enter master password" />
+          </label>
+          <button type="submit" id="btn-unlock-submit" class="btn btn-primary btn-full" data-i18n="unlockBtn">Unlock</button>
+        </form>
+
+        <div id="unlock-bio-wrap" class="hidden">
+          <div class="divider"><span data-i18n="orDivider">or</span></div>
+          <button type="button" id="btn-unlock-bio" class="btn btn-bio btn-full">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+            </svg>
+            <span data-i18n="unlockBioBtn">Sign in with Fingerprint (Windows Hello)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-main" class="view hidden">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+          </svg>
+          <span>SovKey</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-health" class="icon-btn health-top-btn" data-i18n-title="healthAuditBtnTitle" title="Password Health"><span id="health-dot" class="health-dot hidden"></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </button>
+          <button id="btn-open-tab" class="icon-btn" data-i18n-title="openInTabTitle" title="Open in a separate tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </button>
+          <button id="btn-settings" class="icon-btn settings-gear-btn" data-i18n-title="settingsTitle" title="Settings"><span id="backup-dot" class="backup-dot hidden"></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+          <button id="btn-lock" class="icon-btn" data-i18n-title="lockTitle" title="Lock vault">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+          </button>
+          <button id="btn-add" class="btn btn-primary btn-sm" data-i18n="addBtn">+ Add</button>
+        </div>
+      </header>
+
+      <div class="main-layout">
+        <div class="main-list-pane">
+          <div class="search-wrap">
+            <input type="search" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search..." />
+            <button type="button" id="btn-sort-order" class="sort-btn" data-i18n-title="sortBtnTitle" title="Sort order">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 15l5 5 5-5"/>
+                <path d="M7 9l5-5 5 5"/>
+              </svg>
+              <span id="sort-order-label" data-i18n="sortRecent">Recent</span>
+            </button>
+          </div>
+
+          <div id="favorites-strip" class="favorites-strip hidden"></div>
+
+          <div class="tabs">
+            <button class="tab active" data-filter="all"><span data-i18n="tabAll">All</span> <span id="count-all" class="badge">0</span></button>
+            <button class="tab" data-filter="current"><span data-i18n="tabSite">Site</span> <span id="count-current" class="badge">0</span></button>
+            <button class="tab" data-filter="totp"><span data-i18n="tabTotp">2FA</span> <span id="count-totp" class="badge">0</span></button>
+            <button class="tab" data-filter="passkey"><span data-i18n="tabPasskey">Passkey</span> <span id="count-passkey" class="badge">0</span></button>
+            <button class="tab" data-filter="card"><span data-i18n="tabCards">Cards</span> <span id="count-card" class="badge">0</span></button>
+            <button class="tab" data-filter="identity"><span data-i18n="tabIdentity">Identity</span> <span id="count-identity" class="badge">0</span></button>
+          </div>
+
+          <div id="tag-filter-bar" class="tag-filter-bar hidden"></div>
+
+          <div id="items-list" class="items-list"></div>
+        </div>
+
+        <aside id="split-detail-pane" class="main-detail-pane">
+          <div id="split-detail-body" class="detail-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-detail" class="view hidden">
+      <header class="topbar">
+        <button id="btn-detail-back" class="btn btn-ghost btn-sm" data-i18n="backBtn">← Back</button>
+        <span id="detail-topbar-title" class="topbar-title">SovKey</span>
+        <div class="topbar-actions">
+          <button type="button" id="btn-detail-fav" class="icon-btn fav-btn" data-i18n-title="tipFavorite" title="Pin to favorites">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-detail-dup" class="icon-btn" data-i18n-title="duplicateBtn" title="Duplicate">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-detail-edit" class="btn btn-primary btn-sm" data-i18n="tipEdit">Edit</button>
+        </div>
+      </header>
+      <div id="standalone-detail-body" class="detail-body"></div>
+    </section>
+
+    <section id="view-editor" class="view hidden">
+      <header class="topbar">
+        <button id="btn-editor-back" class="btn btn-ghost btn-sm" data-i18n="backBtn">← Back</button>
+        <span id="editor-title" class="topbar-title" data-i18n="newItemTitle">New Entry</span>
+        <div class="topbar-actions">
+          <button type="button" id="btn-editor-fav" class="icon-btn fav-btn" data-i18n-title="tipFavorite" title="Pin to favorites">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+          <button id="btn-delete-item" class="btn btn-danger btn-sm hidden" data-i18n="deleteBtn">Delete</button>
+        </div>
+      </header>
+
+      <form id="form-item" class="editor-body">
+        <input type="hidden" id="item-id" />
+
+        <div class="seg-control seg-control-4">
+          <button type="button" class="seg-btn active" data-item-type="login" data-i18n="typeLogin">Login</button>
+          <button type="button" class="seg-btn" data-item-type="card" data-i18n="typeCard">Card</button>
+          <button type="button" class="seg-btn" data-item-type="identity" data-i18n="typeIdentity">Identity</button>
+          <button type="button" class="seg-btn" data-item-type="note" data-i18n="typeNote">Note</button>
+        </div>
+
+        <label class="field">
+          <span data-i18n="fieldName">Name</span>
+          <input type="text" id="item-name" required data-i18n-placeholder="fieldNamePlaceholder" placeholder="Binance, GitHub" />
+        </label>
+
+        <div id="login-only-fields" class="form-stack">
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="fieldUrl">Domains / URLs (one per line)</span>
+              <button type="button" id="btn-use-current-url" class="link-btn" data-i18n="addCurrentSiteBtn">+ Current site</button>
+            </div>
+            <textarea id="item-url" rows="2" placeholder="https://binance.com&#10;https://binance.me"></textarea>
+          </label>
+
+          <label class="field">
+            <span data-i18n="urlMatchLabel">URL matching</span>
+            <select id="item-url-match">
+              <option value="base" data-i18n="matchBase">Base domain (default)</option>
+              <option value="host" data-i18n="matchHost">Exact host</option>
+              <option value="origin" data-i18n="matchOrigin">Exact host + port</option>
+              <option value="never" data-i18n="matchNever">Never auto-fill</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="ssoProviderLabel">Sign-in method</span>
+            <select id="item-sso-provider">
+              <option value="" data-i18n="ssoNone">Password / Standard</option>
+              <option value="google">Google</option>
+              <option value="microsoft">Microsoft</option>
+              <option value="apple">Apple</option>
+              <option value="github">GitHub</option>
+              <option value="discord">Discord</option>
+              <option value="x">X (Twitter)</option>
+              <option value="telegram">Telegram</option>
+              <option value="yandex">Yandex</option>
+              <option value="vk">VK</option>
+              <option value="facebook">Facebook</option>
+              <option value="steam">Steam</option>
+              <option value="wallet" data-i18n="ssoWallet">Web3 Wallet</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="fieldUsername">Login / Email</span>
+              <button type="button" id="btn-gen-alias" class="link-btn hidden" data-i18n="aliasGenBtn">+ Alias</button>
+            </div>
+            <input type="text" id="item-username" placeholder="user@example.com" />
+          </label>
+
+          <div class="field">
+            <div class="field-head">
+              <span data-i18n="fieldPassword">Password</span>
+              <div class="field-actions">
+                <button type="button" id="btn-toggle-pass" class="link-btn" data-i18n="showBtn">Show</button>
+                <button type="button" id="btn-gen-pass" class="link-btn" data-i18n="generateBtn">Generate</button>
+                <button type="button" id="btn-gen-opts" class="link-btn" data-i18n-title="genOptionsTitle" title="Generator settings">⚙</button>
+              </div>
+            </div>
+            <input type="password" id="item-password" autocomplete="new-password" data-i18n-placeholder="fieldPasswordPlaceholder" placeholder="Account password" />
+            <div id="pass-strength-wrap" class="strength-wrap hidden">
+              <div class="strength-bar-bg"><div id="pass-strength-bar" class="strength-bar-fill"></div></div>
+              <span id="pass-strength-label" class="strength-label"></span>
+            </div>
+
+            <div id="gen-panel" class="gen-panel hidden">
+              <div class="seg-control seg-sm">
+                <button type="button" class="seg-btn active" data-gen-mode="password" data-i18n="genModePassword">Password</button>
+                <button type="button" class="seg-btn" data-gen-mode="passphrase" data-i18n="genModePassphrase">Passphrase</button>
+              </div>
+
+              <div id="gen-opts-password" class="gen-opts-group">
+                <div class="gen-slider-row">
+                  <span data-i18n="genLength">Length</span>
+                  <input type="range" id="gen-length" min="8" max="64" value="20" />
+                  <strong id="gen-length-val">20</strong>
+                </div>
+                <div class="gen-chips">
+                  <label class="chip"><input type="checkbox" id="gen-upper" checked /><span data-i18n="genUpper">A-Z</span></label>
+                  <label class="chip"><input type="checkbox" id="gen-lower" checked /><span data-i18n="genLower">a-z</span></label>
+                  <label class="chip"><input type="checkbox" id="gen-digits" checked /><span data-i18n="genDigits">0-9</span></label>
+                  <label class="chip"><input type="checkbox" id="gen-symbols" checked /><span data-i18n="genSymbols">!@#</span></label>
+                  <label class="chip"><input type="checkbox" id="gen-no-amb" checked /><span data-i18n="genNoAmbiguous">No 0Ol1</span></label>
+                </div>
+              </div>
+
+              <div id="gen-opts-passphrase" class="gen-opts-group hidden">
+                <div class="gen-slider-row">
+                  <span data-i18n="genWords">Words</span>
+                  <input type="range" id="gen-words" min="3" max="8" value="4" />
+                  <strong id="gen-words-val">4</strong>
+                </div>
+                <div class="gen-chips">
+                  <label class="chip"><input type="checkbox" id="gen-cap" checked /><span data-i18n="genCapitalize">Capitalize</span></label>
+                  <label class="chip"><input type="checkbox" id="gen-num" checked /><span data-i18n="genAddNumber">Number</span></label>
+                  <select id="gen-sep" class="gen-sep-select">
+                    <option value="-">-</option>
+                    <option value="_">_</option>
+                    <option value=".">.</option>
+                    <option value=" ">␣</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="gen-history-box">
+                <div class="gen-history-head" data-i18n="genHistoryTitle">Recent generated (session)</div>
+                <div id="gen-history-list" class="gen-history-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="editor-pass-history-section" class="field hidden">
+            <button type="button" id="btn-toggle-pass-history" class="link-btn pass-hist-toggle">Password history (0)</button>
+            <div id="editor-pass-history-list" class="pass-hist-list hidden"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span data-i18n="fieldTotp">2FA Secret Key (Base32 or QR)</span>
+              <div class="field-actions">
+                <button type="button" id="btn-scan-tab-editor" class="link-btn" data-i18n="scanScreenBtn">From screen</button>
+                <button type="button" id="btn-scan-img-editor" class="link-btn" data-i18n="scanImageBtn">From image</button>
+              </div>
+            </div>
+            <input type="text" id="item-totp" data-i18n-placeholder="fieldTotpPlaceholder" placeholder="Key, otpauth:// or paste QR (Ctrl+V)" />
+            <div class="btn-row otp-opts-row">
+              <label class="field">
+                <span data-i18n="otpTypeLabel">2FA type</span>
+                <select id="item-otp-type">
+                  <option value="totp">TOTP (30s timer)</option>
+                  <option value="hotp">HOTP (RFC 4226 counter)</option>
+                </select>
+              </label>
+              <label class="field hidden" id="otp-counter-wrap">
+                <span data-i18n="hotpCounterLabel">Counter</span>
+                <input type="number" id="item-hotp-counter" min="0" step="1" value="0" />
+              </label>
+            </div>
+            <input type="file" id="input-scan-img-editor" accept="image/*" class="hidden" />
+          </div>
+
+          <div id="totp-preview" class="totp-preview hidden">
+            <span class="totp-preview-label" data-i18n="totpPreviewLabel">2FA code preview:</span>
+            <strong id="totp-preview-code" class="totp-code">--- ---</strong>
+            <span id="totp-preview-timer" class="totp-timer">30s</span>
+          </div>
+
+          <div id="editor-passkeys-section" class="field hidden">
+            <span data-i18n="attachedPasskeys">Linked Passkeys</span>
+            <div id="editor-passkeys-list" class="pk-editor-list"></div>
+          </div>
+        </div>
+
+        <div id="card-only-fields" class="form-stack hidden">
+          <label class="field">
+            <span data-i18n="cardHolderLabel">Cardholder name</span>
+            <input type="text" id="item-card-holder" autocomplete="off" placeholder="IVAN IVANOV" />
+          </label>
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="cardNumberLabel">Card number</span>
+              <span id="card-brand-badge" class="card-brand-badge hidden"></span>
+            </div>
+            <input type="text" id="item-card-number" inputmode="numeric" autocomplete="off" placeholder="4276 0000 0000 0000" maxlength="23" />
+          </label>
+          <div class="btn-row">
+            <label class="field">
+              <span data-i18n="cardExpMonthLabel">Exp. month (MM)</span>
+              <input type="text" id="item-card-exp-month" inputmode="numeric" autocomplete="off" placeholder="12" maxlength="2" />
+            </label>
+            <label class="field">
+              <span data-i18n="cardExpYearLabel">Exp. year (YY)</span>
+              <input type="text" id="item-card-exp-year" inputmode="numeric" autocomplete="off" placeholder="29" maxlength="4" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <label class="field">
+              <div class="field-head">
+                <span data-i18n="cardCvvLabel">CVV / CVC</span>
+                <button type="button" class="link-btn" data-toggle-pass="item-card-cvv" data-i18n="showBtn">Show</button>
+              </div>
+              <input type="password" id="item-card-cvv" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" />
+            </label>
+            <label class="field">
+              <div class="field-head">
+                <span data-i18n="cardPinLabel">PIN (optional)</span>
+                <button type="button" class="link-btn" data-toggle-pass="item-card-pin" data-i18n="showBtn">Show</button>
+              </div>
+              <input type="password" id="item-card-pin" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="8" />
+            </label>
+          </div>
+        </div>
+
+        <div id="identity-only-fields" class="form-stack hidden">
+          <label class="field">
+            <span data-i18n="idFullNameLabel">Full name</span>
+            <input type="text" id="item-id-fullname" autocomplete="off" placeholder="Alex Morgan" />
+          </label>
+          <div class="btn-row">
+            <label class="field">
+              <span data-i18n="idEmailLabel">Email</span>
+              <input type="email" id="item-id-email" autocomplete="off" placeholder="name@example.com" />
+            </label>
+            <label class="field">
+              <span data-i18n="idPhoneLabel">Phone</span>
+              <input type="tel" id="item-id-phone" autocomplete="off" placeholder="+1 555 0100" />
+            </label>
+          </div>
+          <label class="field">
+            <span data-i18n="idCompanyLabel">Company / Organization</span>
+            <input type="text" id="item-id-company" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span data-i18n="idAddressLabel">Street address</span>
+            <input type="text" id="item-id-address" autocomplete="off" />
+          </label>
+          <div class="btn-row">
+            <label class="field">
+              <span data-i18n="idCityLabel">City</span>
+              <input type="text" id="item-id-city" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span data-i18n="idPostalLabel">Postal code</span>
+              <input type="text" id="item-id-postal" autocomplete="off" />
+            </label>
+          </div>
+          <label class="field">
+            <span data-i18n="idCountryLabel">Country</span>
+            <input type="text" id="item-id-country" autocomplete="off" />
+          </label>
+          <label class="field">
+            <div class="field-head">
+              <span data-i18n="idNumberLabel">ID / Passport number</span>
+              <button type="button" class="link-btn" data-toggle-pass="item-id-number" data-i18n="showBtn">Show</button>
+            </div>
+            <input type="password" id="item-id-number" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="field-inner-label" for="item-tags" data-i18n="tagsFieldLabel">Tags (comma-separated)</label>
+          <input type="text" id="item-tags" data-i18n-placeholder="tagsFieldPlaceholder" placeholder="Crypto, Mail, Banking..." />
+          <div id="editor-tag-presets" class="editor-tag-presets"></div>
+        </div>
+
+        <div id="editor-custom-fields-section" class="field">
+          <div class="field-head">
+            <span data-i18n="customFieldsTitle">Custom fields</span>
+            <button type="button" id="btn-add-custom-field" class="link-btn" data-i18n="addCustomFieldBtn">+ Add field</button>
+          </div>
+          <div id="editor-custom-fields-list" class="cf-editor-list"></div>
+        </div>
+
+        <div id="editor-attachments-section" class="field">
+          <div class="field-head">
+            <span data-i18n="attachmentsTitle">Encrypted Attachments (max 1 MB)</span>
+            <button type="button" id="btn-add-attachment" class="link-btn" data-i18n="attachFileBtn">+ Attach file</button>
+          </div>
+          <div id="editor-attachments-quota" class="muted att-quota-line">0 KB / 5.0 MB</div>
+          <div id="editor-attachments-list" class="att-editor-list"></div>
+          <input type="file" id="input-attach-file" class="hidden" />
+        </div>
+
+        <label class="field">
+          <span data-i18n="fieldNotes">Notes</span>
+          <textarea id="item-notes" rows="2" data-i18n-placeholder="fieldNotesPlaceholder" placeholder="Backup codes or comments"></textarea>
+        </label>
+
+        <div class="editor-footer">
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="saveItemBtn">Save Entry</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <header class="topbar">
+        <button id="btn-settings-back" class="btn btn-ghost btn-sm" data-i18n="backBtn">← Back</button>
+        <span class="topbar-title" data-i18n="settingsHeader">Settings &amp; Import</span>
+        <span></span>
+      </header>
+
+      <div class="settings-tabs-wrap">
+        <div class="seg-control seg-4">
+          <button type="button" class="seg-btn active" data-stab="general" data-i18n="settingsTabGeneral">General</button>
+          <button type="button" class="seg-btn" data-stab="security" data-i18n="settingsTabSecurity">Security</button>
+          <button type="button" class="seg-btn" data-stab="sync" data-i18n="syncTabTitle">Sync</button>
+          <button type="button" class="seg-btn" data-stab="data" data-i18n="settingsTabData">Data</button>
+        </div>
+      </div>
+
+      <div class="settings-body">
+        <div id="popup-file-notice" class="notice-box hidden">
+          <p data-i18n="popupFileNotice"></p>
+          <button type="button" id="btn-open-settings-tab" class="btn btn-primary btn-sm btn-full" data-i18n="openSettingsTabBtn">
+            Open in a separate tab
+          </button>
+        </div>
+
+        <!-- TAB: GENERAL -->
+        <div class="settings-card" data-stab-panel="general">
+          <h3 data-i18n="appearanceCardTitle">Appearance &amp; Language</h3>
+          <div class="btn-row">
+            <label class="field">
+              <span data-i18n="themeLabel">Theme</span>
+              <select id="select-theme">
+                <option value="auto" data-i18n="themeAuto">System (Auto)</option>
+                <option value="dark" data-i18n="themeDark">Dark</option>
+                <option value="light" data-i18n="themeLight">Light</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="languageLabel">Language</span>
+              <select id="select-language"></select>
+            </label>
+          </div>
+          <label class="toggle-row" id="row-wide-layout">
+            <input type="checkbox" id="opt-wide-layout" />
+            <span data-i18n="optWideLayout">Wide 2-column window (like Proton Pass)</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-show-favicons" />
+            <span data-i18n="optShowFavicons">Load website icons (sends domain to DuckDuckGo)</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-hide-totp" />
+            <span data-i18n="optHideTotp">Hide 2FA codes with dots until clicked (Privacy mode)</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-compact-cards" />
+            <span data-i18n="optCompactCards">Compact list cards</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-favorites-strip" />
+            <span data-i18n="optFavoritesStrip">Favorites strip under search</span>
+          </label>
+        </div>
+
+        <div class="settings-card" data-stab-panel="general">
+          <h3 data-i18n="autofillCardTitle">Autofill &amp; Passkey</h3>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-autofill-login" />
+            <span data-i18n="optAutofillLogin">Auto-fill login and password</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-prompt-save" />
+            <span data-i18n="optPromptSave">Offer to save or update new passwords</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-autofill-totp" />
+            <span data-i18n="optAutofillTotp">Auto-fill 2FA code</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-inline-widget" />
+            <span data-i18n="optInlineWidget">Show SovKey button inside input fields</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-equiv-domains" />
+            <span data-i18n="optEquivDomains">Match official mirrors &amp; regional domains</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-enable-passkeys" />
+            <span data-i18n="optEnablePasskeys">Save and use Passkeys (WebAuthn)</span>
+          </label>
+          <p class="muted" data-i18n="hotkeyHintV17"></p>
+          <p class="muted" data-i18n="autofillHint"></p>
+        </div>
+
+        <div class="settings-card" data-stab-panel="general">
+          <h3 data-i18n="aliasCardTitle">Email Aliases (Optional)</h3>
+          <p class="muted" data-i18n="aliasCardDesc"></p>
+          <label class="field">
+            <span data-i18n="aliasProviderLabel">Provider</span>
+            <select id="select-alias-provider">
+              <option value="off" data-i18n="aliasOff">Off</option>
+              <option value="simplelogin">SimpleLogin</option>
+              <option value="addy">Addy.io</option>
+            </select>
+          </label>
+          <div id="alias-key-wrap" class="form-stack hidden">
+            <label class="field">
+              <span data-i18n="aliasApiKeyLabel">API Key</span>
+              <input type="password" id="input-alias-key" autocomplete="off" data-i18n-placeholder="aliasApiKeyPh" placeholder="Paste your API key" />
+            </label>
+            <button type="button" id="btn-save-alias" class="btn btn-secondary btn-sm btn-full" data-i18n="aliasSaveBtn">Save Alias Settings</button>
+          </div>
+        </div>
+
+        <div class="settings-card" data-stab-panel="general">
+          <h3 data-i18n="shortcutsCardTitle">Keyboard Shortcuts</h3>
+          <p class="muted" data-i18n="shortcutsCardDesc">Work in any keyboard layout (EN/RU) inside the popup and Quick View.</p>
+          <div class="kbd-list">
+            <div class="kbd-row">
+              <span data-i18n="kbdSearchDesc">Focus search</span>
+              <span class="kbd-keys"><kbd>Ctrl+K</kbd> <kbd>Ctrl+F</kbd> <kbd>/</kbd></span>
+            </div>
+            <div class="kbd-row">
+              <span data-i18n="kbdNavDesc">Select entry</span>
+              <span class="kbd-keys"><kbd>↑</kbd> <kbd>↓</kbd></span>
+            </div>
+            <div class="kbd-row">
+              <span data-i18n="kbdOpenDesc">Open or autofill selected</span>
+              <span class="kbd-keys"><kbd>Enter</kbd></span>
+            </div>
+            <div class="kbd-row">
+              <span data-i18n="kbdCopyLoginDesc">Copy login</span>
+              <span class="kbd-keys"><kbd>Alt+1</kbd> <kbd>Ctrl+Shift+U</kbd></span>
+            </div>
+            <div class="kbd-row">
+              <span data-i18n="kbdCopyPassDesc">Copy password</span>
+              <span class="kbd-keys"><kbd>Alt+2</kbd> <kbd>Ctrl+Shift+C</kbd></span>
+            </div>
+            <div class="kbd-row">
+              <span data-i18n="kbdCopyTotpDesc">Copy 2FA code</span>
+              <span class="kbd-keys"><kbd>Alt+3</kbd> <kbd>Ctrl+Shift+O</kbd></span>
+            </div>
+            <div class="kbd-row">
+              <span data-i18n="kbdNewEntryDesc">Add new entry</span>
+              <span class="kbd-keys"><kbd>Alt+N</kbd></span>
+            </div>
+            <div class="kbd-row kbd-row-sep">
+              <span data-i18n="kbdGlobalFillDesc">Autofill active page (global)</span>
+              <span class="kbd-keys"><kbd>Ctrl+Shift+L</kbd></span>
+            </div>
+            <div class="kbd-row">
+              <span data-i18n="kbdGlobalLockDesc">Lock vault (global)</span>
+              <span class="kbd-keys"><kbd>Ctrl+Shift+K</kbd></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: SECURITY -->
+        <div class="settings-card" data-stab-panel="security">
+          <h3 data-i18n="bioCardTitle">Fingerprint (Windows Hello)</h3>
+          <p id="bio-status-text" class="muted" data-i18n="bioChecking">Checking Windows Hello support...</p>
+          <div class="btn-row">
+            <button type="button" id="btn-bio-enable" class="btn btn-bio btn-sm" data-i18n="bioEnableBtn">Enable Fingerprint</button>
+            <button type="button" id="btn-bio-disable" class="btn btn-danger btn-sm hidden" data-i18n="bioDisableBtn">Disable</button>
+          </div>
+        </div>
+
+        <div id="health-card" class="settings-card" data-stab-panel="security">
+          <h3 data-i18n="healthCardTitle">Password Health (Offline)</h3>
+          <div id="health-summary" class="health-summary"></div>
+          <div id="health-list" class="health-list hidden"></div>
+          <button type="button" id="btn-hibp-check" class="btn btn-secondary btn-sm btn-full" data-i18n="hibpCheckBtn">Check data breaches (HIBP)</button>
+          <div id="hibp-status" class="health-summary hidden"></div>
+          <p class="muted" data-i18n="hibpHint"></p>
+        </div>
+
+        <div class="settings-card" data-stab-panel="security">
+          <h3 data-i18n="securityCardTitle">Security</h3>
+          <div class="btn-row">
+            <label class="field">
+              <span data-i18n="autoLockLabel">Auto-lock vault</span>
+              <select id="select-autolock">
+                <option value="5" data-i18n="lock5m">After 5 minutes</option>
+                <option value="15" data-i18n="lock15m">After 15 minutes</option>
+                <option value="30" data-i18n="lock30m">After 30 minutes</option>
+                <option value="60" data-i18n="lock60m">After 1 hour</option>
+                <option value="0" data-i18n="lockNever">Only when browser closes</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="clipboardClearLabel">Auto-clear clipboard</span>
+              <select id="select-clipboard">
+                <option value="0" data-i18n="clipOff">Off</option>
+                <option value="15" data-i18n="clip15s">After 15 seconds</option>
+                <option value="30" data-i18n="clip30s">After 30 seconds</option>
+                <option value="60" data-i18n="clip60s">After 60 seconds</option>
+              </select>
+            </label>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="opt-lock-system" />
+            <span data-i18n="optLockOnSystemLock">Lock vault when Windows / device locks</span>
+          </label>
+          <div id="kdf-status-box" class="kdf-status-box">
+            <div class="kdf-status-head">
+              <span data-i18n="kdfLabel">Encryption</span>
+              <span id="kdf-badge" class="kdf-badge">Argon2id (v2)</span>
+            </div>
+            <button type="button" id="btn-toggle-upgrade-kdf" class="btn btn-primary btn-sm btn-full hidden" data-i18n="kdfUpgradeBtn">
+              Upgrade Encryption to Argon2id (v2)
+            </button>
+            <form id="form-upgrade-kdf" class="sub-panel hidden">
+              <p class="muted" data-i18n="kdfUpgradeDesc">Re-encrypts your vault with Argon2id (64 MB, 3 iterations) for stronger GPU resistance.</p>
+              <label class="field">
+                <div class="field-head">
+                  <span data-i18n="currentPassLabel">Current master password</span>
+                  <button type="button" class="link-btn" data-toggle-pass="upgrade-kdf-pass" data-i18n="showBtn">Show</button>
+                </div>
+                <input type="password" id="upgrade-kdf-pass" required autocomplete="current-password" />
+              </label>
+              <button type="submit" id="btn-upgrade-kdf-submit" class="btn btn-primary btn-sm btn-full" data-i18n="kdfUpgradeConfirmBtn">
+                Upgrade Now
+              </button>
+            </form>
+          </div>
+          <button type="button" id="btn-toggle-change-master" class="btn btn-secondary btn-sm btn-full" data-i18n="changeMasterBtn">
+            Change Master Password
+          </button>
+          <form id="form-change-master" class="sub-panel hidden">
+            <label class="field">
+              <div class="field-head">
+                <span data-i18n="currentPassLabel">Current master password</span>
+                <button type="button" class="link-btn" data-toggle-pass="change-master-old" data-i18n="showBtn">Show</button>
+              </div>
+              <input type="password" id="change-master-old" required autocomplete="current-password" />
+            </label>
+            <label class="field">
+              <div class="field-head">
+                <span data-i18n="newPassLabel">New master password (min 8 chars)</span>
+                <button type="button" class="link-btn" data-toggle-pass="change-master-new" data-i18n="showBtn">Show</button>
+              </div>
+              <input type="password" id="change-master-new" minlength="8" required autocomplete="new-password" />
+            </label>
+            <label class="field">
+              <div class="field-head">
+                <span data-i18n="confirmNewPassLabel">Repeat new master password</span>
+                <button type="button" class="link-btn" data-toggle-pass="change-master-confirm" data-i18n="showBtn">Show</button>
+              </div>
+              <input type="password" id="change-master-confirm" minlength="8" required autocomplete="new-password" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-sm btn-full" data-i18n="saveNewMasterBtn">
+              Update Master Password
+            </button>
+          </form>
+        </div>
+
+        <div class="settings-card danger-zone" data-stab-panel="security">
+          <h3 data-i18n="dangerCardTitle">Reset Vault</h3>
+          <p class="muted" data-i18n="dangerCardDesc"></p>
+          <button type="button" id="btn-wipe-vault" class="btn btn-danger btn-full" data-i18n="wipeVaultBtn">Delete All Data</button>
+        </div>
+
+        <!-- TAB: SYNC -->
+        <div class="settings-card" data-stab-panel="sync">
+          <h3 data-i18n="syncCardTitle">Cloud Sync (WebDAV)</h3>
+          <p class="muted" data-i18n="syncCardDesc"></p>
+
+          <label class="field">
+            <span data-i18n="syncPresetLabel">Cloud preset</span>
+            <select id="select-sync-preset">
+              <option value="off" data-i18n="syncPresetOff">Off</option>
+              <option value="github_gist" data-i18n="syncPresetGithub">GitHub Gist (Free &amp; Recommended)</option>
+              <option value="custom" data-i18n="syncPresetCustom">Custom WebDAV URL</option>
+            </select>
+          </label>
+
+          <div id="webdav-fields" class="form-stack hidden">
+            <div id="gist-helper-box" class="notice-box hidden">
+              <p data-i18n="syncGistHint"></p>
+              <button type="button" id="btn-create-gh-token" class="btn btn-secondary btn-sm btn-full" data-i18n="syncGistCreateTokenBtn">
+                Create GitHub token (gist) ↗
+              </button>
+            </div>
+            <label class="field">
+              <span id="label-webdav-url" data-i18n="syncUrlLabel">WebDAV File URL</span>
+              <input type="text" id="input-webdav-url" placeholder="https://webdav.example.com/SovKey/sovkey-vault.skdb" />
+            </label>
+            <div class="btn-row">
+              <label class="field" id="webdav-user-wrap">
+                <span data-i18n="syncUserLabel">Username / Login</span>
+                <input type="text" id="input-webdav-user" autocomplete="off" />
+              </label>
+              <label class="field">
+                <div class="field-head">
+                  <span id="label-webdav-pass" data-i18n="syncPassLabel">App Password</span>
+                  <button type="button" id="btn-toggle-webdav-pass" class="link-btn" data-i18n="showBtn">Show</button>
+                </div>
+                <input type="password" id="input-webdav-pass" autocomplete="new-password" />
+              </label>
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-webdav-auto" />
+              <span data-i18n="syncAutoLabel">Auto-sync after vault changes</span>
+            </label>
+            <div id="sync-remote-pass-wrap" class="field hidden">
+              <div class="field-head">
+                <p class="warn-inline" data-i18n="syncNeedMasterPass"></p>
+                <button type="button" class="link-btn" data-toggle-pass="input-sync-master-pass" data-i18n="showBtn">Show</button>
+              </div>
+              <input type="password" id="input-sync-master-pass" autocomplete="off" data-i18n-placeholder="syncRemotePassPh" placeholder="Remote vault master password" />
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-save-webdav" class="btn btn-secondary btn-sm" data-i18n="syncSaveBtn">Save Sync Settings</button>
+              <button type="button" id="btn-sync-now" class="btn btn-primary btn-sm" data-i18n="syncNowBtn">Sync Now</button>
+            </div>
+            <button type="button" id="btn-gist-pair-open" class="btn btn-secondary btn-sm btn-full hidden" data-i18n="pairDeviceBtn">
+              Pair 2nd Device (QR / Code)
+            </button>
+            <div id="gist-pair-box" class="sub-panel hidden">
+              <strong data-i18n="pairDeviceTitle">Pair 2nd Device via GitHub Gist</strong>
+              <p class="muted" data-i18n="pairDeviceHint"></p>
+              <div class="pair-qr-wrap">
+                <canvas id="gist-pair-qr" width="220" height="220"></canvas>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btn-gist-pair-copy" class="btn btn-primary btn-sm" data-i18n="pairCopyCodeBtn">Copy Pairing Code</button>
+                <button type="button" id="btn-gist-pair-close" class="btn btn-secondary btn-sm" data-i18n="pairCloseBtn">Close</button>
+              </div>
+            </div>
+            <div id="sync-status-line" class="health-summary" data-i18n="syncStatusNever">Not synced yet</div>
+          </div>
+        </div>
+
+        <div class="settings-card" data-stab-panel="sync">
+          <h3 data-i18n="p2pCardTitle">Direct Device Sync (No Cloud / Android)</h3>
+          <p class="muted" data-i18n="p2pCardDesc"></p>
+          <div class="btn-row">
+            <button type="button" id="btn-open-p2p-send" class="btn btn-primary btn-sm" data-i18n="p2pSendBtn">Send via QR / Code</button>
+            <button type="button" id="btn-open-p2p-recv" class="btn btn-secondary btn-sm" data-i18n="p2pReceiveBtn">Receive &amp; Merge</button>
+          </div>
+          <button type="button" id="btn-merge-file" class="btn btn-secondary btn-sm btn-full" data-i18n="mergeFileBtn">Smart Merge File (.json/.vkdb)</button>
+          <input type="file" id="input-merge-file" accept=".json,.vkdb" class="hidden" />
+        </div>
+
+        <!-- TAB: DATA -->
+        <div id="backup-reminder-box" class="warn-banner hidden" data-stab-panel="data">
+          <p data-i18n="backupReminderText"></p>
+          <button type="button" id="btn-reminder-backup" class="btn btn-primary btn-sm" data-i18n="exportBackupBtn">Download Backup</button>
+        </div>
+        <div class="settings-card" data-stab-panel="data">
+          <h3 data-i18n="storageCardTitle">Encrypted Attachments Storage</h3>
+          <div id="storage-usage-text" class="muted">0 files · 0 KB / 5.0 MB</div>
+          <div class="storage-bar-bg"><div id="storage-usage-bar" class="storage-bar-fill"></div></div>
+        </div>
+
+        <div class="settings-card" data-stab-panel="data">
+          <h3 data-i18n="trashCardTitle">Trash (30 days)</h3>
+          <p class="muted" data-i18n="trashCardDesc"></p>
+          <button type="button" id="btn-open-trash" class="btn btn-secondary btn-sm btn-full">Open Trash (0)</button>
+        </div>
+
+        <div class="settings-card" data-stab-panel="data">
+          <h3 data-i18n="qrCardTitle">Import 2FA via QR &amp; Google Authenticator</h3>
+          <p class="muted" data-i18n="qrCardDesc"></p>
+          <div class="btn-row">
+            <button type="button" id="btn-import-qr-tab" class="btn btn-secondary btn-sm" data-i18n="qrFromTabBtn">QR from tab</button>
+            <button type="button" id="btn-import-qr-img" class="btn btn-secondary btn-sm" data-i18n="qrFromImgBtn">QR from image</button>
+          </div>
+          <input type="file" id="input-import-qr-img" accept="image/*" class="hidden" />
+          <textarea id="input-otp-uri" rows="2" data-i18n-placeholder="qrUriPlaceholder" placeholder="otpauth-migration://offline?data=..."></textarea>
+          <button type="button" id="btn-import-uri" class="btn btn-primary btn-sm btn-full" data-i18n="importUriBtn">Import 2FA links</button>
+        </div>
+
+        <div class="settings-card" data-stab-panel="data">
+          <h3 data-i18n="importFileCardTitle">Import from File</h3>
+          <p class="muted" data-i18n="importFileCardDesc"></p>
+          <button type="button" id="btn-import-file" class="btn btn-secondary btn-full" data-i18n="chooseFileBtn">Choose file (.csv, .json, .txt)</button>
+          <input type="file" id="input-import-file" accept=".csv,.json,.txt,.skdb,.vkdb" class="hidden" />
+          <div id="import-result" class="import-result hidden"></div>
+        </div>
+
+        <div class="settings-card" data-stab-panel="data">
+          <h3 data-i18n="backupCardTitle">Encrypted Backup (Cross-Browser)</h3>
+          <p class="muted" data-i18n="backupCardDesc"></p>
+          <div class="btn-row">
+            <button type="button" id="btn-export-backup" class="btn btn-secondary" data-i18n="exportBackupBtn">Download Backup</button>
+            <button type="button" id="btn-restore-backup" class="btn btn-secondary" data-i18n="restoreBackupBtn">Restore</button>
+          </div>
+          <input type="file" id="input-restore-backup" accept=".skdb,.vkdb,.json" class="hidden" />
+          <button type="button" id="btn-verify-backup" class="btn btn-secondary btn-sm btn-full" data-i18n="verifyBackupBtn">Verify Backup</button>
+          <input type="file" id="input-verify-backup" accept=".skdb,.vkdb,.json" class="hidden" />
+          <div id="verify-backup-panel" class="sub-panel hidden">
+            <div class="verify-head">
+              <strong data-i18n="verifyBackupTitle">Read-Only Backup Verification</strong>
+              <span id="verify-backup-filename" class="muted"></span>
+            </div>
+            <p class="muted" data-i18n="verifyBackupDesc"></p>
+            <label class="field">
+              <div class="field-head">
+                <span data-i18n="masterPassLabel">Master Password</span>
+                <button type="button" class="link-btn" data-toggle-pass="verify-backup-pass" data-i18n="showBtn">Show</button>
+              </div>
+              <input type="password" id="verify-backup-pass" autocomplete="off" />
+            </label>
+            <button type="button" id="btn-run-verify-backup" class="btn btn-primary btn-sm btn-full" data-i18n="verifyBackupRunBtn">Check Backup</button>
+            <div id="verify-backup-result" class="import-result hidden"></div>
+          </div>
+          <button type="button" id="btn-emergency-sheet" class="btn btn-secondary btn-sm btn-full" data-i18n="emergencySheetBtn">Printable Recovery Sheet</button>
+
+          <div class="plain-export-wrap">
+            <button type="button" id="btn-toggle-plain-export" class="link-btn" data-i18n="plainExportTitle">
+              Unencrypted Export (Migration)
+            </button>
+            <div id="plain-export-panel" class="sub-panel hidden">
+              <p class="warn-inline" data-i18n="plainExportWarn"></p>
+              <label class="field">
+                <div class="field-head">
+                  <span data-i18n="masterPassShort">Master password</span>
+                  <button type="button" class="link-btn" data-toggle-pass="plain-export-pass" data-i18n="showBtn">Show</button>
+                </div>
+                <input type="password" id="plain-export-pass" autocomplete="current-password" data-i18n-placeholder="exportConfirmPassPlaceholder" placeholder="Confirm master password" />
+              </label>
+              <div class="btn-row">
+                <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm" data-i18n="exportCsvBtn">Export CSV</button>
+                <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm" data-i18n="exportJsonBtn">Export JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="app-version-footer" class="app-version-footer">SovKey · Argon2id + AES-256-GCM · MIT</div>
+      </div>
+    </section>
+
+    <section id="view-trash" class="view hidden">
+      <header class="topbar">
+        <button id="btn-trash-back" class="btn btn-ghost btn-sm" data-i18n="backBtn">← Back</button>
+        <span class="topbar-title" data-i18n="trashTitle">Trash</span>
+        <button id="btn-empty-trash" class="btn btn-danger btn-sm hidden" data-i18n="emptyTrashBtn">Empty</button>
+      </header>
+      <div id="trash-list" class="items-list"></div>
+    </section>
+
+    <section id="view-p2p-send" class="view hidden">
+      <header class="topbar">
+        <button id="btn-p2p-send-back" class="btn btn-ghost btn-sm" data-i18n="backBtn">← Back</button>
+        <span class="topbar-title" data-i18n="p2pSendTitle">Send Encrypted Vault</span>
+        <span></span>
+      </header>
+      <div class="settings-body">
+        <p class="muted" data-i18n="p2pSendHint"></p>
+        <div class="qr-stage">
+          <canvas id="p2p-qr-canvas" class="qr-canvas"></canvas>
+          <div id="p2p-frame-label" class="qr-frame-label">Part 1 of 1</div>
+          <div class="qr-controls">
+            <button type="button" id="btn-p2p-prev" class="btn btn-secondary btn-sm">◀</button>
+            <button type="button" id="btn-p2p-play" class="btn btn-secondary btn-sm" data-i18n="p2pPauseBtn">Pause</button>
+            <button type="button" id="btn-p2p-next" class="btn btn-secondary btn-sm">▶</button>
+          </div>
+        </div>
+        <button type="button" id="btn-p2p-copy-code" class="btn btn-primary btn-full" data-i18n="p2pCopyCodeBtn">Copy Transfer Code</button>
+      </div>
+    </section>
+
+    <section id="view-p2p-recv" class="view hidden">
+      <header class="topbar">
+        <button id="btn-p2p-recv-back" class="btn btn-ghost btn-sm" data-i18n="backBtn">← Back</button>
+        <span class="topbar-title" data-i18n="p2pReceiveTitle">Receive &amp; Merge Vault</span>
+        <span></span>
+      </header>
+      <div class="settings-body">
+        <div class="btn-row">
+          <button type="button" id="btn-p2p-camera" class="btn btn-primary btn-sm" data-i18n="p2pCameraBtn">Scan with Camera</button>
+          <button type="button" id="btn-p2p-scan-tab" class="btn btn-secondary btn-sm" data-i18n="p2pScanTabBtn">Scan from Tab</button>
+        </div>
+        <div id="p2p-camera-wrap" class="camera-wrap hidden">
+          <video id="p2p-camera-video" autoplay playsinline muted></video>
+          <button type="button" id="btn-p2p-stop-cam" class="btn btn-danger btn-sm btn-full" data-i18n="p2pStopCameraBtn">Stop Camera</button>
+        </div>
+        <div id="p2p-recv-progress" class="health-summary hidden"></div>
+        <textarea id="input-p2p-code" rows="4" data-i18n-placeholder="p2pPastePh" placeholder="Or paste VK1:... transfer code(s) here"></textarea>
+        <label class="field">
+          <div class="field-head">
+            <span data-i18n="masterPassShort">Master password</span>
+            <button type="button" class="link-btn" data-toggle-pass="input-p2p-master" data-i18n="showBtn">Show</button>
+          </div>
+          <input type="password" id="input-p2p-master" autocomplete="off" data-i18n-placeholder="p2pMasterPassPh" placeholder="Master password of incoming vault (if different salt)" />
+        </label>
+        <button type="button" id="btn-p2p-apply" class="btn btn-primary btn-full" data-i18n="p2pApplyBtn">Merge into Vault</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="lib/jsQR.js"></script>
+  <script src="crypto.js"></script>
+  <script src="totp.js"></script>
+  <script src="passkey.js"></script>
+  <script src="i18n.js"></script>
+  <script src="biometric.js"></script>
+  <script src="qr-encode.js"></script>
+  <script src="qr.js"></script>
+  <script src="sync.js"></script>
+  <script src="importer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

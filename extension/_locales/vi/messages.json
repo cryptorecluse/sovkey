@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Mật khẩu, 2FA & Passkey"
+  },
+  "extDescription": {
+    "message": "Trình quản lý mật khẩu mã hóa cục bộ, xác thực 2FA (TOTP) và Passkey (WebAuthn) với tự động điền, quét QR và Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Tạo kho lưu trữ"
+  },
+  "setupSubtitle": {
+    "message": "Mật khẩu chính mã hóa dữ liệu cục bộ (AES-256-GCM). Không thể khôi phục nếu quên."
+  },
+  "masterPassLabel": {
+    "message": "Mật khẩu chính (tối thiểu 8 ký tự)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Tạo mật khẩu mạnh"
+  },
+  "confirmPassLabel": {
+    "message": "Nhập lại mật khẩu chính"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Nhập lại mật khẩu"
+  },
+  "createAndOpen": {
+    "message": "Tạo & Mở"
+  },
+  "orDivider": {
+    "message": "hoặc"
+  },
+  "restoreFromBackup": {
+    "message": "Khôi phục từ bản sao lưu (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey đang khóa"
+  },
+  "unlockSubtitle": {
+    "message": "Nhập mật khẩu chính hoặc dùng vân tay."
+  },
+  "masterPassShort": {
+    "message": "Mật khẩu chính"
+  },
+  "enterMasterPass": {
+    "message": "Nhập mật khẩu chính"
+  },
+  "unlockBtn": {
+    "message": "Mở khóa"
+  },
+  "unlockBioBtn": {
+    "message": "Đăng nhập bằng vân tay (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Mở trong tab riêng"
+  },
+  "settingsTitle": {
+    "message": "Cài đặt, vân tay, nhập và sao lưu"
+  },
+  "lockTitle": {
+    "message": "Khóa kho"
+  },
+  "addBtn": {
+    "message": "+ Thêm"
+  },
+  "searchPlaceholder": {
+    "message": "Tìm theo trang web, tên hoặc tài khoản..."
+  },
+  "tabAll": {
+    "message": "Tất cả"
+  },
+  "tabSite": {
+    "message": "Trang"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Quay lại"
+  },
+  "newItemTitle": {
+    "message": "Mục mới"
+  },
+  "editItemTitle": {
+    "message": "Chỉnh sửa mục"
+  },
+  "deleteBtn": {
+    "message": "Xóa"
+  },
+  "fieldName": {
+    "message": "Tên"
+  },
+  "fieldNamePlaceholder": {
+    "message": "VD: Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Tên miền / URL (mỗi dòng một)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Trang hiện tại"
+  },
+  "fieldUsername": {
+    "message": "Tên đăng nhập / Email"
+  },
+  "fieldPassword": {
+    "message": "Mật khẩu"
+  },
+  "showBtn": {
+    "message": "Hiện"
+  },
+  "hideBtn": {
+    "message": "Ẩn"
+  },
+  "generateBtn": {
+    "message": "Tạo mới"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Mật khẩu tài khoản"
+  },
+  "fieldTotp": {
+    "message": "Khóa bí mật 2FA (Base32 hoặc QR)"
+  },
+  "scanScreenBtn": {
+    "message": "Từ màn hình"
+  },
+  "scanImageBtn": {
+    "message": "Từ ảnh"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Khóa, otpauth:// hoặc dán ảnh QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "Xem trước mã 2FA:"
+  },
+  "attachedPasskeys": {
+    "message": "Passkey đã liên kết"
+  },
+  "fieldNotes": {
+    "message": "Ghi chú"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Mã dự phòng hoặc ghi chú"
+  },
+  "saveItemBtn": {
+    "message": "Lưu mục"
+  },
+  "settingsHeader": {
+    "message": "Cài đặt & Nhập dữ liệu"
+  },
+  "popupFileNotice": {
+    "message": "Để chọn tệp hoặc bật Windows Hello trên Firefox, hãy mở trang này trong tab riêng. Bạn có thể dán ảnh QR tại đây bằng Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Mở trong tab riêng"
+  },
+  "appearanceCardTitle": {
+    "message": "Giao diện & Ngôn ngữ"
+  },
+  "themeLabel": {
+    "message": "Chủ đề"
+  },
+  "themeAuto": {
+    "message": "Hệ thống (Tự động)"
+  },
+  "themeDark": {
+    "message": "Tối"
+  },
+  "themeLight": {
+    "message": "Sáng"
+  },
+  "languageLabel": {
+    "message": "Ngôn ngữ"
+  },
+  "languageAuto": {
+    "message": "Tự động (Trình duyệt)"
+  },
+  "bioCardTitle": {
+    "message": "Vân tay (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Đang kiểm tra Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "Đăng nhập bằng vân tay đã bật. Mật khẩu chính vẫn cần cho sao lưu."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello khả dụng. Liên kết vân tay để mở khóa không cần mật khẩu."
+  },
+  "bioUnavailableDesc": {
+    "message": "Không phát hiện Windows Hello trong trình duyệt này. Hãy dùng mật khẩu chính."
+  },
+  "bioEnableBtn": {
+    "message": "Bật vân tay"
+  },
+  "bioRelinkBtn": {
+    "message": "Liên kết lại"
+  },
+  "bioUnavailableBtn": {
+    "message": "Không khả dụng"
+  },
+  "bioDisableBtn": {
+    "message": "Tắt"
+  },
+  "autofillCardTitle": {
+    "message": "Tự động điền & Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Tự động điền tài khoản và mật khẩu"
+  },
+  "optAutofillTotp": {
+    "message": "Tự động điền mã 2FA (nên tắt cho sàn giao dịch — dùng nút 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "Hiển thị nút SovKey trong ô nhập"
+  },
+  "optEquivDomains": {
+    "message": "Nhận diện tên miền gương & khu vực chính thức"
+  },
+  "optEnablePasskeys": {
+    "message": "Lưu và sử dụng Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "Khi tạo Passkey trên trang web, SovKey sẽ gợi ý gắn vào mục có sẵn hoặc dùng Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Nhập 2FA qua QR & Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Hỗ trợ QR otpauth:// và xuất Google Authenticator (otpauth-migration://). Nhấn Ctrl+V để dán ảnh QR."
+  },
+  "qrFromTabBtn": {
+    "message": "QR từ tab"
+  },
+  "qrFromImgBtn": {
+    "message": "QR từ ảnh"
+  },
+  "qrUriPlaceholder": {
+    "message": "Hoặc dán otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Nhập liên kết 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "Nhập từ tệp"
+  },
+  "importFileCardDesc": {
+    "message": "CSV từ Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// và otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Chọn tệp (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Sao lưu mã hóa (chuyển trình duyệt)"
+  },
+  "backupCardDesc": {
+    "message": "Lưu mật khẩu, 2FA và Passkey vào một tệp mã hóa để chuyển giữa Brave và Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Tải bản sao lưu"
+  },
+  "restoreBackupBtn": {
+    "message": "Khôi phục"
+  },
+  "securityCardTitle": {
+    "message": "Bảo mật"
+  },
+  "autoLockLabel": {
+    "message": "Tự động khóa"
+  },
+  "lock5m": {
+    "message": "Sau 5 phút"
+  },
+  "lock15m": {
+    "message": "Sau 15 phút"
+  },
+  "lock30m": {
+    "message": "Sau 30 phút"
+  },
+  "lock60m": {
+    "message": "Sau 1 giờ"
+  },
+  "lockNever": {
+    "message": "Chỉ khi đóng trình duyệt"
+  },
+  "dangerCardTitle": {
+    "message": "Đặt lại kho"
+  },
+  "dangerCardDesc": {
+    "message": "Xóa vĩnh viễn toàn bộ dữ liệu cục bộ (mật khẩu, 2FA và Passkey) khỏi trình duyệt này."
+  },
+  "wipeVaultBtn": {
+    "message": "Xóa toàn bộ dữ liệu"
+  },
+  "emptyVault": {
+    "message": "Kho đang trống. Thêm mục mới hoặc nhập dữ liệu trong Cài đặt."
+  },
+  "emptyCurrent": {
+    "message": "Chưa có mục cho tên miền này. Mở «Tất cả» và bấm 🔗 để liên kết trang."
+  },
+  "emptyPasskey": {
+    "message": "Chưa có Passkey nào. Tạo Passkey trên bất kỳ trang web nào."
+  },
+  "emptySearch": {
+    "message": "Không có kết quả phù hợp."
+  },
+  "untitled": {
+    "message": "Chưa đặt tên"
+  },
+  "noLogin": {
+    "message": "Không có tài khoản"
+  },
+  "secSuffix": {
+    "message": "g"
+  },
+  "errorWord": {
+    "message": "Lỗi"
+  },
+  "tipLinkSite": {
+    "message": "Liên kết {host} và điền"
+  },
+  "tipFillPage": {
+    "message": "Điền vào trang hiện tại"
+  },
+  "tipCopyUser": {
+    "message": "Sao chép tài khoản"
+  },
+  "tipCopyPass": {
+    "message": "Sao chép mật khẩu"
+  },
+  "tipEdit": {
+    "message": "Chỉnh sửa"
+  },
+  "tipCopyTotp": {
+    "message": "Nhấp để sao chép mã 2FA"
+  },
+  "toastLoginCopied": {
+    "message": "Đã sao chép tài khoản"
+  },
+  "toastPassCopied": {
+    "message": "Đã sao chép mật khẩu"
+  },
+  "toastTotpCopied": {
+    "message": "Đã sao chép mã 2FA ({code})"
+  },
+  "toastImportSummary": {
+    "message": "{format}: đã thêm {added}, bỏ qua trùng lặp {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Đã thêm {added} mục"
+  },
+  "toastOpenOnSite": {
+    "message": "Mở SovKey bằng biểu tượng trên trang đích"
+  },
+  "toastQrNoTotp": {
+    "message": "Không tìm thấy khóa 2FA trong mã QR"
+  },
+  "toastQrLoaded": {
+    "message": "Đã quét khóa 2FA từ mã QR"
+  },
+  "toastFilled": {
+    "message": "Đã điền dữ liệu lên trang"
+  },
+  "toastNoFields": {
+    "message": "Không tìm thấy ô đăng nhập hoặc 2FA"
+  },
+  "toastReloadPage": {
+    "message": "Tải lại trang (F5) và thử lại"
+  },
+  "toastLinkedSite": {
+    "message": "Đã liên kết {host} với mục"
+  },
+  "toastImportErr": {
+    "message": "Lỗi nhập: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Không phải bản sao lưu SovKey hợp lệ"
+  },
+  "confirmRestoreBackup": {
+    "message": "Thay thế kho hiện tại bằng bản sao lưu này? Cần mật khẩu chính của bản sao lưu."
+  },
+  "toastBackupLoaded": {
+    "message": "Đã tải bản sao lưu. Nhập mật khẩu chính."
+  },
+  "toastVaultEmpty": {
+    "message": "Kho đang trống"
+  },
+  "toastBackupDownloaded": {
+    "message": "Đã tải bản sao lưu mã hóa"
+  },
+  "toastMin8Chars": {
+    "message": "Tối thiểu 8 ký tự"
+  },
+  "toastPassMismatch": {
+    "message": "Mật khẩu không khớp"
+  },
+  "toastVaultCreated": {
+    "message": "Đã tạo kho"
+  },
+  "toastWrongPass": {
+    "message": "Sai mật khẩu chính"
+  },
+  "toastVaultOpened": {
+    "message": "Đã mở khóa kho!"
+  },
+  "toastBioOpened": {
+    "message": "Đã mở khóa bằng vân tay"
+  },
+  "toastBioLinked": {
+    "message": "Đã bật vân tay (Windows Hello)"
+  },
+  "toastBioDisabled": {
+    "message": "Đã tắt đăng nhập vân tay"
+  },
+  "toastLocked": {
+    "message": "Đã khóa kho"
+  },
+  "toastDomainAdded": {
+    "message": "Đã thêm tên miền {host}"
+  },
+  "toastDomainExists": {
+    "message": "Trang này đã có trong danh sách"
+  },
+  "toastPassGenerated": {
+    "message": "Đã tạo mật khẩu mạnh"
+  },
+  "toastInvalidTotp": {
+    "message": "Định dạng khóa 2FA không hợp lệ (Base32 hoặc otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Đã lưu mục"
+  },
+  "confirmDeleteItem": {
+    "message": "Xóa mục này (bao gồm 2FA và Passkey)?"
+  },
+  "toastDeleted": {
+    "message": "Đã xóa mục"
+  },
+  "confirmDeletePasskey": {
+    "message": "Xóa Passkey cho {rpId}? Bạn có thể mất quyền truy cập nếu không có cách đăng nhập khác."
+  },
+  "toastPasteOtpUri": {
+    "message": "Dán liên kết otpauth:// hoặc otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "Đã lưu cài đặt"
+  },
+  "confirmWipeVault": {
+    "message": "Xóa vĩnh viễn TẤT CẢ mật khẩu, 2FA và Passkey?"
+  },
+  "toastWiped": {
+    "message": "Đã xóa sạch kho"
+  },
+  "bioErrCancelled": {
+    "message": "Đăng nhập vân tay bị hủy hoặc hết thời gian"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox chặn WebAuthn: cập nhật Firefox 150+ và bật quyền trong about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Trình duyệt chặn WebAuthn trên trang tiện ích"
+  },
+  "bioErrNoPrf": {
+    "message": "Khóa PRF Windows Hello không được hỗ trợ trên bản này"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / cảm biến vân tay không khả dụng"
+  },
+  "bioErrDecrypt": {
+    "message": "Giải mã thất bại. Mở khóa bằng mật khẩu chính rồi liên kết lại vân tay."
+  },
+  "qrErrNotFound": {
+    "message": "Không tìm thấy mã QR trong ảnh"
+  },
+  "impErrBadFile": {
+    "message": "Tệp nhập trống hoặc không được hỗ trợ"
+  },
+  "widgetPassword": {
+    "message": "Mật khẩu"
+  },
+  "widgetLockedInfo": {
+    "message": "Kho đang khóa. Nhấp vào biểu tượng SovKey trên thanh công cụ."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey đang khóa. Mở khóa từ thanh công cụ rồi bấm Tiếp tục."
+  },
+  "pkSite": {
+    "message": "Trang"
+  },
+  "pkDomain": {
+    "message": "Tên miền"
+  },
+  "pkAccount": {
+    "message": "Tài khoản"
+  },
+  "pkUnnamed": {
+    "message": "Chưa đặt tên"
+  },
+  "pkContinueUnlocked": {
+    "message": "Đã mở khóa — Tiếp tục"
+  },
+  "pkCancel": {
+    "message": "Hủy"
+  },
+  "pkSavePrompt": {
+    "message": "Lưu Passkey vào SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Tạo Passkey trong SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Đã có Passkey cho tài khoản này trong SovKey. Bạn có thể dùng Windows Hello hoặc tạo khóa khác."
+  },
+  "pkWhereToSave": {
+    "message": "Nơi lưu khóa"
+  },
+  "pkAttachTo": {
+    "message": "Gắn vào: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Tạo mục mới"
+  },
+  "pkSaveBtn": {
+    "message": "Lưu Passkey vào SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Đăng nhập bằng Passkey từ SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Xác nhận đăng nhập / thao tác (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Xác nhận"
+  },
+  "cmdAutofillDesc": {
+    "message": "Tự động điền đăng nhập hoặc 2FA trên trang hiện tại"
+  },
+  "typeLogin": {
+    "message": "Đăng nhập"
+  },
+  "typeNote": {
+    "message": "Ghi chú bảo mật"
+  },
+  "noteTag": {
+    "message": "GHI CHÚ"
+  },
+  "tipFavorite": {
+    "message": "Ghim yêu thích"
+  },
+  "tipCopyNote": {
+    "message": "Sao chép ghi chú"
+  },
+  "toastNoteCopied": {
+    "message": "Đã sao chép ghi chú"
+  },
+  "toastClipboardCleared": {
+    "message": "Đã xóa bộ nhớ tạm"
+  },
+  "toastFavAdded": {
+    "message": "Đã thêm vào yêu thích"
+  },
+  "toastFavRemoved": {
+    "message": "Đã bỏ yêu thích"
+  },
+  "genOptionsTitle": {
+    "message": "Tùy chọn trình tạo"
+  },
+  "genModePassword": {
+    "message": "Mật khẩu"
+  },
+  "genModePassphrase": {
+    "message": "Cụm từ"
+  },
+  "genLength": {
+    "message": "Độ dài"
+  },
+  "genWords": {
+    "message": "Số từ"
+  },
+  "genSeparator": {
+    "message": "Dấu tách"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Bỏ 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Viết hoa"
+  },
+  "genAddNumber": {
+    "message": "Thêm số"
+  },
+  "genHistoryTitle": {
+    "message": "Đã tạo gần đây (phiên)"
+  },
+  "genHistoryEmpty": {
+    "message": "Chưa có mật khẩu gần đây"
+  },
+  "genUseBtn": {
+    "message": "Dùng"
+  },
+  "strengthWeak": {
+    "message": "Yếu"
+  },
+  "strengthFair": {
+    "message": "Trung bình"
+  },
+  "strengthGood": {
+    "message": "Khá"
+  },
+  "strengthStrong": {
+    "message": "Mạnh"
+  },
+  "optPromptSave": {
+    "message": "Đề xuất lưu hoặc cập nhật mật khẩu mới"
+  },
+  "hotkeyHint": {
+    "message": "Phím tắt: Ctrl+Shift+L điền nhanh thông tin trên trang."
+  },
+  "clipboardClearLabel": {
+    "message": "Tự động xóa bộ nhớ tạm"
+  },
+  "clipOff": {
+    "message": "Tắt"
+  },
+  "clip15s": {
+    "message": "Sau 15 giây"
+  },
+  "clip30s": {
+    "message": "Sau 30 giây"
+  },
+  "clip60s": {
+    "message": "Sau 60 giây"
+  },
+  "changeMasterBtn": {
+    "message": "Đổi mật khẩu chính"
+  },
+  "currentPassLabel": {
+    "message": "Mật khẩu chính hiện tại"
+  },
+  "newPassLabel": {
+    "message": "Mật khẩu chính mới (tối thiểu 8 ký tự)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Nhập lại mật khẩu chính mới"
+  },
+  "saveNewMasterBtn": {
+    "message": "Cập nhật mật khẩu chính"
+  },
+  "toastMasterChanged": {
+    "message": "Đã cập nhật mật khẩu chính!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Đã đổi mật khẩu. Hãy liên kết lại Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Mật khẩu chính hiện tại không đúng"
+  },
+  "healthCardTitle": {
+    "message": "Sức khỏe mật khẩu (Ngoại tuyến)"
+  },
+  "healthAllGood": {
+    "message": "Tất cả mật khẩu đều mạnh và duy nhất!"
+  },
+  "healthSummary": {
+    "message": "Yếu: {weak} • Dùng lại: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Yếu"
+  },
+  "healthReusedTag": {
+    "message": "Trùng ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Chưa có mật khẩu để kiểm tra."
+  },
+  "trashCardTitle": {
+    "message": "Thùng rác (30 ngày)"
+  },
+  "trashCardDesc": {
+    "message": "Các mục đã xóa được giữ 30 ngày trước khi xóa vĩnh viễn."
+  },
+  "openTrashBtn": {
+    "message": "Mở thùng rác ({count})"
+  },
+  "trashTitle": {
+    "message": "Thùng rác"
+  },
+  "emptyTrashBtn": {
+    "message": "Dọn sạch"
+  },
+  "trashEmpty": {
+    "message": "Thùng rác trống."
+  },
+  "trashDaysLeft": {
+    "message": "Còn {days} ngày"
+  },
+  "restoreBtn": {
+    "message": "Khôi phục"
+  },
+  "deleteForeverBtn": {
+    "message": "Xóa vĩnh viễn"
+  },
+  "toastMovedToTrash": {
+    "message": "Đã chuyển vào thùng rác (30 ngày)"
+  },
+  "toastRestored": {
+    "message": "Đã khôi phục mục"
+  },
+  "confirmDeleteForever": {
+    "message": "Xóa vĩnh viễn mục này? Không thể hoàn tác."
+  },
+  "confirmEmptyTrash": {
+    "message": "Xóa vĩnh viễn TẤT CẢ mục trong thùng rác?"
+  },
+  "toastTrashEmptied": {
+    "message": "Đã dọn sạch thùng rác"
+  },
+  "plainExportTitle": {
+    "message": "Xuất không mã hóa (Chuyển đổi)"
+  },
+  "plainExportWarn": {
+    "message": "Cảnh báo: tệp CSV/JSON KHÔNG được mã hóa! Hãy xóa sau khi nhập."
+  },
+  "exportCsvBtn": {
+    "message": "Xuất CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Xuất JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Xác nhận mật khẩu chính để xuất"
+  },
+  "toastPlainExported": {
+    "message": "Đã xuất ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Lưu đăng nhập vào SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Cập nhật mật khẩu trong SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Lưu"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Cập nhật"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Lưu mới"
+  },
+  "saveBarDismissBtn": {
+    "message": "Để sau"
+  },
+  "saveBarSavedMsg": {
+    "message": "Đã lưu vào SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey đang khóa. Nhấp biểu tượng trên thanh công cụ."
+  },
+  "pageToastNoMatch": {
+    "message": "Không tìm thấy mục nào cho trang này."
+  },
+  "pageToastFilled": {
+    "message": "Đã điền bởi SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "Khớp URL"
+  },
+  "matchBase": {
+    "message": "Tên miền gốc (mặc định)"
+  },
+  "matchHost": {
+    "message": "Chính xác máy chủ"
+  },
+  "matchOrigin": {
+    "message": "Chính xác máy chủ + cổng"
+  },
+  "matchNever": {
+    "message": "Không tự động điền"
+  },
+  "passHistoryTitle": {
+    "message": "Lịch sử mật khẩu ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Chưa có mật khẩu cũ"
+  },
+  "toastOldPassCopied": {
+    "message": "Đã sao chép mật khẩu cũ"
+  },
+  "toastOldPassRestored": {
+    "message": "Đã khôi phục mật khẩu cũ"
+  },
+  "customFieldsTitle": {
+    "message": "Trường tùy chỉnh"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Thêm trường"
+  },
+  "customFieldNamePh": {
+    "message": "Tên (VD: PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Giá trị"
+  },
+  "customFieldHiddenTip": {
+    "message": "Ẩn giá trị"
+  },
+  "toastFieldCopied": {
+    "message": "Đã sao chép {name}"
+  },
+  "ctxFill": {
+    "message": "SovKey: Điền đăng nhập / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Tạo & chèn mật khẩu mạnh"
+  },
+  "pageToastPassGen": {
+    "message": "Đã chèn và sao chép mật khẩu mạnh"
+  },
+  "hibpCheckBtn": {
+    "message": "Kiểm tra lộ dữ liệu (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Đang kiểm tra an toàn (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Chỉ gửi 5 ký tự đầu của mã băm SHA-1 — mật khẩu không bao giờ rời khỏi máy."
+  },
+  "hibpAllClean": {
+    "message": "Không phát hiện mật khẩu bị lộ!"
+  },
+  "hibpFoundCount": {
+    "message": "Phát hiện mật khẩu bị lộ: {count}"
+  },
+  "hibpError": {
+    "message": "Không thể kết nối tới HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "Bị lộ"
+  },
+  "aliasCardTitle": {
+    "message": "Bí danh Email (Tùy chọn)"
+  },
+  "aliasCardDesc": {
+    "message": "Tạo email ẩn danh chỉ với 1 chạm bằng khóa API SimpleLogin hoặc Addy.io của bạn (mã hóa trong kho)."
+  },
+  "aliasProviderLabel": {
+    "message": "Nhà cung cấp"
+  },
+  "aliasOff": {
+    "message": "Tắt"
+  },
+  "aliasApiKeyLabel": {
+    "message": "Khóa API"
+  },
+  "aliasApiKeyPh": {
+    "message": "Dán khóa API của bạn"
+  },
+  "aliasSaveBtn": {
+    "message": "Lưu cài đặt bí danh"
+  },
+  "aliasGenBtn": {
+    "message": "+ Bí danh"
+  },
+  "toastAliasSaved": {
+    "message": "Đã lưu cài đặt bí danh"
+  },
+  "toastAliasCreated": {
+    "message": "Đã tạo bí danh email"
+  },
+  "toastAliasErr": {
+    "message": "Lỗi bí danh: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Chung"
+  },
+  "settingsTabSecurity": {
+    "message": "Bảo mật"
+  },
+  "settingsTabData": {
+    "message": "Dữ liệu"
+  },
+  "optWideLayout": {
+    "message": "Cửa sổ rộng 2 cột (như Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Tải biểu tượng trang web (gửi tên miền tới DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Nhân bản"
+  },
+  "toastDuplicated": {
+    "message": "Đã nhân bản mục"
+  },
+  "copySuffix": {
+    "message": "(Bản sao)"
+  },
+  "detailSelectPrompt": {
+    "message": "Chọn một mục bên trái để xem chi tiết"
+  },
+  "openUrlTip": {
+    "message": "Mở trang web"
+  },
+  "updatedLabel": {
+    "message": "Cập nhật:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "Điền"
+  },
+  "copyBtn": {
+    "message": "Sao chép"
+  },
+  "copiedShort": {
+    "message": "Đã chép"
+  },
+  "cmdLockDesc": {
+    "message": "Khóa SovKey ngay lập tức"
+  },
+  "optLockOnSystemLock": {
+    "message": "Khóa kho khi Windows / thiết bị bị khóa"
+  },
+  "hotkeyHintV17": {
+    "message": "Phím tắt: Ctrl+Shift+L điền nhanh • Ctrl+Shift+K khóa kho."
+  },
+  "unlockCooldownMsg": {
+    "message": "Quá nhiều lần thử. Đợi {sec} giây..."
+  },
+  "backupReminderText": {
+    "message": "Nên sao lưu: đã lâu bạn chưa tải bản sao lưu mã hóa."
+  },
+  "emergencySheetBtn": {
+    "message": "Phiếu khôi phục (In / PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Phiếu Khôi Phục Khẩn Cấp"
+  },
+  "emergencySheetSubtitle": {
+    "message": "In phiếu này, điền bằng tay và cất nơi an toàn. SovKey không bao giờ in mật khẩu thật."
+  },
+  "emergencyPrintBtn": {
+    "message": "In / Lưu PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Mật khẩu chính (hoặc gợi ý):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Nơi lưu bản sao lưu (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "URL WebDAV và tài khoản (nếu dùng):"
+  },
+  "emergencyFieldDate": {
+    "message": "Ngày cập nhật:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Cách khôi phục trên thiết bị mới:"
+  },
+  "emergencyStep1": {
+    "message": "1. Cài SovKey trên Brave, Chrome hoặc Firefox (PC/Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Chọn 'Khôi phục từ bản sao lưu' hoặc kết nối WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Mở khóa bằng mật khẩu chính ở trên."
+  },
+  "syncTabTitle": {
+    "message": "Đồng bộ"
+  },
+  "syncCardTitle": {
+    "message": "Đồng bộ đám mây"
+  },
+  "syncCardDesc": {
+    "message": "Đồng bộ một tệp mã hóa AES-256-GCM (sovkey-vault.skdb) qua GitHub Gist bí mật miễn phí hoặc máy chủ WebDAV riêng."
+  },
+  "syncPresetLabel": {
+    "message": "Dịch vụ"
+  },
+  "syncPresetOff": {
+    "message": "Tắt"
+  },
+  "syncPresetCustom": {
+    "message": "URL WebDAV tùy chỉnh"
+  },
+  "syncUrlLabel": {
+    "message": "URL tệp WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "Tên đăng nhập"
+  },
+  "syncPassLabel": {
+    "message": "Mật khẩu ứng dụng"
+  },
+  "syncAutoLabel": {
+    "message": "Tự động đồng bộ sau khi thay đổi"
+  },
+  "syncSaveBtn": {
+    "message": "Lưu cài đặt đồng bộ"
+  },
+  "syncNowBtn": {
+    "message": "Đồng bộ ngay"
+  },
+  "syncRemotePassPh": {
+    "message": "Mật khẩu chính từ xa (nếu khác salt)"
+  },
+  "syncStatusNever": {
+    "message": "Chưa đồng bộ"
+  },
+  "syncStatusOk": {
+    "message": "Đồng bộ lúc: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Đang đồng bộ..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Nhập mật khẩu chính bên dưới để gộp với đám mây (chỉ cần 1 lần)."
+  },
+  "toastSyncSaved": {
+    "message": "Đã lưu cài đặt đồng bộ"
+  },
+  "toastSyncSuccess": {
+    "message": "Đã đồng bộ! +{added} mới, {updated} cập nhật."
+  },
+  "toastSyncErr": {
+    "message": "Lỗi đồng bộ: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Đồng bộ trực tiếp (Không đám mây / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Chuyển và gộp kho mã hóa qua mã QR hoặc tệp cục bộ — không cần máy chủ đám mây."
+  },
+  "p2pSendBtn": {
+    "message": "Gửi qua QR / Mã"
+  },
+  "p2pReceiveBtn": {
+    "message": "Nhận & Gộp"
+  },
+  "mergeFileBtn": {
+    "message": "Gộp thông minh từ tệp (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Gửi kho mã hóa"
+  },
+  "p2pSendHint": {
+    "message": "Quét mã QR trên điện thoại (Firefox Android) hoặc sao chép mã chuyển."
+  },
+  "p2pFrameLabel": {
+    "message": "Phần {cur} / {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Tạm dừng"
+  },
+  "p2pPlayBtn": {
+    "message": "Chạy"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Sao chép mã chuyển"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Đã sao chép mã chuyển mã hóa"
+  },
+  "p2pReceiveTitle": {
+    "message": "Nhận & Gộp kho"
+  },
+  "p2pCameraBtn": {
+    "message": "Quét bằng Camera"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Tắt Camera"
+  },
+  "p2pScanTabBtn": {
+    "message": "Quét từ Tab"
+  },
+  "p2pProgress": {
+    "message": "Đã nhận {got} / {total} phần"
+  },
+  "p2pPastePh": {
+    "message": "Hoặc dán mã VK1:... vào đây"
+  },
+  "p2pMasterPassPh": {
+    "message": "Mật khẩu chính của kho nhận (nếu khác salt)"
+  },
+  "p2pApplyBtn": {
+    "message": "Gộp vào kho"
+  },
+  "toastMergeDone": {
+    "message": "Đã gộp! +{added} mới, {updated} cập nhật."
+  },
+  "toastCameraErr": {
+    "message": "Camera không khả dụng hoặc bị từ chối"
+  },
+  "toastInvalidTransfer": {
+    "message": "Dữ liệu chuyển không hợp lệ hoặc thiếu"
+  },
+  "ssoProviderLabel": {
+    "message": "Phương thức đăng nhập"
+  },
+  "ssoNone": {
+    "message": "Mật khẩu / Thông thường"
+  },
+  "ssoWallet": {
+    "message": "Ví Web3"
+  },
+  "ssoSignInWith": {
+    "message": "Đăng nhập bằng {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Đăng nhập bằng {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Dùng nút {provider} trên trang này"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Ghi nhớ đăng nhập bằng {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Tìm nút"
+  },
+  "healthSharedWith": {
+    "message": "Trùng mật khẩu với: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Thẻ (cách nhau bằng dấu phẩy)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Crypto, Email, Ngân hàng..."
+  },
+  "emptyTagFilter": {
+    "message": "Không có mục nào với thẻ này."
+  },
+  "optHideTotp": {
+    "message": "Ẩn mã 2FA bằng dấu chấm cho đến khi nhấp"
+  },
+  "tipRevealTotp": {
+    "message": "Nhấp để hiện mã 2FA"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Nhấp để hiện"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "Đã sao chép mã 2FA (đã ẩn)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Miễn phí & Khuyên dùng)"
+  },
+  "syncGistIdLabel": {
+    "message": "ID Gist (tùy chọn — tự động tạo)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Để trống để tự tìm hoặc tạo Gist bí mật"
+  },
+  "syncGistTokenLabel": {
+    "message": "Token GitHub (chỉ quyền gist)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Tạo token GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "Miễn phí 100% & mã hóa AES-256-GCM. Tạo classic token chỉ chọn quyền 'gist' và dán vào bên dưới."
+  },
+  "optCompactCards": {
+    "message": "Thẻ danh sách thu gọn"
+  },
+  "shortcutsCardTitle": {
+    "message": "Phím tắt"
+  },
+  "shortcutsCardDesc": {
+    "message": "Hoạt động với mọi bố cục bàn phím trong popup và xem nhanh."
+  },
+  "kbdSearchDesc": {
+    "message": "Tập trung tìm kiếm"
+  },
+  "kbdNavDesc": {
+    "message": "Chọn mục"
+  },
+  "kbdOpenDesc": {
+    "message": "Mở hoặc tự điền mục đã chọn"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Sao chép tài khoản"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Sao chép mật khẩu"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Sao chép mã 2FA"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Thêm mục mới"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Tự điền trang hiện tại (toàn cục)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Khóa kho mật khẩu (toàn cục)"
+  },
+  "setupGistBtn": {
+    "message": "Đăng nhập qua GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Kết nối GitHub Gist hiện có"
+  },
+  "setupGistTokenPh": {
+    "message": "Token GitHub (ghp_...) hoặc mã ghép nối SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "Tải xuống & Mở khóa"
+  },
+  "setupGistCancelBtn": {
+    "message": "Quay lại"
+  },
+  "setupGistLoading": {
+    "message": "Đang tải kho mã hóa từ GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Ghép nối thiết bị thứ 2 (QR / Mã)"
+  },
+  "pairDeviceTitle": {
+    "message": "Ghép nối thiết bị thứ 2 qua GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Quét mã QR hoặc sao chép mã sang điện thoại hay trình duyệt khác. Chỉ chứa token gist (không có mật khẩu chính)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Sao chép mã ghép nối"
+  },
+  "pairCloseBtn": {
+    "message": "Đóng"
+  },
+  "toastPairCodeCopied": {
+    "message": "Đã sao chép mã ghép nối (giữ bí mật!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Đã áp dụng mã! Nhập mật khẩu chính hoặc đồng bộ."
+  },
+  "toastSaltAligned": {
+    "message": "Đã đồng nhất khóa đồng bộ!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Đã đồng nhất khóa! Liên kết lại vân tay trong Bảo mật."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Sức khỏe mật khẩu"
+  },
+  "sortBtnTitle": {
+    "message": "Thứ tự sắp xếp"
+  },
+  "sortRecent": {
+    "message": "Gần đây"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Cập nhật"
+  },
+  "optFavoritesStrip": {
+    "message": "Thanh yêu thích dưới ô tìm kiếm"
+  },
+  "kdfLabel": {
+    "message": "Mã hóa (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Nâng cấp lên Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Mã hóa lại kho bằng Argon2id (64 MB, 3 vòng) để chống dò GPU mạnh hơn."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Nâng cấp ngay"
+  },
+  "toastKdfUpgraded": {
+    "message": "Đã nâng cấp kho lên Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Đã nâng cấp lên Argon2id (v2)! Vui lòng liên kết lại vân tay."
+  },
+  "tabCards": {
+    "message": "Thẻ"
+  },
+  "typeCard": {
+    "message": "Thẻ"
+  },
+  "cardTag": {
+    "message": "THẺ"
+  },
+  "otpTypeLabel": {
+    "message": "Loại 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "Bộ đếm"
+  },
+  "hotpNextBtn": {
+    "message": "Tiếp ↻"
+  },
+  "toastHotpNext": {
+    "message": "Đã tăng bộ đếm HOTP (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Chủ thẻ"
+  },
+  "cardNumberLabel": {
+    "message": "Số thẻ"
+  },
+  "cardExpiryLabel": {
+    "message": "Hết hạn"
+  },
+  "cardExpMonthLabel": {
+    "message": "Tháng (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Năm (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (tùy chọn)"
+  },
+  "fillCardBtn": {
+    "message": "Điền thẻ vào trang web"
+  },
+  "toastCardFilled": {
+    "message": "Đã điền thông tin thẻ vào trang"
+  },
+  "toastNoCardFields": {
+    "message": "Không tìm thấy ô thẻ thanh toán trên trang này"
+  },
+  "toastCardNumCopied": {
+    "message": "Đã sao chép số thẻ"
+  },
+  "toastCardHolderCopied": {
+    "message": "Đã sao chép chủ thẻ"
+  },
+  "toastCardExpCopied": {
+    "message": "Đã sao chép ngày hết hạn"
+  },
+  "toastCardCvvCopied": {
+    "message": "Đã sao chép CVV"
+  },
+  "toastCardPinCopied": {
+    "message": "Đã sao chép PIN"
+  },
+  "attachmentsTitle": {
+    "message": "Tệp đính kèm mã hóa (tối đa 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Đính kèm tệp"
+  },
+  "attachmentSingleLabel": {
+    "message": "Tệp"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Tải tệp đã giải mã"
+  },
+  "storageCardTitle": {
+    "message": "Dung lượng tệp đính kèm"
+  },
+  "storageUsageSummary": {
+    "message": "{count} tệp · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Đã đính kèm: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Đã giải mã và tải tệp xuống"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Tệp vượt quá giới hạn 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Vượt quá giới hạn tệp đính kèm của kho (5 MB)"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Đã bỏ qua tệp đính kèm ({count}) trong QR — đồng bộ qua Gist/WebDAV hoặc sao lưu"
+  },
+  "tabIdentity": {
+    "message": "Danh tính"
+  },
+  "typeIdentity": {
+    "message": "Danh tính"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Họ và tên"
+  },
+  "idEmailLabel": {
+    "message": "Email"
+  },
+  "idPhoneLabel": {
+    "message": "Điện thoại"
+  },
+  "idCompanyLabel": {
+    "message": "Công ty"
+  },
+  "idAddressLabel": {
+    "message": "Địa chỉ"
+  },
+  "idCityLabel": {
+    "message": "Thành phố"
+  },
+  "idPostalLabel": {
+    "message": "Mã bưu chính"
+  },
+  "idCountryLabel": {
+    "message": "Quốc gia"
+  },
+  "idNumberLabel": {
+    "message": "CCCD / Hộ chiếu"
+  },
+  "fillIdentityBtn": {
+    "message": "Điền danh tính vào trang"
+  },
+  "toastIdentityFilled": {
+    "message": "Đã điền thông tin danh tính vào trang"
+  },
+  "toastNoIdentityFields": {
+    "message": "Không tìm thấy ô danh tính hoặc địa chỉ trên trang"
+  },
+  "toastIdFieldCopied": {
+    "message": "Đã sao chép {label}"
+  },
+  "verifyBackupBtn": {
+    "message": "Kiểm tra bản sao lưu"
+  },
+  "verifyBackupTitle": {
+    "message": "Kiểm tra sao lưu (chỉ đọc)"
+  },
+  "verifyBackupDesc": {
+    "message": "Thử giải mã tệp .skdb/.vkdb trong bộ nhớ mà không thay đổi kho hiện tại."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Kiểm tra tệp"
+  },
+  "verifyBackupOk": {
+    "message": "Bản sao lưu hợp lệ · {kdf} · {total} mục ({logins} đăng nhập, {cards} thẻ, {identities} ID, {notes} ghi chú) · {attachments} tệp"
+  },
+  "verifyBackupBadPass": {
+    "message": "Sai mật khẩu chính cho tệp sao lưu này"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Tệp không phải bản sao lưu SovKey hợp lệ (.skdb / .vkdb)"
+  }
+}

@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Lösenord, 2FA & Passkey"
+  },
+  "extDescription": {
+    "message": "Lokalt krypterad lösenordshanterare, 2FA-autentiserare (TOTP) och Passkey-hanterare (WebAuthn) med autofyll, QR-skanner och Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Skapa valv"
+  },
+  "setupSubtitle": {
+    "message": "Ditt huvudlösenord krypterar valvet lokalt (AES-256-GCM). Kan inte återställas om det glöms."
+  },
+  "masterPassLabel": {
+    "message": "Huvudlösenord (minst 8 tecken)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Skapa ett starkt lösenord"
+  },
+  "confirmPassLabel": {
+    "message": "Upprepa huvudlösenord"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Upprepa lösenord"
+  },
+  "createAndOpen": {
+    "message": "Skapa och öppna"
+  },
+  "orDivider": {
+    "message": "eller"
+  },
+  "restoreFromBackup": {
+    "message": "Återställ från säkerhetskopia (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey är låst"
+  },
+  "unlockSubtitle": {
+    "message": "Ange ditt huvudlösenord eller använd fingeravtryck."
+  },
+  "masterPassShort": {
+    "message": "Huvudlösenord"
+  },
+  "enterMasterPass": {
+    "message": "Ange huvudlösenord"
+  },
+  "unlockBtn": {
+    "message": "Lås upp"
+  },
+  "unlockBioBtn": {
+    "message": "Logga in med fingeravtryck (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Öppna i ny flik"
+  },
+  "settingsTitle": {
+    "message": "Inställningar, fingeravtryck, import & backup"
+  },
+  "lockTitle": {
+    "message": "Lås valv"
+  },
+  "addBtn": {
+    "message": "+ Lägg till"
+  },
+  "searchPlaceholder": {
+    "message": "Sök webbplats, namn eller inloggning..."
+  },
+  "tabAll": {
+    "message": "Alla"
+  },
+  "tabSite": {
+    "message": "Sida"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Tillbaka"
+  },
+  "newItemTitle": {
+    "message": "Ny post"
+  },
+  "editItemTitle": {
+    "message": "Redigera post"
+  },
+  "deleteBtn": {
+    "message": "Ta bort"
+  },
+  "fieldName": {
+    "message": "Namn"
+  },
+  "fieldNamePlaceholder": {
+    "message": "t.ex. Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Domäner / URL:er (en per rad)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Aktuell sida"
+  },
+  "fieldUsername": {
+    "message": "Användarnamn / E-post"
+  },
+  "fieldPassword": {
+    "message": "Lösenord"
+  },
+  "showBtn": {
+    "message": "Visa"
+  },
+  "hideBtn": {
+    "message": "Dölj"
+  },
+  "generateBtn": {
+    "message": "Generera"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Kontolösenord"
+  },
+  "fieldTotp": {
+    "message": "2FA-nyckel (Base32 eller QR)"
+  },
+  "scanScreenBtn": {
+    "message": "Från skärm"
+  },
+  "scanImageBtn": {
+    "message": "Från bild"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Nyckel, otpauth:// eller klistra in QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "2FA-förhandsgranskning:"
+  },
+  "attachedPasskeys": {
+    "message": "Kopplade Passkeys"
+  },
+  "fieldNotes": {
+    "message": "Anteckningar"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Återställningskoder eller kommentar"
+  },
+  "saveItemBtn": {
+    "message": "Spara post"
+  },
+  "settingsHeader": {
+    "message": "Inställningar & import"
+  },
+  "popupFileNotice": {
+    "message": "Öppna denna sida i en flik för att välja filer eller konfigurera Windows Hello i Firefox. Klistra in QR-bilder här med Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Öppna i ny flik"
+  },
+  "appearanceCardTitle": {
+    "message": "Utseende & språk"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeAuto": {
+    "message": "System (Auto)"
+  },
+  "themeDark": {
+    "message": "Mörkt"
+  },
+  "themeLight": {
+    "message": "Ljust"
+  },
+  "languageLabel": {
+    "message": "Språk"
+  },
+  "languageAuto": {
+    "message": "Auto (Webbläsare)"
+  },
+  "bioCardTitle": {
+    "message": "Fingeravtryck (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Kontrollerar Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "Fingeravtryck är aktivt. Huvudlösenordet krävs fortfarande för säkerhetskopior."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello är tillgängligt. Koppla fingeravtryck för att låsa upp utan lösenord."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello hittades inte i denna webbläsare. Använd huvudlösenordet."
+  },
+  "bioEnableBtn": {
+    "message": "Aktivera fingeravtryck"
+  },
+  "bioRelinkBtn": {
+    "message": "Koppla igen"
+  },
+  "bioUnavailableBtn": {
+    "message": "Ej tillgängligt"
+  },
+  "bioDisableBtn": {
+    "message": "Inaktivera"
+  },
+  "autofillCardTitle": {
+    "message": "Autofyll & Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Fyll i inloggning och lösenord automatiskt"
+  },
+  "optAutofillTotp": {
+    "message": "Fyll i 2FA-kod automatiskt (stäng av för börser — använd 2FA-knappen)"
+  },
+  "optInlineWidget": {
+    "message": "Visa SovKey-knapp i inmatningsfält"
+  },
+  "optEquivDomains": {
+    "message": "Matcha officiella speglar och regionala domäner"
+  },
+  "optEnablePasskeys": {
+    "message": "Spara och använd Passkeys (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "När du skapar en Passkey föreslår SovKey att koppla den till en post eller använda Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Importera 2FA via QR & Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Stöder otpauth:// QR och Google Authenticator-export (otpauth-migration://). Tryck Ctrl+V för QR-skärmdump."
+  },
+  "qrFromTabBtn": {
+    "message": "QR från flik"
+  },
+  "qrFromImgBtn": {
+    "message": "QR från bild"
+  },
+  "qrUriPlaceholder": {
+    "message": "Eller klistra in otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Importera 2FA-länkar"
+  },
+  "importFileCardTitle": {
+    "message": "Importera från fil"
+  },
+  "importFileCardDesc": {
+    "message": "CSV från Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// och otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Välj fil (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Krypterad säkerhetskopia (mellan webbläsare)"
+  },
+  "backupCardDesc": {
+    "message": "Sparar lösenord, 2FA och Passkeys i en krypterad fil för flytt mellan Brave och Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Ladda ner kopia"
+  },
+  "restoreBackupBtn": {
+    "message": "Återställ"
+  },
+  "securityCardTitle": {
+    "message": "Säkerhet"
+  },
+  "autoLockLabel": {
+    "message": "Automatisk låsning"
+  },
+  "lock5m": {
+    "message": "Efter 5 minuter"
+  },
+  "lock15m": {
+    "message": "Efter 15 minuter"
+  },
+  "lock30m": {
+    "message": "Efter 30 minuter"
+  },
+  "lock60m": {
+    "message": "Efter 1 timme"
+  },
+  "lockNever": {
+    "message": "Endast när webbläsaren stängs"
+  },
+  "dangerCardTitle": {
+    "message": "Återställ valv"
+  },
+  "dangerCardDesc": {
+    "message": "Raderar all lokal data (lösenord, 2FA och Passkeys) permanent från denna webbläsare."
+  },
+  "wipeVaultBtn": {
+    "message": "Radera all data"
+  },
+  "emptyVault": {
+    "message": "Valvet är tomt. Lägg till en post eller importera i Inställningar."
+  },
+  "emptyCurrent": {
+    "message": "Inga poster för denna domän. Öppna «Alla» och klicka 🔗 för att koppla sidan."
+  },
+  "emptyPasskey": {
+    "message": "Inga sparade Passkeys ännu. Skapa en Passkey på valfri webbplats."
+  },
+  "emptySearch": {
+    "message": "Inget matchar filtret."
+  },
+  "untitled": {
+    "message": "Namnlös"
+  },
+  "noLogin": {
+    "message": "Ingen inloggning"
+  },
+  "secSuffix": {
+    "message": "s"
+  },
+  "errorWord": {
+    "message": "Fel"
+  },
+  "tipLinkSite": {
+    "message": "Koppla {host} och fyll i"
+  },
+  "tipFillPage": {
+    "message": "Fyll i på aktuell sida"
+  },
+  "tipCopyUser": {
+    "message": "Kopiera användarnamn"
+  },
+  "tipCopyPass": {
+    "message": "Kopiera lösenord"
+  },
+  "tipEdit": {
+    "message": "Redigera"
+  },
+  "tipCopyTotp": {
+    "message": "Klicka för att kopiera 2FA-kod"
+  },
+  "toastLoginCopied": {
+    "message": "Användarnamn kopierat"
+  },
+  "toastPassCopied": {
+    "message": "Lösenord kopierat"
+  },
+  "toastTotpCopied": {
+    "message": "2FA-kod ({code}) kopierad"
+  },
+  "toastImportSummary": {
+    "message": "{format}: lade till {added}, hoppade över {skipped} dubbletter."
+  },
+  "toastAddedCount": {
+    "message": "Tillagda poster: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Öppna SovKey via ikonen på målsidan"
+  },
+  "toastQrNoTotp": {
+    "message": "Ingen 2FA-nyckel hittades i QR-koden"
+  },
+  "toastQrLoaded": {
+    "message": "2FA-nyckel läst från QR-kod"
+  },
+  "toastFilled": {
+    "message": "Uppgifter ifyllda på sidan"
+  },
+  "toastNoFields": {
+    "message": "Inga inloggnings- eller 2FA-fält hittades"
+  },
+  "toastReloadPage": {
+    "message": "Ladda om sidan (F5) och försök igen"
+  },
+  "toastLinkedSite": {
+    "message": "{host} kopplad till posten"
+  },
+  "toastImportErr": {
+    "message": "Importfel: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Inte en giltig SovKey-säkerhetskopia"
+  },
+  "confirmRestoreBackup": {
+    "message": "Ersätta nuvarande valv med denna kopia? Kopians huvudlösenord krävs."
+  },
+  "toastBackupLoaded": {
+    "message": "Säkerhetskopia laddad. Ange huvudlösenord."
+  },
+  "toastVaultEmpty": {
+    "message": "Valvet är tomt"
+  },
+  "toastBackupDownloaded": {
+    "message": "Krypterad kopia nedladdad"
+  },
+  "toastMin8Chars": {
+    "message": "Minst 8 tecken"
+  },
+  "toastPassMismatch": {
+    "message": "Lösenorden matchar inte"
+  },
+  "toastVaultCreated": {
+    "message": "Valv skapat"
+  },
+  "toastWrongPass": {
+    "message": "Fel huvudlösenord"
+  },
+  "toastVaultOpened": {
+    "message": "Valvet upplåst!"
+  },
+  "toastBioOpened": {
+    "message": "Upplåst med fingeravtryck"
+  },
+  "toastBioLinked": {
+    "message": "Fingeravtryck (Windows Hello) aktiverat"
+  },
+  "toastBioDisabled": {
+    "message": "Fingeravtryck inaktiverat"
+  },
+  "toastLocked": {
+    "message": "Valvet låst"
+  },
+  "toastDomainAdded": {
+    "message": "Domän {host} tillagd"
+  },
+  "toastDomainExists": {
+    "message": "Denna sida finns redan i listan"
+  },
+  "toastPassGenerated": {
+    "message": "Starkt lösenord genererat"
+  },
+  "toastInvalidTotp": {
+    "message": "Ogiltigt 2FA-format (Base32 eller otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Post sparad"
+  },
+  "confirmDeleteItem": {
+    "message": "Ta bort denna post (inkl. 2FA och Passkeys)?"
+  },
+  "toastDeleted": {
+    "message": "Post borttagen"
+  },
+  "confirmDeletePasskey": {
+    "message": "Ta bort Passkey för {rpId}? Du kan förlora åtkomst utan annan metod."
+  },
+  "toastPasteOtpUri": {
+    "message": "Klistra in en otpauth:// eller otpauth-migration:// länk"
+  },
+  "toastSettingSaved": {
+    "message": "Inställning sparad"
+  },
+  "confirmWipeVault": {
+    "message": "Radera permanent ALLA lösenord, 2FA-koder och Passkeys?"
+  },
+  "toastWiped": {
+    "message": "Valvet rensat"
+  },
+  "bioErrCancelled": {
+    "message": "Fingeravtryck avbröts eller tog för lång tid"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox blockerade WebAuthn: uppdatera till Firefox 150+ och aktivera behörigheter i about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Webbläsaren blockerade WebAuthn på tilläggssidan"
+  },
+  "bioErrNoPrf": {
+    "message": "Windows Hello PRF-nyckel stöds inte i denna version"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / fingeravtrycksläsare ej tillgänglig"
+  },
+  "bioErrDecrypt": {
+    "message": "Dekryptering misslyckades. Logga in med huvudlösenord och koppla om fingeravtryck."
+  },
+  "qrErrNotFound": {
+    "message": "Ingen QR-kod hittades i bilden"
+  },
+  "impErrBadFile": {
+    "message": "Tom eller filtyp som inte stöds"
+  },
+  "widgetPassword": {
+    "message": "Lösenord"
+  },
+  "widgetLockedInfo": {
+    "message": "Valvet är låst. Klicka på SovKey-ikonen i verktygsfältet."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey är låst. Lås upp via verktygsfältet och klicka på Fortsätt."
+  },
+  "pkSite": {
+    "message": "Sida"
+  },
+  "pkDomain": {
+    "message": "Domän"
+  },
+  "pkAccount": {
+    "message": "Konto"
+  },
+  "pkUnnamed": {
+    "message": "Namnlös"
+  },
+  "pkContinueUnlocked": {
+    "message": "Upplåst — Fortsätt"
+  },
+  "pkCancel": {
+    "message": "Avbryt"
+  },
+  "pkSavePrompt": {
+    "message": "Spara Passkey i SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Skapa Passkey i SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Det finns redan en Passkey för detta konto i SovKey. Du kan använda Windows Hello eller skapa en ny."
+  },
+  "pkWhereToSave": {
+    "message": "Var nyckeln ska sparas"
+  },
+  "pkAttachTo": {
+    "message": "Koppla till: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Skapa ny post"
+  },
+  "pkSaveBtn": {
+    "message": "Spara Passkey i SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Logga in med Passkey från SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Bekräfta inloggning / åtgärd (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Bekräfta"
+  },
+  "cmdAutofillDesc": {
+    "message": "Fyll i inloggning eller 2FA på aktuell sida"
+  },
+  "typeLogin": {
+    "message": "Inloggning"
+  },
+  "typeNote": {
+    "message": "Säker anteckning"
+  },
+  "noteTag": {
+    "message": "NOTERING"
+  },
+  "tipFavorite": {
+    "message": "Fäst som favorit"
+  },
+  "tipCopyNote": {
+    "message": "Kopiera anteckning"
+  },
+  "toastNoteCopied": {
+    "message": "Anteckning kopierad"
+  },
+  "toastClipboardCleared": {
+    "message": "Urklipp rensat"
+  },
+  "toastFavAdded": {
+    "message": "Tillagd i favoriter"
+  },
+  "toastFavRemoved": {
+    "message": "Borttagen från favoriter"
+  },
+  "genOptionsTitle": {
+    "message": "Generatorinställningar"
+  },
+  "genModePassword": {
+    "message": "Lösenord"
+  },
+  "genModePassphrase": {
+    "message": "Lösenfras"
+  },
+  "genLength": {
+    "message": "Längd"
+  },
+  "genWords": {
+    "message": "Ord"
+  },
+  "genSeparator": {
+    "message": "Avgränsare"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Utan 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Versal"
+  },
+  "genAddNumber": {
+    "message": "Siffra"
+  },
+  "genHistoryTitle": {
+    "message": "Senast genererade (session)"
+  },
+  "genHistoryEmpty": {
+    "message": "Ingen historik ännu"
+  },
+  "genUseBtn": {
+    "message": "Använd"
+  },
+  "strengthWeak": {
+    "message": "Svagt"
+  },
+  "strengthFair": {
+    "message": "Okej"
+  },
+  "strengthGood": {
+    "message": "Bra"
+  },
+  "strengthStrong": {
+    "message": "Starkt"
+  },
+  "optPromptSave": {
+    "message": "Erbjud att spara eller uppdatera nya lösenord"
+  },
+  "hotkeyHint": {
+    "message": "Genväg: Ctrl+Shift+L fyller i uppgifter på aktiv sida."
+  },
+  "clipboardClearLabel": {
+    "message": "Rensa urklipp automatiskt"
+  },
+  "clipOff": {
+    "message": "Av"
+  },
+  "clip15s": {
+    "message": "Efter 15 sekunder"
+  },
+  "clip30s": {
+    "message": "Efter 30 sekunder"
+  },
+  "clip60s": {
+    "message": "Efter 60 sekunder"
+  },
+  "changeMasterBtn": {
+    "message": "Byt huvudlösenord"
+  },
+  "currentPassLabel": {
+    "message": "Nuvarande huvudlösenord"
+  },
+  "newPassLabel": {
+    "message": "Nytt huvudlösenord (minst 8 tecken)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Upprepa nytt huvudlösenord"
+  },
+  "saveNewMasterBtn": {
+    "message": "Uppdatera huvudlösenord"
+  },
+  "toastMasterChanged": {
+    "message": "Huvudlösenord uppdaterat!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Lösenord ändrat. Koppla Windows Hello igen."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Nuvarande huvudlösenord är fel"
+  },
+  "healthCardTitle": {
+    "message": "Lösenordshälsa (Offline)"
+  },
+  "healthAllGood": {
+    "message": "Alla lösenord är starka och unika!"
+  },
+  "healthSummary": {
+    "message": "Svaga: {weak} • Återanvända: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Svagt"
+  },
+  "healthReusedTag": {
+    "message": "Återanvänt ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Inga sparade lösenord att kontrollera."
+  },
+  "trashCardTitle": {
+    "message": "Papperskorg (30 dagar)"
+  },
+  "trashCardDesc": {
+    "message": "Borttagna poster sparas i 30 dagar innan permanent radering."
+  },
+  "openTrashBtn": {
+    "message": "Öppna papperskorg ({count})"
+  },
+  "trashTitle": {
+    "message": "Papperskorg"
+  },
+  "emptyTrashBtn": {
+    "message": "Töm"
+  },
+  "trashEmpty": {
+    "message": "Papperskorgen är tom."
+  },
+  "trashDaysLeft": {
+    "message": "{days}d kvar"
+  },
+  "restoreBtn": {
+    "message": "Återställ"
+  },
+  "deleteForeverBtn": {
+    "message": "Radera helt"
+  },
+  "toastMovedToTrash": {
+    "message": "Flyttad till papperskorgen (30 dagar)"
+  },
+  "toastRestored": {
+    "message": "Post återställd"
+  },
+  "confirmDeleteForever": {
+    "message": "Radera denna post permanent? Kan inte ångras."
+  },
+  "confirmEmptyTrash": {
+    "message": "Radera permanent ALLA poster i papperskorgen?"
+  },
+  "toastTrashEmptied": {
+    "message": "Papperskorgen tömd"
+  },
+  "plainExportTitle": {
+    "message": "Okrypterad export (Migrering)"
+  },
+  "plainExportWarn": {
+    "message": "Varning: CSV/JSON är INTE krypterad! Radera filen efter import."
+  },
+  "exportCsvBtn": {
+    "message": "Exportera CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Exportera JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Bekräfta huvudlösenord för export"
+  },
+  "toastPlainExported": {
+    "message": "Exporterad ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Spara inloggning i SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Uppdatera lösenord i SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Spara"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Uppdatera"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Som ny"
+  },
+  "saveBarDismissBtn": {
+    "message": "Inte nu"
+  },
+  "saveBarSavedMsg": {
+    "message": "Sparad i SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey är låst. Klicka på ikonen i verktygsfältet."
+  },
+  "pageToastNoMatch": {
+    "message": "Ingen sparad post för denna sida."
+  },
+  "pageToastFilled": {
+    "message": "Ifylld av SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "URL-matchning"
+  },
+  "matchBase": {
+    "message": "Basdomän (standard)"
+  },
+  "matchHost": {
+    "message": "Exakt värd"
+  },
+  "matchOrigin": {
+    "message": "Exakt värd + port"
+  },
+  "matchNever": {
+    "message": "Fyll aldrig i automatiskt"
+  },
+  "passHistoryTitle": {
+    "message": "Lösenordshistorik ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Inga tidigare lösenord"
+  },
+  "toastOldPassCopied": {
+    "message": "Tidigare lösenord kopierat"
+  },
+  "toastOldPassRestored": {
+    "message": "Tidigare lösenord återställt"
+  },
+  "customFieldsTitle": {
+    "message": "Anpassade fält"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Lägg till fält"
+  },
+  "customFieldNamePh": {
+    "message": "Namn (t.ex. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Värde"
+  },
+  "customFieldHiddenTip": {
+    "message": "Maskera värde"
+  },
+  "toastFieldCopied": {
+    "message": "{name} kopierat"
+  },
+  "ctxFill": {
+    "message": "SovKey: Fyll i inloggning / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Generera och infoga lösenord"
+  },
+  "pageToastPassGen": {
+    "message": "Starkt lösenord infogat och kopierat"
+  },
+  "hibpCheckBtn": {
+    "message": "Kontrollera dataläckor (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Kontrollerar säkert (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Endast de första 5 tecknen av SHA-1-hashen skickas — lösenorden lämnar aldrig enheten."
+  },
+  "hibpAllClean": {
+    "message": "Inga läckta lösenord hittades!"
+  },
+  "hibpFoundCount": {
+    "message": "Läckta lösenord hittade: {count}"
+  },
+  "hibpError": {
+    "message": "Kunde inte nå HIBP-tjänsten"
+  },
+  "healthBreachedTag": {
+    "message": "Läckt"
+  },
+  "aliasCardTitle": {
+    "message": "E-postalias (Valfritt)"
+  },
+  "aliasCardDesc": {
+    "message": "Skapa maskerade e-postadresser med 1 klick via egen SimpleLogin- eller Addy.io-API-nyckel (krypterad i valvet)."
+  },
+  "aliasProviderLabel": {
+    "message": "Leverantör"
+  },
+  "aliasOff": {
+    "message": "Av"
+  },
+  "aliasApiKeyLabel": {
+    "message": "API-nyckel"
+  },
+  "aliasApiKeyPh": {
+    "message": "Klistra in din API-nyckel"
+  },
+  "aliasSaveBtn": {
+    "message": "Spara aliasinställningar"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Aliasinställningar sparade"
+  },
+  "toastAliasCreated": {
+    "message": "E-postalias skapat"
+  },
+  "toastAliasErr": {
+    "message": "Aliasfel: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Allmänt"
+  },
+  "settingsTabSecurity": {
+    "message": "Säkerhet"
+  },
+  "settingsTabData": {
+    "message": "Data"
+  },
+  "optWideLayout": {
+    "message": "Brett 2-kolumnsfönster (som Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Ladda webbplatsikoner (skickar domän till DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Duplicera"
+  },
+  "toastDuplicated": {
+    "message": "Post duplicerad"
+  },
+  "copySuffix": {
+    "message": "(Kopia)"
+  },
+  "detailSelectPrompt": {
+    "message": "Välj en post till vänster för detaljer"
+  },
+  "openUrlTip": {
+    "message": "Öppna webbplats"
+  },
+  "updatedLabel": {
+    "message": "Uppdaterad:"
+  },
+  "passkeysLabel": {
+    "message": "Passkeys"
+  },
+  "fillBtn": {
+    "message": "Fyll i"
+  },
+  "copyBtn": {
+    "message": "Kopiera"
+  },
+  "copiedShort": {
+    "message": "Kopierad"
+  },
+  "cmdLockDesc": {
+    "message": "Lås SovKey omedelbart"
+  },
+  "optLockOnSystemLock": {
+    "message": "Lås valvet när Windows / enheten låses"
+  },
+  "hotkeyHintV17": {
+    "message": "Genvägar: Ctrl+Shift+L fyller • Ctrl+Shift+K låser."
+  },
+  "unlockCooldownMsg": {
+    "message": "För många försök. Vänta {sec}s..."
+  },
+  "backupReminderText": {
+    "message": "Backup rekommenderas: det var länge sedan du sparade en kopia."
+  },
+  "emergencySheetBtn": {
+    "message": "Utskrivbart återställningsblad"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Återställningsblad"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Skriv ut bladet, fyll i för hand och förvara på en säker plats."
+  },
+  "emergencyPrintBtn": {
+    "message": "Skriv ut / Spara PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Huvudlösenord (eller ledtråd):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Var krypterade kopior (.skdb / .vkdb / .json) förvaras:"
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV-URL & användarnamn (om aktivt):"
+  },
+  "emergencyFieldDate": {
+    "message": "Datum:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Återställ på en ny enhet:"
+  },
+  "emergencyStep1": {
+    "message": "1. Installera SovKey i Brave, Chrome eller Firefox (PC/Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Välj 'Återställ från säkerhetskopia' eller anslut WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Lås upp med huvudlösenordet ovan."
+  },
+  "syncTabTitle": {
+    "message": "Synk"
+  },
+  "syncCardTitle": {
+    "message": "Molnsynkronisering"
+  },
+  "syncCardDesc": {
+    "message": "Synkroniserar en AES-256-GCM-krypterad fil (sovkey-vault.skdb) via gratis hemlig GitHub Gist eller egen WebDAV-server."
+  },
+  "syncPresetLabel": {
+    "message": "Tjänst"
+  },
+  "syncPresetOff": {
+    "message": "Av"
+  },
+  "syncPresetCustom": {
+    "message": "Anpassad WebDAV-URL"
+  },
+  "syncUrlLabel": {
+    "message": "WebDAV-fil-URL"
+  },
+  "syncUserLabel": {
+    "message": "Användarnamn"
+  },
+  "syncPassLabel": {
+    "message": "Applösenord"
+  },
+  "syncAutoLabel": {
+    "message": "Synka automatiskt efter ändringar"
+  },
+  "syncSaveBtn": {
+    "message": "Spara synkinställningar"
+  },
+  "syncNowBtn": {
+    "message": "Synka nu"
+  },
+  "syncRemotePassPh": {
+    "message": "Fjärrhuvudlösenord (om annat salt)"
+  },
+  "syncStatusNever": {
+    "message": "Inte synkad ännu"
+  },
+  "syncStatusOk": {
+    "message": "Senast synkad: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Synkar..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Ange huvudlösenordet nedan för första sammanslagningen med molnet (bara 1 gång)."
+  },
+  "toastSyncSaved": {
+    "message": "Synkinställningar sparade"
+  },
+  "toastSyncSuccess": {
+    "message": "Synkad! +{added} nya, {updated} uppdaterade."
+  },
+  "toastSyncErr": {
+    "message": "Synkfel: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Direkt enhetsöverföring (Utan moln / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Överför och slå ihop ditt krypterade valv via QR eller lokal fil — inga molnservrar."
+  },
+  "p2pSendBtn": {
+    "message": "Skicka via QR / Kod"
+  },
+  "p2pReceiveBtn": {
+    "message": "Ta emot & Slå ihop"
+  },
+  "mergeFileBtn": {
+    "message": "Smart sammanslagning från fil (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Skicka krypterat valv"
+  },
+  "p2pSendHint": {
+    "message": "Skanna QR-koderna på mobilen (Firefox Android) eller kopiera koden."
+  },
+  "p2pFrameLabel": {
+    "message": "Del {cur} av {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Pausa"
+  },
+  "p2pPlayBtn": {
+    "message": "Spela"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Kopiera överföringskod"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Krypterad kod kopierad"
+  },
+  "p2pReceiveTitle": {
+    "message": "Ta emot & Slå ihop valv"
+  },
+  "p2pCameraBtn": {
+    "message": "Skanna med kamera"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Stoppa kamera"
+  },
+  "p2pScanTabBtn": {
+    "message": "Skanna från flik"
+  },
+  "p2pProgress": {
+    "message": "Mottagit {got} av {total} delar"
+  },
+  "p2pPastePh": {
+    "message": "Eller klistra in VK1:... kod här"
+  },
+  "p2pMasterPassPh": {
+    "message": "Inkommande huvudlösenord (om annat salt)"
+  },
+  "p2pApplyBtn": {
+    "message": "Slå ihop med valv"
+  },
+  "toastMergeDone": {
+    "message": "Sammanslaget! +{added} nya, {updated} uppdaterade."
+  },
+  "toastCameraErr": {
+    "message": "Kamera ej tillgänglig eller nekad"
+  },
+  "toastInvalidTransfer": {
+    "message": "Ogiltig eller ofullständig överföringsdata"
+  },
+  "ssoProviderLabel": {
+    "message": "Inloggningsmetod"
+  },
+  "ssoNone": {
+    "message": "Lösenord / Standard"
+  },
+  "ssoWallet": {
+    "message": "Web3-plånbok"
+  },
+  "ssoSignInWith": {
+    "message": "Logga in med {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Logga in med {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Använd knappen {provider} på denna sida"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Kom ihåg inloggning med {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Visa knapp"
+  },
+  "healthSharedWith": {
+    "message": "Samma lösenord som: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Taggar (kommaavgränsade)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Krypto, E-post, Bank..."
+  },
+  "emptyTagFilter": {
+    "message": "Inga poster med denna tagg."
+  },
+  "optHideTotp": {
+    "message": "Dölj 2FA-koder med prickar tills klick (Sekretessläge)"
+  },
+  "tipRevealTotp": {
+    "message": "Klicka för att visa 2FA-kod"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Klicka för att visa"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA-kod kopierad (dold)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Gratis och rekommenderat)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist-ID (valfritt — skapas automatiskt)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Lämna tomt för att hitta eller skapa automatiskt"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub-token (endast gist-behörighet)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Skapa GitHub-token (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100 % gratis och krypterat (AES-256-GCM). Skapa en klassisk token med endast 'gist' och klistra in nedan."
+  },
+  "optCompactCards": {
+    "message": "Kompakta listkort"
+  },
+  "shortcutsCardTitle": {
+    "message": "Kortkommandon"
+  },
+  "shortcutsCardDesc": {
+    "message": "Fungerar i alla tangentbordslayouter i popup och detaljvy."
+  },
+  "kbdSearchDesc": {
+    "message": "Fokusera sökning"
+  },
+  "kbdNavDesc": {
+    "message": "Välj post"
+  },
+  "kbdOpenDesc": {
+    "message": "Öppna eller fyll i vald"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Kopiera inloggning"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Kopiera lösenord"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Kopiera 2FA-kod"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Ny post"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Fyll i aktiv sida (globalt)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Lås valv (globalt)"
+  },
+  "setupGistBtn": {
+    "message": "Logga in via GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Anslut befintlig GitHub Gist"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub-token (ghp_...) eller SKGH:...-parkopplingskod"
+  },
+  "setupGistConnectBtn": {
+    "message": "Ladda ner och lås upp"
+  },
+  "setupGistCancelBtn": {
+    "message": "Tillbaka"
+  },
+  "setupGistLoading": {
+    "message": "Laddar ner krypterat valv från GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Parkoppla 2:a enhet (QR / Kod)"
+  },
+  "pairDeviceTitle": {
+    "message": "Parkoppla 2:a enhet via GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Skanna QR-koden eller kopiera koden på din andra enhet. Innehåller bara gist-token (inget huvudlösenord)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Kopiera parkopplingskod"
+  },
+  "pairCloseBtn": {
+    "message": "Stäng"
+  },
+  "toastPairCodeCopied": {
+    "message": "Parkopplingskod kopierad (håll privat!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Kod använd! Ange huvudlösenord eller synkronisera."
+  },
+  "toastSaltAligned": {
+    "message": "Synknycklar förenade — inga fler lösenordsfrågor!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Nycklar förenade! Koppla om fingeravtryck i Säkerhet."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Lösenordshälsa"
+  },
+  "sortBtnTitle": {
+    "message": "Sortering"
+  },
+  "sortRecent": {
+    "message": "Senaste"
+  },
+  "sortName": {
+    "message": "A–Ö"
+  },
+  "sortUpdated": {
+    "message": "Ändrade"
+  },
+  "optFavoritesStrip": {
+    "message": "Favoritrad under sökfältet"
+  },
+  "kdfLabel": {
+    "message": "Kryptering (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Uppgradera till Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Omkrypterar valvet med Argon2id (64 MB, 3 iterationer) för starkare GPU-skydd."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Uppgradera nu"
+  },
+  "toastKdfUpgraded": {
+    "message": "Valv uppgraderat till Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Uppgraderat till Argon2id (v2)! Återaktivera biometri."
+  },
+  "tabCards": {
+    "message": "Kort"
+  },
+  "typeCard": {
+    "message": "Kort"
+  },
+  "cardTag": {
+    "message": "KORT"
+  },
+  "otpTypeLabel": {
+    "message": "2FA-typ"
+  },
+  "hotpCounterLabel": {
+    "message": "Räknare"
+  },
+  "hotpNextBtn": {
+    "message": "Nästa ↻"
+  },
+  "toastHotpNext": {
+    "message": "HOTP-räknare ökad (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Kortinnehavare"
+  },
+  "cardNumberLabel": {
+    "message": "Kortnummer"
+  },
+  "cardExpiryLabel": {
+    "message": "Giltighetstid"
+  },
+  "cardExpMonthLabel": {
+    "message": "Månad (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "År (ÅÅ)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (valfritt)"
+  },
+  "fillCardBtn": {
+    "message": "Fyll i kort på webbplatsen"
+  },
+  "toastCardFilled": {
+    "message": "Kortuppgifter ifyllda på sidan"
+  },
+  "toastNoCardFields": {
+    "message": "Inga kortfält hittades på denna sida"
+  },
+  "toastCardNumCopied": {
+    "message": "Kortnummer kopierat"
+  },
+  "toastCardHolderCopied": {
+    "message": "Kortinnehavare kopierad"
+  },
+  "toastCardExpCopied": {
+    "message": "Utgångsdatum kopierat"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV kopierat"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN kopierad"
+  },
+  "attachmentsTitle": {
+    "message": "Krypterade bilagor (max 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Bifoga fil"
+  },
+  "attachmentSingleLabel": {
+    "message": "Fil"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Ladda ner dekrypterad fil"
+  },
+  "storageCardTitle": {
+    "message": "Lagring för bilagor"
+  },
+  "storageUsageSummary": {
+    "message": "{count} filer · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Bifogad: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Fil dekrypterad och nedladdad"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Filen överskrider gränsen på 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Valvets bilagegräns (5 MB) överskriden"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Bilagor ({count}) hoppades över i QR — använd Gist/WebDAV eller backup"
+  },
+  "tabIdentity": {
+    "message": "Identitet"
+  },
+  "typeIdentity": {
+    "message": "Identitet"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Fullständigt namn"
+  },
+  "idEmailLabel": {
+    "message": "E-post"
+  },
+  "idPhoneLabel": {
+    "message": "Telefon"
+  },
+  "idCompanyLabel": {
+    "message": "Företag"
+  },
+  "idAddressLabel": {
+    "message": "Gatuadress"
+  },
+  "idCityLabel": {
+    "message": "Stad"
+  },
+  "idPostalLabel": {
+    "message": "Postnummer"
+  },
+  "idCountryLabel": {
+    "message": "Land"
+  },
+  "idNumberLabel": {
+    "message": "ID- / Passnummer"
+  },
+  "fillIdentityBtn": {
+    "message": "Fyll i identitet på webbplatsen"
+  },
+  "toastIdentityFilled": {
+    "message": "Identitetsuppgifter ifyllda på sidan"
+  },
+  "toastNoIdentityFields": {
+    "message": "Inga identitets- eller adressfält hittades"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} kopierad"
+  },
+  "verifyBackupBtn": {
+    "message": "Verifiera backup"
+  },
+  "verifyBackupTitle": {
+    "message": "Backup-verifiering (skrivskyddad)"
+  },
+  "verifyBackupDesc": {
+    "message": "Testar dekryptering av en .skdb/.vkdb-fil i minnet utan att ändra ditt aktuella valv."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Kontrollera fil"
+  },
+  "verifyBackupOk": {
+    "message": "Backup giltig · {kdf} · {total} poster ({logins} inloggningar, {cards} kort, {identities} ID, {notes} anteckn.) · {attachments} filer"
+  },
+  "verifyBackupBadPass": {
+    "message": "Fel huvudlösenord för denna backupfil"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Filen är ingen giltig SovKey-backup (.skdb / .vkdb)"
+  }
+}

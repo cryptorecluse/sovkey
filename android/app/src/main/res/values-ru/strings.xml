@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_search_short">Поиск</string>
+    <string name="shortcut_search_long">Поиск в SovKey</string>
+    <string name="shortcut_totp_short">2FA-коды</string>
+    <string name="shortcut_totp_long">Открыть 2FA-коды</string>
+    <string name="shortcut_gen_short">Генератор</string>
+    <string name="shortcut_gen_long">Генератор паролей</string>
+    <string name="shortcut_qr_short">QR-сканер</string>
+    <string name="shortcut_qr_long">Умный QR-сканер</string>
+</resources>

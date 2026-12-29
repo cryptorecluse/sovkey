@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — パスワード・2FA・パスキー"
+  },
+  "extDescription": {
+    "message": "ローカル暗号化パスワード管理・2FA (TOTP)・パスキー (WebAuthn) 拡張機能。自動入力、QRスキャン、Windows Hello対応。"
+  },
+  "setupTitle": {
+    "message": "保管庫を作成"
+  },
+  "setupSubtitle": {
+    "message": "マスターパスワードでデータをローカル暗号化します (AES-256-GCM)。紛失時は復元できません。"
+  },
+  "masterPassLabel": {
+    "message": "マスターパスワード（8文字以上）"
+  },
+  "masterPassPlaceholder": {
+    "message": "強力なパスワードを作成"
+  },
+  "confirmPassLabel": {
+    "message": "マスターパスワードを再入力"
+  },
+  "confirmPassPlaceholder": {
+    "message": "パスワードを再入力"
+  },
+  "createAndOpen": {
+    "message": "作成して開く"
+  },
+  "orDivider": {
+    "message": "または"
+  },
+  "restoreFromBackup": {
+    "message": "バックアップから復元 (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey はロック中"
+  },
+  "unlockSubtitle": {
+    "message": "マスターパスワードを入力するか、指紋認証を使用してください。"
+  },
+  "masterPassShort": {
+    "message": "マスターパスワード"
+  },
+  "enterMasterPass": {
+    "message": "マスターパスワードを入力"
+  },
+  "unlockBtn": {
+    "message": "ロック解除"
+  },
+  "unlockBioBtn": {
+    "message": "指紋でサインイン (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "別タブで開く"
+  },
+  "settingsTitle": {
+    "message": "設定・指紋・インポート・バックアップ"
+  },
+  "lockTitle": {
+    "message": "ロック"
+  },
+  "addBtn": {
+    "message": "+ 追加"
+  },
+  "searchPlaceholder": {
+    "message": "サイト、名前、ログインIDで検索..."
+  },
+  "tabAll": {
+    "message": "すべて"
+  },
+  "tabSite": {
+    "message": "サイト"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← 戻る"
+  },
+  "newItemTitle": {
+    "message": "新規項目"
+  },
+  "editItemTitle": {
+    "message": "項目を編集"
+  },
+  "deleteBtn": {
+    "message": "削除"
+  },
+  "fieldName": {
+    "message": "名前"
+  },
+  "fieldNamePlaceholder": {
+    "message": "例: Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "ドメイン / URL（1行に1つ）"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ 現在のサイト"
+  },
+  "fieldUsername": {
+    "message": "ログインID / メール"
+  },
+  "fieldPassword": {
+    "message": "パスワード"
+  },
+  "showBtn": {
+    "message": "表示"
+  },
+  "hideBtn": {
+    "message": "隠す"
+  },
+  "generateBtn": {
+    "message": "生成"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "アカウントのパスワード"
+  },
+  "fieldTotp": {
+    "message": "2FA シークレットキー (Base32 / QR)"
+  },
+  "scanScreenBtn": {
+    "message": "画面から"
+  },
+  "scanImageBtn": {
+    "message": "画像から"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "キー、otpauth:// またはQR貼付 (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "2FAコード確認:"
+  },
+  "attachedPasskeys": {
+    "message": "紐付け済みパスキー"
+  },
+  "fieldNotes": {
+    "message": "メモ"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "バックアップコードやメモ"
+  },
+  "saveItemBtn": {
+    "message": "保存"
+  },
+  "settingsHeader": {
+    "message": "設定とインポート"
+  },
+  "popupFileNotice": {
+    "message": "Firefoxでファイル選択やWindows Helloを設定する場合は別タブで開いてください。QR画像はここでCtrl+Vで貼付できます。"
+  },
+  "openSettingsTabBtn": {
+    "message": "別タブで開く"
+  },
+  "appearanceCardTitle": {
+    "message": "外観と言語"
+  },
+  "themeLabel": {
+    "message": "テーマ"
+  },
+  "themeAuto": {
+    "message": "システム設定 (自動)"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "languageLabel": {
+    "message": "言語"
+  },
+  "languageAuto": {
+    "message": "自動（ブラウザ設定）"
+  },
+  "bioCardTitle": {
+    "message": "指紋認証 (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Windows Hello の対応状況を確認中..."
+  },
+  "bioEnabledDesc": {
+    "message": "指紋ログインは有効です。バックアップ復元にはマスターパスワードが必要です。"
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello が利用可能です。指紋を登録するとパスワードなしでロック解除できます。"
+  },
+  "bioUnavailableDesc": {
+    "message": "このブラウザでは Windows Hello が利用できません。マスターパスワードを使用してください。"
+  },
+  "bioEnableBtn": {
+    "message": "指紋を有効化"
+  },
+  "bioRelinkBtn": {
+    "message": "再登録"
+  },
+  "bioUnavailableBtn": {
+    "message": "利用不可"
+  },
+  "bioDisableBtn": {
+    "message": "無効化"
+  },
+  "autofillCardTitle": {
+    "message": "自動入力とパスキー"
+  },
+  "optAutofillLogin": {
+    "message": "ログインIDとパスワードを自動入力"
+  },
+  "optAutofillTotp": {
+    "message": "2FAコードを自動入力（取引所ではオフ推奨 — 2FAボタン使用）"
+  },
+  "optInlineWidget": {
+    "message": "入力欄に SovKey ボタンを表示"
+  },
+  "optEquivDomains": {
+    "message": "公式ミラー・地域ドメインを自動認識"
+  },
+  "optEnablePasskeys": {
+    "message": "パスキーを保存・使用する (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "サイトでパスキー作成時、既存項目への紐付けまたは Windows Hello の使用を選択できます。"
+  },
+  "qrCardTitle": {
+    "message": "QR・Google Authenticator から2FAインポート"
+  },
+  "qrCardDesc": {
+    "message": "otpauth:// QRコードおよび Google Authenticator エクスポート (otpauth-migration://) に対応。Ctrl+VでQR貼付可能。"
+  },
+  "qrFromTabBtn": {
+    "message": "タブからQR"
+  },
+  "qrFromImgBtn": {
+    "message": "画像からQR"
+  },
+  "qrUriPlaceholder": {
+    "message": "または otpauth-migration://offline?data=... を貼付"
+  },
+  "importUriBtn": {
+    "message": "2FAリンクをインポート"
+  },
+  "importFileCardTitle": {
+    "message": "ファイルからインポート"
+  },
+  "importFileCardDesc": {
+    "message": "Brave/Chrome/Firefox CSV、Bitwarden (JSON/CSV)、Aegis、2FAS、otpauth に対応。"
+  },
+  "chooseFileBtn": {
+    "message": "ファイルを選択 (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "暗号化バックアップ（ブラウザ間移行）"
+  },
+  "backupCardDesc": {
+    "message": "パスワード・2FA・パスキーを1つの暗号化ファイルに保存し、BraveとFirefox間で移行できます。"
+  },
+  "exportBackupBtn": {
+    "message": "バックアップ保存"
+  },
+  "restoreBackupBtn": {
+    "message": "復元"
+  },
+  "securityCardTitle": {
+    "message": "セキュリティ"
+  },
+  "autoLockLabel": {
+    "message": "自動ロック"
+  },
+  "lock5m": {
+    "message": "5分後"
+  },
+  "lock15m": {
+    "message": "15分後"
+  },
+  "lock30m": {
+    "message": "30分後"
+  },
+  "lock60m": {
+    "message": "1時間後"
+  },
+  "lockNever": {
+    "message": "ブラウザ終了時のみ"
+  },
+  "dangerCardTitle": {
+    "message": "保管庫のリセット"
+  },
+  "dangerCardDesc": {
+    "message": "このブラウザ内の全ローカルデータ（パスワード・2FA・パスキー）を完全に削除します。"
+  },
+  "wipeVaultBtn": {
+    "message": "すべてのデータを削除"
+  },
+  "emptyVault": {
+    "message": "保管庫は空です。項目を追加するか、設定からインポートしてください。"
+  },
+  "emptyCurrent": {
+    "message": "このドメインの項目はありません。「すべて」から 🔗 を押して紐付けできます。"
+  },
+  "emptyPasskey": {
+    "message": "保存済みのパスキーはありません。サイトで作成すると保存を提案します。"
+  },
+  "emptySearch": {
+    "message": "一致する項目がありません。"
+  },
+  "untitled": {
+    "message": "無題"
+  },
+  "noLogin": {
+    "message": "ログインなし"
+  },
+  "secSuffix": {
+    "message": "秒"
+  },
+  "errorWord": {
+    "message": "エラー"
+  },
+  "tipLinkSite": {
+    "message": "{host} を紐付けて入力"
+  },
+  "tipFillPage": {
+    "message": "現在のサイトに入力"
+  },
+  "tipCopyUser": {
+    "message": "ログインIDをコピー"
+  },
+  "tipCopyPass": {
+    "message": "パスワードをコピー"
+  },
+  "tipEdit": {
+    "message": "編集"
+  },
+  "tipCopyTotp": {
+    "message": "クリックして2FAコードをコピー"
+  },
+  "toastLoginCopied": {
+    "message": "ログインIDをコピーしました"
+  },
+  "toastPassCopied": {
+    "message": "パスワードをコピーしました"
+  },
+  "toastTotpCopied": {
+    "message": "2FAコード ({code}) をコピーしました"
+  },
+  "toastImportSummary": {
+    "message": "{format}: {added}件追加、重複{skipped}件スキップ。"
+  },
+  "toastAddedCount": {
+    "message": "{added}件の項目を追加しました"
+  },
+  "toastOpenOnSite": {
+    "message": "対象ページのツールバーから SovKey を開いてください"
+  },
+  "toastQrNoTotp": {
+    "message": "QRコードに2FAキーが見つかりません"
+  },
+  "toastQrLoaded": {
+    "message": "QRコードから2FAキーを読み取りました"
+  },
+  "toastFilled": {
+    "message": "ページに入力しました"
+  },
+  "toastNoFields": {
+    "message": "ログインまたは2FA入力欄が見つかりません"
+  },
+  "toastReloadPage": {
+    "message": "ページを再読み込み (F5) して再試行してください"
+  },
+  "toastLinkedSite": {
+    "message": "{host} を項目に紐付けました"
+  },
+  "toastImportErr": {
+    "message": "インポートエラー: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "有効な SovKey バックアップではありません"
+  },
+  "confirmRestoreBackup": {
+    "message": "現在の保管庫をこのバックアップで置き換えますか？バックアップのマスターパスワードが必要です。"
+  },
+  "toastBackupLoaded": {
+    "message": "バックアップを読み込みました。マスターパスワードを入力してください。"
+  },
+  "toastVaultEmpty": {
+    "message": "保管庫は空です"
+  },
+  "toastBackupDownloaded": {
+    "message": "暗号化バックアップをダウンロードしました"
+  },
+  "toastMin8Chars": {
+    "message": "8文字以上で入力してください"
+  },
+  "toastPassMismatch": {
+    "message": "パスワードが一致しません"
+  },
+  "toastVaultCreated": {
+    "message": "保管庫を作成しました"
+  },
+  "toastWrongPass": {
+    "message": "マスターパスワードが正しくありません"
+  },
+  "toastVaultOpened": {
+    "message": "ロック解除しました！"
+  },
+  "toastBioOpened": {
+    "message": "指紋でロック解除しました"
+  },
+  "toastBioLinked": {
+    "message": "指紋認証 (Windows Hello) を有効化しました"
+  },
+  "toastBioDisabled": {
+    "message": "指紋認証を無効化しました"
+  },
+  "toastLocked": {
+    "message": "ロックしました"
+  },
+  "toastDomainAdded": {
+    "message": "ドメイン {host} を追加しました"
+  },
+  "toastDomainExists": {
+    "message": "このサイトは既に登録されています"
+  },
+  "toastPassGenerated": {
+    "message": "強力なパスワードを生成しました"
+  },
+  "toastInvalidTotp": {
+    "message": "2FAキーの形式が不正です (Base32 / otpauth://)"
+  },
+  "toastSaved": {
+    "message": "保存しました"
+  },
+  "confirmDeleteItem": {
+    "message": "この項目（2FA・パスキー含む）を削除しますか？"
+  },
+  "toastDeleted": {
+    "message": "削除しました"
+  },
+  "confirmDeletePasskey": {
+    "message": "{rpId} のパスキーを削除しますか？他のログイン手段がない場合アクセスできなくなります。"
+  },
+  "toastPasteOtpUri": {
+    "message": "otpauth:// または otpauth-migration:// リンクを貼り付けてください"
+  },
+  "toastSettingSaved": {
+    "message": "設定を保存しました"
+  },
+  "confirmWipeVault": {
+    "message": "すべてのパスワード・2FA・パスキーを完全に削除しますか？"
+  },
+  "toastWiped": {
+    "message": "保管庫を消去しました"
+  },
+  "bioErrCancelled": {
+    "message": "指紋認証がキャンセルまたはタイムアウトしました"
+  },
+  "bioErrFirefox": {
+    "message": "FirefoxがWebAuthnをブロックしました: Firefox 150+に更新し about:addons → SovKey の権限を有効にしてください"
+  },
+  "bioErrSecurity": {
+    "message": "ブラウザが拡張ページでのWebAuthnをブロックしました"
+  },
+  "bioErrNoPrf": {
+    "message": "このWindowsまたはブラウザではPRFキーがサポートされていません"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / 指紋リーダーが利用できません"
+  },
+  "bioErrDecrypt": {
+    "message": "復号に失敗しました。マスターパスワードで解除後、指紋を再登録してください。"
+  },
+  "qrErrNotFound": {
+    "message": "画像からQRコードが見つかりません"
+  },
+  "impErrBadFile": {
+    "message": "未対応または空のインポートファイルです"
+  },
+  "widgetPassword": {
+    "message": "パスワード"
+  },
+  "widgetLockedInfo": {
+    "message": "ロック中です。ブラウザのツールバーから SovKey を開いてください。"
+  },
+  "pkLockedDesc": {
+    "message": "SovKey はロック中です。ツールバーからロック解除して「続行」を押してください。"
+  },
+  "pkSite": {
+    "message": "サイト"
+  },
+  "pkDomain": {
+    "message": "ドメイン"
+  },
+  "pkAccount": {
+    "message": "アカウント"
+  },
+  "pkUnnamed": {
+    "message": "名称未設定"
+  },
+  "pkContinueUnlocked": {
+    "message": "解除しました — 続行"
+  },
+  "pkCancel": {
+    "message": "キャンセル"
+  },
+  "pkSavePrompt": {
+    "message": "SovKey にパスキーを保存しますか？"
+  },
+  "pkCreateTitle": {
+    "message": "SovKey でパスキーを作成しますか？"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "このアカウントのパスキーは既に保存されています。Windows Hello を使うか、別のキーを作成できます。"
+  },
+  "pkWhereToSave": {
+    "message": "保存先"
+  },
+  "pkAttachTo": {
+    "message": "紐付け先: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ 新規項目を作成"
+  },
+  "pkSaveBtn": {
+    "message": "SovKey にパスキーを保存"
+  },
+  "pkLoginPrompt": {
+    "message": "SovKey のパスキーでサインインしますか？"
+  },
+  "pkConfirmTitle": {
+    "message": "サインイン / 操作の確認 (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "確認"
+  },
+  "cmdAutofillDesc": {
+    "message": "現在のページにログイン情報または2FAを入力"
+  },
+  "typeLogin": {
+    "message": "ログイン"
+  },
+  "typeNote": {
+    "message": "セキュアメモ"
+  },
+  "noteTag": {
+    "message": "メモ"
+  },
+  "tipFavorite": {
+    "message": "お気に入りに固定"
+  },
+  "tipCopyNote": {
+    "message": "メモをコピー"
+  },
+  "toastNoteCopied": {
+    "message": "メモをコピーしました"
+  },
+  "toastClipboardCleared": {
+    "message": "クリップボードを消去しました"
+  },
+  "toastFavAdded": {
+    "message": "お気に入りに追加しました"
+  },
+  "toastFavRemoved": {
+    "message": "お気に入りから外しました"
+  },
+  "genOptionsTitle": {
+    "message": "生成オプション"
+  },
+  "genModePassword": {
+    "message": "パスワード"
+  },
+  "genModePassphrase": {
+    "message": "フレーズ"
+  },
+  "genLength": {
+    "message": "長さ"
+  },
+  "genWords": {
+    "message": "単語数"
+  },
+  "genSeparator": {
+    "message": "区切り"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "0Ol1除外"
+  },
+  "genCapitalize": {
+    "message": "大文字化"
+  },
+  "genAddNumber": {
+    "message": "数字追加"
+  },
+  "genHistoryTitle": {
+    "message": "最近の生成履歴（セッション内）"
+  },
+  "genHistoryEmpty": {
+    "message": "履歴はまだありません"
+  },
+  "genUseBtn": {
+    "message": "使用"
+  },
+  "strengthWeak": {
+    "message": "弱い"
+  },
+  "strengthFair": {
+    "message": "普通"
+  },
+  "strengthGood": {
+    "message": "良好"
+  },
+  "strengthStrong": {
+    "message": "強力"
+  },
+  "optPromptSave": {
+    "message": "新しいパスワードの保存・更新を提案する"
+  },
+  "hotkeyHint": {
+    "message": "ショートカット: Ctrl+Shift+L で現在のページに自動入力します。"
+  },
+  "clipboardClearLabel": {
+    "message": "クリップボード自動消去"
+  },
+  "clipOff": {
+    "message": "オフ"
+  },
+  "clip15s": {
+    "message": "15秒後"
+  },
+  "clip30s": {
+    "message": "30秒後"
+  },
+  "clip60s": {
+    "message": "60秒後"
+  },
+  "changeMasterBtn": {
+    "message": "マスターパスワードを変更"
+  },
+  "currentPassLabel": {
+    "message": "現在のマスターパスワード"
+  },
+  "newPassLabel": {
+    "message": "新しいマスターパスワード（8文字以上）"
+  },
+  "confirmNewPassLabel": {
+    "message": "新しいパスワードを再入力"
+  },
+  "saveNewMasterBtn": {
+    "message": "マスターパスワードを更新"
+  },
+  "toastMasterChanged": {
+    "message": "マスターパスワードを更新しました！"
+  },
+  "toastMasterChangedBio": {
+    "message": "更新完了。Windows Hello を再登録してください。"
+  },
+  "toastCurrentPassWrong": {
+    "message": "現在のマスターパスワードが正しくありません"
+  },
+  "healthCardTitle": {
+    "message": "パスワード診断（オフライン）"
+  },
+  "healthAllGood": {
+    "message": "すべてのパスワードは強力で固有です！"
+  },
+  "healthSummary": {
+    "message": "弱い: {weak} • 使い回し: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "弱い"
+  },
+  "healthReusedTag": {
+    "message": "重複 ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "診断対象のパスワードがありません。"
+  },
+  "trashCardTitle": {
+    "message": "ゴミ箱（30日間）"
+  },
+  "trashCardDesc": {
+    "message": "削除した項目は30日間保持された後、完全に削除されます。"
+  },
+  "openTrashBtn": {
+    "message": "ゴミ箱を開く ({count})"
+  },
+  "trashTitle": {
+    "message": "ゴミ箱"
+  },
+  "emptyTrashBtn": {
+    "message": "空にする"
+  },
+  "trashEmpty": {
+    "message": "ゴミ箱は空です。"
+  },
+  "trashDaysLeft": {
+    "message": "残り{days}日"
+  },
+  "restoreBtn": {
+    "message": "復元"
+  },
+  "deleteForeverBtn": {
+    "message": "完全削除"
+  },
+  "toastMovedToTrash": {
+    "message": "ゴミ箱へ移動しました（30日間保持）"
+  },
+  "toastRestored": {
+    "message": "項目を復元しました"
+  },
+  "confirmDeleteForever": {
+    "message": "この項目を完全に削除しますか？元に戻せません。"
+  },
+  "confirmEmptyTrash": {
+    "message": "ゴミ箱内のすべての項目を完全に削除しますか？"
+  },
+  "toastTrashEmptied": {
+    "message": "ゴミ箱を空にしました"
+  },
+  "plainExportTitle": {
+    "message": "非暗号化エクスポート（移行用）"
+  },
+  "plainExportWarn": {
+    "message": "警告: CSV/JSONは暗号化されません！移行後すぐに削除してください。"
+  },
+  "exportCsvBtn": {
+    "message": "CSV出力"
+  },
+  "exportJsonBtn": {
+    "message": "JSON出力"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "エクスポート用にマスターパスワードを入力"
+  },
+  "toastPlainExported": {
+    "message": "エクスポート完了 ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "SovKey にログインを保存しますか？"
+  },
+  "saveBarUpdateTitle": {
+    "message": "SovKey のパスワードを更新しますか？"
+  },
+  "saveBarSaveBtn": {
+    "message": "保存"
+  },
+  "saveBarUpdateBtn": {
+    "message": "更新"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "新規保存"
+  },
+  "saveBarDismissBtn": {
+    "message": "後で"
+  },
+  "saveBarSavedMsg": {
+    "message": "SovKey に保存しました！"
+  },
+  "pageToastLocked": {
+    "message": "SovKey はロック中です。ツールバーから解除してください。"
+  },
+  "pageToastNoMatch": {
+    "message": "このサイトの保存済み項目がありません。"
+  },
+  "pageToastFilled": {
+    "message": "SovKey で入力しました"
+  },
+  "urlMatchLabel": {
+    "message": "URL 一致ルール"
+  },
+  "matchBase": {
+    "message": "ベースドメイン（標準）"
+  },
+  "matchHost": {
+    "message": "ホスト完全一致"
+  },
+  "matchOrigin": {
+    "message": "ホスト＋ポート一致"
+  },
+  "matchNever": {
+    "message": "自動入力しない"
+  },
+  "passHistoryTitle": {
+    "message": "パスワード履歴 ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "過去のパスワードはありません"
+  },
+  "toastOldPassCopied": {
+    "message": "過去のパスワードをコピーしました"
+  },
+  "toastOldPassRestored": {
+    "message": "過去のパスワードを復元しました"
+  },
+  "customFieldsTitle": {
+    "message": "カスタム項目"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ 項目を追加"
+  },
+  "customFieldNamePh": {
+    "message": "項目名（例: PIN, UID）"
+  },
+  "customFieldValPh": {
+    "message": "値"
+  },
+  "customFieldHiddenTip": {
+    "message": "値を隠す"
+  },
+  "toastFieldCopied": {
+    "message": "{name} をコピーしました"
+  },
+  "ctxFill": {
+    "message": "SovKey: ログイン / 2FA を入力"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: 強力なパスワードを生成・入力"
+  },
+  "pageToastPassGen": {
+    "message": "強力なパスワードを入力・コピーしました"
+  },
+  "hibpCheckBtn": {
+    "message": "情報漏洩をチェック (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "安全にチェック中 (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "SHA-1ハッシュの先頭5文字のみ送信されます。パスワード本体は送信されません。"
+  },
+  "hibpAllClean": {
+    "message": "漏洩したパスワードは見つかりませんでした！"
+  },
+  "hibpFoundCount": {
+    "message": "漏洩が見つかったパスワード: {count}件"
+  },
+  "hibpError": {
+    "message": "HIBP サービスに接続できませんでした"
+  },
+  "healthBreachedTag": {
+    "message": "漏洩"
+  },
+  "aliasCardTitle": {
+    "message": "メールエイリアス（任意）"
+  },
+  "aliasCardDesc": {
+    "message": "ご自身の SimpleLogin / Addy.io APIキーで使い捨てメールを1クリック生成（保管庫内に暗号化保存）。"
+  },
+  "aliasProviderLabel": {
+    "message": "プロバイダー"
+  },
+  "aliasOff": {
+    "message": "オフ"
+  },
+  "aliasApiKeyLabel": {
+    "message": "APIキー"
+  },
+  "aliasApiKeyPh": {
+    "message": "APIキーを貼り付け"
+  },
+  "aliasSaveBtn": {
+    "message": "エイリアス設定を保存"
+  },
+  "aliasGenBtn": {
+    "message": "+ エイリアス"
+  },
+  "toastAliasSaved": {
+    "message": "エイリアス設定を保存しました"
+  },
+  "toastAliasCreated": {
+    "message": "メールエイリアスを作成しました"
+  },
+  "toastAliasErr": {
+    "message": "エイリアスエラー: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "一般"
+  },
+  "settingsTabSecurity": {
+    "message": "セキュリティ"
+  },
+  "settingsTabData": {
+    "message": "データ"
+  },
+  "optWideLayout": {
+    "message": "ワイド2カラム表示（Proton Pass風）"
+  },
+  "optShowFavicons": {
+    "message": "サイトアイコンを表示（ドメインをDuckDuckGoへ送信）"
+  },
+  "duplicateBtn": {
+    "message": "複製"
+  },
+  "toastDuplicated": {
+    "message": "項目を複製しました"
+  },
+  "copySuffix": {
+    "message": "(コピー)"
+  },
+  "detailSelectPrompt": {
+    "message": "左側の項目を選択すると詳細を表示します"
+  },
+  "openUrlTip": {
+    "message": "サイトを開く"
+  },
+  "updatedLabel": {
+    "message": "更新日:"
+  },
+  "passkeysLabel": {
+    "message": "パスキー"
+  },
+  "fillBtn": {
+    "message": "自動入力"
+  },
+  "copyBtn": {
+    "message": "コピー"
+  },
+  "copiedShort": {
+    "message": "コピー済"
+  },
+  "cmdLockDesc": {
+    "message": "SovKey を今すぐロック"
+  },
+  "optLockOnSystemLock": {
+    "message": "Windows / 端末のロック時に保管庫をロック"
+  },
+  "hotkeyHintV17": {
+    "message": "ショートカット: Ctrl+Shift+L 入力 • Ctrl+Shift+K ロック。"
+  },
+  "unlockCooldownMsg": {
+    "message": "試行回数が多すぎます。{sec}秒お待ちください..."
+  },
+  "backupReminderText": {
+    "message": "バックアップ推奨: しばらく暗号化バックアップを保存していません。"
+  },
+  "emergencySheetBtn": {
+    "message": "緊急リカバリーシート（印刷/PDF）"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — 緊急リカバリーシート"
+  },
+  "emergencySheetSubtitle": {
+    "message": "印刷して手書きで記入し、安全な場所に保管してください。"
+  },
+  "emergencyPrintBtn": {
+    "message": "印刷 / PDF保存"
+  },
+  "emergencyFieldMaster": {
+    "message": "マスターパスワード（またはヒント）:"
+  },
+  "emergencyFieldBackup": {
+    "message": "暗号化バックアップ (.skdb / .vkdb / .json) の保存場所:"
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV 同期 URL・ユーザー名（利用時）:"
+  },
+  "emergencyFieldDate": {
+    "message": "更新日:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "新しい端末での復元手順:"
+  },
+  "emergencyStep1": {
+    "message": "1. Brave / Chrome / Firefox（PC・Android）に SovKey を導入。"
+  },
+  "emergencyStep2": {
+    "message": "2.「バックアップから復元」または WebDAV を接続。"
+  },
+  "emergencyStep3": {
+    "message": "3. 上記のマスターパスワードでロック解除。"
+  },
+  "syncTabTitle": {
+    "message": "同期"
+  },
+  "syncCardTitle": {
+    "message": "クラウド同期"
+  },
+  "syncCardDesc": {
+    "message": "AES-256-GCMで暗号化された単一ファイル（sovkey-vault.skdb）を無料のシークレットGitHub GistまたはWebDAVサーバーで同期します。"
+  },
+  "syncPresetLabel": {
+    "message": "クラウド選択"
+  },
+  "syncPresetOff": {
+    "message": "オフ"
+  },
+  "syncPresetCustom": {
+    "message": "カスタム WebDAV URL"
+  },
+  "syncUrlLabel": {
+    "message": "WebDAV ファイル URL"
+  },
+  "syncUserLabel": {
+    "message": "ユーザー名"
+  },
+  "syncPassLabel": {
+    "message": "アプリパスワード"
+  },
+  "syncAutoLabel": {
+    "message": "変更後に自動同期"
+  },
+  "syncSaveBtn": {
+    "message": "同期設定を保存"
+  },
+  "syncNowBtn": {
+    "message": "今すぐ同期"
+  },
+  "syncRemotePassPh": {
+    "message": "リモート保管庫のマスターパスワード（必要時）"
+  },
+  "syncStatusNever": {
+    "message": "未同期"
+  },
+  "syncStatusOk": {
+    "message": "最終同期: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "同期中..."
+  },
+  "syncNeedMasterPass": {
+    "message": "クラウド保管庫と初回統合するためマスターパスワードを入力してください（1回のみ）。"
+  },
+  "toastSyncSaved": {
+    "message": "同期設定を保存しました"
+  },
+  "toastSyncSuccess": {
+    "message": "同期完了！追加 {added}件、更新 {updated}件。"
+  },
+  "toastSyncErr": {
+    "message": "同期エラー: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "端末間ダイレクト同期（クラウド不要 / Android）"
+  },
+  "p2pCardDesc": {
+    "message": "QRコードまたはローカルファイルで暗号化データを直接転送・統合します。"
+  },
+  "p2pSendBtn": {
+    "message": "QR / コードで送信"
+  },
+  "p2pReceiveBtn": {
+    "message": "受信して統合"
+  },
+  "mergeFileBtn": {
+    "message": "ファイルから統合 (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "暗号化保管庫を送信"
+  },
+  "p2pSendHint": {
+    "message": "スマホ（Firefox Android）でQRを読み取るか、転送コードをコピーしてください。"
+  },
+  "p2pFrameLabel": {
+    "message": "パート {cur} / {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "一時停止"
+  },
+  "p2pPlayBtn": {
+    "message": "再生"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "転送コードをコピー"
+  },
+  "toastTransferCodeCopied": {
+    "message": "暗号化転送コードをコピーしました"
+  },
+  "p2pReceiveTitle": {
+    "message": "保管庫を受信・統合"
+  },
+  "p2pCameraBtn": {
+    "message": "カメラでスキャン"
+  },
+  "p2pStopCameraBtn": {
+    "message": "カメラ停止"
+  },
+  "p2pScanTabBtn": {
+    "message": "タブからスキャン"
+  },
+  "p2pProgress": {
+    "message": "{got} / {total} パート受信済み"
+  },
+  "p2pPastePh": {
+    "message": "または VK1:... 転送コードを貼り付け"
+  },
+  "p2pMasterPassPh": {
+    "message": "受信データのマスターパスワード（必要時）"
+  },
+  "p2pApplyBtn": {
+    "message": "保管庫に統合"
+  },
+  "toastMergeDone": {
+    "message": "統合完了！追加 {added}件、更新 {updated}件。"
+  },
+  "toastCameraErr": {
+    "message": "カメラが利用できないか拒否されました"
+  },
+  "toastInvalidTransfer": {
+    "message": "無効または不完全な転送データです"
+  },
+  "ssoProviderLabel": {
+    "message": "ログイン方法"
+  },
+  "ssoNone": {
+    "message": "パスワード / 通常"
+  },
+  "ssoWallet": {
+    "message": "Web3 ウォレット"
+  },
+  "ssoSignInWith": {
+    "message": "{provider} でサインイン"
+  },
+  "ssoReminderTitle": {
+    "message": "{provider} でサインイン"
+  },
+  "ssoReminderHint": {
+    "message": "このページの {provider} ボタンを使用してください"
+  },
+  "ssoSaveBarTitle": {
+    "message": "{provider} ログインを記録しますか？"
+  },
+  "ssoHighlightBtn": {
+    "message": "ボタンを表示"
+  },
+  "healthSharedWith": {
+    "message": "同じパスワード: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "タグ（カンマ区切り）"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "暗号資産, メール, 銀行..."
+  },
+  "emptyTagFilter": {
+    "message": "このタグの項目はありません。"
+  },
+  "optHideTotp": {
+    "message": "クリックするまで2FAコードを伏せ字にする（プライバシー）"
+  },
+  "tipRevealTotp": {
+    "message": "クリックして2FAコードを表示"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • クリックで表示"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FAコードをコピーしました（非表示）"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist（無料・推奨）"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID（任意 — 自動作成）"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "空欄で自動検索または新規作成"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHubトークン（gist権限のみ）"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "GitHubトークンを作成 (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "完全無料・暗号化（AES-256-GCM）。「gist」のみを有効にしたクラシックトークンを作成して貼り付けてください。"
+  },
+  "optCompactCards": {
+    "message": "コンパクト表示"
+  },
+  "shortcutsCardTitle": {
+    "message": "キーボードショートカット"
+  },
+  "shortcutsCardDesc": {
+    "message": "ポップアップおよび詳細画面で任意のキーボード配列のまま動作します。"
+  },
+  "kbdSearchDesc": {
+    "message": "検索にフォーカス"
+  },
+  "kbdNavDesc": {
+    "message": "項目を選択"
+  },
+  "kbdOpenDesc": {
+    "message": "選択項目を開く・自動入力"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "ログインIDをコピー"
+  },
+  "kbdCopyPassDesc": {
+    "message": "パスワードをコピー"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "2FAコードをコピー"
+  },
+  "kbdNewEntryDesc": {
+    "message": "新規項目を追加"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "現在のページに自動入力（グローバル）"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "保管庫をロック（グローバル）"
+  },
+  "setupGistBtn": {
+    "message": "GitHub Gistでサインイン"
+  },
+  "setupGistTitle": {
+    "message": "既存のGitHub Gistに接続"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHubトークン (ghp_...) または SKGH:... ペアリングコード"
+  },
+  "setupGistConnectBtn": {
+    "message": "ダウンロードしてロック解除"
+  },
+  "setupGistCancelBtn": {
+    "message": "戻る"
+  },
+  "setupGistLoading": {
+    "message": "GitHubから暗号化保管庫をダウンロード中..."
+  },
+  "pairDeviceBtn": {
+    "message": "2台目の端末をペアリング (QR / コード)"
+  },
+  "pairDeviceTitle": {
+    "message": "GitHub Gistで2台目をペアリング"
+  },
+  "pairDeviceHint": {
+    "message": "別の端末でQRをスキャンするかコードをコピーしてください。gistトークンのみを含みます（マスターパスワードは含まれません）。"
+  },
+  "pairCopyCodeBtn": {
+    "message": "ペアリングコードをコピー"
+  },
+  "pairCloseBtn": {
+    "message": "閉じる"
+  },
+  "toastPairCodeCopied": {
+    "message": "ペアリングコードをコピーしました（厳重に保管してください）"
+  },
+  "toastPairCodeApplied": {
+    "message": "コードを適用しました。マスターパスワードを入力または同期してください。"
+  },
+  "toastSaltAligned": {
+    "message": "同期キーを統一しました！"
+  },
+  "toastSaltAlignedBio": {
+    "message": "同期キーを統一しました。セキュリティから生体認証を再設定してください。"
+  },
+  "healthAuditBtnTitle": {
+    "message": "パスワード診断"
+  },
+  "sortBtnTitle": {
+    "message": "並び替え"
+  },
+  "sortRecent": {
+    "message": "最近"
+  },
+  "sortName": {
+    "message": "名前順"
+  },
+  "sortUpdated": {
+    "message": "更新順"
+  },
+  "optFavoritesStrip": {
+    "message": "検索バー下にお気に入りバーを表示"
+  },
+  "kdfLabel": {
+    "message": "暗号化 (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Argon2id (v2) にアップグレード"
+  },
+  "kdfUpgradeDesc": {
+    "message": "GPU耐性を高めるため、Argon2id（64 MB・3回反復）で保管庫を再暗号化します。"
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "今すぐアップグレード"
+  },
+  "toastKdfUpgraded": {
+    "message": "Argon2id (v2) にアップグレードしました！"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Argon2id (v2) に更新しました。生体認証を再登録してください。"
+  },
+  "tabCards": {
+    "message": "カード"
+  },
+  "typeCard": {
+    "message": "カード"
+  },
+  "cardTag": {
+    "message": "カード"
+  },
+  "otpTypeLabel": {
+    "message": "2FAタイプ"
+  },
+  "hotpCounterLabel": {
+    "message": "カウンター"
+  },
+  "hotpNextBtn": {
+    "message": "次へ ↻"
+  },
+  "toastHotpNext": {
+    "message": "HOTPカウンターを更新しました (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "カード名義人"
+  },
+  "cardNumberLabel": {
+    "message": "カード番号"
+  },
+  "cardExpiryLabel": {
+    "message": "有効期限"
+  },
+  "cardExpMonthLabel": {
+    "message": "月 (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "年 (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN（任意）"
+  },
+  "fillCardBtn": {
+    "message": "サイトにカードを入力"
+  },
+  "toastCardFilled": {
+    "message": "カード情報をページに入力しました"
+  },
+  "toastNoCardFields": {
+    "message": "このページにカード入力欄が見つかりません"
+  },
+  "toastCardNumCopied": {
+    "message": "カード番号をコピーしました"
+  },
+  "toastCardHolderCopied": {
+    "message": "名義人をコピーしました"
+  },
+  "toastCardExpCopied": {
+    "message": "有効期限をコピーしました"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVVをコピーしました"
+  },
+  "toastCardPinCopied": {
+    "message": "PINをコピーしました"
+  },
+  "attachmentsTitle": {
+    "message": "暗号化添付ファイル（最大1 MB）"
+  },
+  "attachFileBtn": {
+    "message": "+ ファイルを添付"
+  },
+  "attachmentSingleLabel": {
+    "message": "ファイル"
+  },
+  "downloadAttachmentBtn": {
+    "message": "復号してダウンロード"
+  },
+  "storageCardTitle": {
+    "message": "添付ファイル容量"
+  },
+  "storageUsageSummary": {
+    "message": "{count} 件 · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "添付しました: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "ファイルを復号してダウンロードしました"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "ファイルサイズが1 MBの上限を超えています"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "保管庫の添付上限（5 MB）を超えました"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "添付ファイル({count}件)はQRから除外されました — Gist/WebDAVまたはバックアップで移行してください"
+  },
+  "tabIdentity": {
+    "message": "個人情報"
+  },
+  "typeIdentity": {
+    "message": "個人情報"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "氏名"
+  },
+  "idEmailLabel": {
+    "message": "メール"
+  },
+  "idPhoneLabel": {
+    "message": "電話番号"
+  },
+  "idCompanyLabel": {
+    "message": "会社・組織"
+  },
+  "idAddressLabel": {
+    "message": "住所"
+  },
+  "idCityLabel": {
+    "message": "市区町村"
+  },
+  "idPostalLabel": {
+    "message": "郵便番号"
+  },
+  "idCountryLabel": {
+    "message": "国"
+  },
+  "idNumberLabel": {
+    "message": "身分証・パスポート番号"
+  },
+  "fillIdentityBtn": {
+    "message": "サイトに個人情報を入力"
+  },
+  "toastIdentityFilled": {
+    "message": "個人情報をページに入力しました"
+  },
+  "toastNoIdentityFields": {
+    "message": "氏名や住所の入力欄が見つかりません"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label}をコピーしました"
+  },
+  "verifyBackupBtn": {
+    "message": "バックアップ検証"
+  },
+  "verifyBackupTitle": {
+    "message": "バックアップ検証（読み取り専用）"
+  },
+  "verifyBackupDesc": {
+    "message": "現在の保管庫を変更せず、.skdb/.vkdbファイルの復号をメモリ上でテストします。"
+  },
+  "verifyBackupRunBtn": {
+    "message": "検証を実行"
+  },
+  "verifyBackupOk": {
+    "message": "バックアップ正常 · {kdf} · 計{total}件（ログイン{logins}, カード{cards}, 個人情報{identities}, メモ{notes}）· ファイル{attachments}件"
+  },
+  "verifyBackupBadPass": {
+    "message": "このバックアップのマスターパスワードが違います"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "有効なSovKeyバックアップ（.skdb / .vkdb）ではありません"
+  }
+}

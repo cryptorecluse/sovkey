@@ -1,0 +1,23 @@
+# Build outputs & caches
+.gradle/
+build/
+android/app/build/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local config, signing keys & secrets (NEVER commit)
+local.properties
+keystore.properties
+*.keystore
+*.jks
+*.p12
+
+# Release artifacts & personal vaults
+*.apk
+*.aab
+*.zip
+*.skdb
+*.vkdb
+SHA256SUMS.txt

@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Паролі, 2FA та Passkey"
+  },
+  "extDescription": {
+    "message": "Локальний зашифрований менеджер паролів, 2FA-кодів (TOTP) та Passkey (WebAuthn) з автозаповненням, QR-сканером і Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Створити сховище"
+  },
+  "setupSubtitle": {
+    "message": "Майстер-пароль шифрує базу локально (AES-256-GCM). У разі втрати відновити його неможливо."
+  },
+  "masterPassLabel": {
+    "message": "Майстер-пароль (від 8 символів)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Придумайте надійний пароль"
+  },
+  "confirmPassLabel": {
+    "message": "Повторіть майстер-пароль"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Повторіть пароль"
+  },
+  "createAndOpen": {
+    "message": "Створити і відкрити"
+  },
+  "orDivider": {
+    "message": "або"
+  },
+  "restoreFromBackup": {
+    "message": "Відновити з бекапу (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey заблоковано"
+  },
+  "unlockSubtitle": {
+    "message": "Введіть майстер-пароль або скористайтесь відбитком пальця."
+  },
+  "masterPassShort": {
+    "message": "Майстер-пароль"
+  },
+  "enterMasterPass": {
+    "message": "Введіть майстер-пароль"
+  },
+  "unlockBtn": {
+    "message": "Розблокувати"
+  },
+  "unlockBioBtn": {
+    "message": "Увійти за відбитком (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Відкрити в окремій вкладці"
+  },
+  "settingsTitle": {
+    "message": "Налаштування, відбиток, імпорт і бекап"
+  },
+  "lockTitle": {
+    "message": "Заблокувати"
+  },
+  "addBtn": {
+    "message": "+ Додати"
+  },
+  "searchPlaceholder": {
+    "message": "Пошук за сайтом, назвою або логіном..."
+  },
+  "tabAll": {
+    "message": "Усі"
+  },
+  "tabSite": {
+    "message": "Сайт"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Назад"
+  },
+  "newItemTitle": {
+    "message": "Новий запис"
+  },
+  "editItemTitle": {
+    "message": "Редагувати запис"
+  },
+  "deleteBtn": {
+    "message": "Видалити"
+  },
+  "fieldName": {
+    "message": "Назва"
+  },
+  "fieldNamePlaceholder": {
+    "message": "Наприклад: Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Домени / URL (кожен з нового рядка)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Поточний сайт"
+  },
+  "fieldUsername": {
+    "message": "Логін / Email"
+  },
+  "fieldPassword": {
+    "message": "Пароль"
+  },
+  "showBtn": {
+    "message": "Показати"
+  },
+  "hideBtn": {
+    "message": "Сховати"
+  },
+  "generateBtn": {
+    "message": "Згенерувати"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Пароль від акаунту"
+  },
+  "fieldTotp": {
+    "message": "Секретний ключ 2FA (Base32 або QR)"
+  },
+  "scanScreenBtn": {
+    "message": "З екрана"
+  },
+  "scanImageBtn": {
+    "message": "З картинки"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Ключ, otpauth:// або вставте QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "Перевірка 2FA-коду:"
+  },
+  "attachedPasskeys": {
+    "message": "Прив'язані Passkey"
+  },
+  "fieldNotes": {
+    "message": "Нотатка"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Резервні коди або коментар"
+  },
+  "saveItemBtn": {
+    "message": "Зберегти запис"
+  },
+  "settingsHeader": {
+    "message": "Налаштування та імпорт"
+  },
+  "popupFileNotice": {
+    "message": "Для вибору файлів і налаштування Windows Hello у Firefox відкрийте цей розділ у вкладці. Скриншоти QR можна вставляти тут через Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Відкрити в окремій вкладці"
+  },
+  "appearanceCardTitle": {
+    "message": "Оформлення та мова"
+  },
+  "themeLabel": {
+    "message": "Тема"
+  },
+  "themeAuto": {
+    "message": "Системна (Авто)"
+  },
+  "themeDark": {
+    "message": "Темна"
+  },
+  "themeLight": {
+    "message": "Світла"
+  },
+  "languageLabel": {
+    "message": "Мова"
+  },
+  "languageAuto": {
+    "message": "Авто (браузер)"
+  },
+  "bioCardTitle": {
+    "message": "Відбиток пальця (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Перевірка підтримки Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "Вхід за відбитком увімкнено. Майстер-пароль залишається основним для бекапів."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello доступний. Прив'яжіть відбиток, щоб входити без пароля."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello недоступний у цьому браузері. Використовуйте майстер-пароль."
+  },
+  "bioEnableBtn": {
+    "message": "Увімкнути відбиток"
+  },
+  "bioRelinkBtn": {
+    "message": "Переприв'язати"
+  },
+  "bioUnavailableBtn": {
+    "message": "Недоступно"
+  },
+  "bioDisableBtn": {
+    "message": "Вимкнути"
+  },
+  "autofillCardTitle": {
+    "message": "Автозаповнення та Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Автоматично підставляти логін і пароль"
+  },
+  "optAutofillTotp": {
+    "message": "Автопідстановка 2FA-коду (краще вимк. для бірж — кнопка 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "Показувати кнопку SovKey біля полів"
+  },
+  "optEquivDomains": {
+    "message": "Враховувати офіційні дзеркала та регіональні домени"
+  },
+  "optEnablePasskeys": {
+    "message": "Зберігати й використовувати Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "Під час створення Passkey на сайті SovKey запропонує прикріпити ключ до запису або використати Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Імпорт 2FA по QR та Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Підтримуються QR-коди otpauth:// та експорт Google Authenticator (otpauth-migration://). Натисніть Ctrl+V зі скриншотом QR."
+  },
+  "qrFromTabBtn": {
+    "message": "QR з вкладки"
+  },
+  "qrFromImgBtn": {
+    "message": "QR з картинки"
+  },
+  "qrUriPlaceholder": {
+    "message": "Або вставте otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Імпортувати посилання 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "Імпорт із файлу"
+  },
+  "importFileCardDesc": {
+    "message": "CSV з Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// та otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Обрати файл (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Зашифрований бекап (перенесення)"
+  },
+  "backupCardDesc": {
+    "message": "Зберігає паролі, 2FA та Passkey в один зашифрований файл для перенесення між Brave і Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Завантажити бекап"
+  },
+  "restoreBackupBtn": {
+    "message": "Відновити"
+  },
+  "securityCardTitle": {
+    "message": "Безпека"
+  },
+  "autoLockLabel": {
+    "message": "Автоблокування сховища"
+  },
+  "lock5m": {
+    "message": "Через 5 хвилин"
+  },
+  "lock15m": {
+    "message": "Через 15 хвилин"
+  },
+  "lock30m": {
+    "message": "Через 30 хвилин"
+  },
+  "lock60m": {
+    "message": "Через 1 годину"
+  },
+  "lockNever": {
+    "message": "Лише після закриття браузера"
+  },
+  "dangerCardTitle": {
+    "message": "Скидання сховища"
+  },
+  "dangerCardDesc": {
+    "message": "Назавжди видалить локальну базу (паролі, 2FA та Passkey) з цього браузера."
+  },
+  "wipeVaultBtn": {
+    "message": "Видалити всі дані"
+  },
+  "emptyVault": {
+    "message": "У сховищі порожньо. Додайте запис або імпортуйте дані в Налаштуваннях."
+  },
+  "emptyCurrent": {
+    "message": "Для цього домену записів немає. Відкрийте «Усі» і натисніть 🔗 на потрібному записі."
+  },
+  "emptyPasskey": {
+    "message": "Збережених Passkey ще немає. Створіть Passkey на будь-якому сайті."
+  },
+  "emptySearch": {
+    "message": "Нічого не знайдено за фільтром."
+  },
+  "untitled": {
+    "message": "Без назви"
+  },
+  "noLogin": {
+    "message": "Без логіна"
+  },
+  "secSuffix": {
+    "message": "с"
+  },
+  "errorWord": {
+    "message": "Помилка"
+  },
+  "tipLinkSite": {
+    "message": "Прив'язати {host} і підставити"
+  },
+  "tipFillPage": {
+    "message": "Підставити на поточному сайті"
+  },
+  "tipCopyUser": {
+    "message": "Копіювати логін"
+  },
+  "tipCopyPass": {
+    "message": "Копіювати пароль"
+  },
+  "tipEdit": {
+    "message": "Редагувати"
+  },
+  "tipCopyTotp": {
+    "message": "Натисніть, щоб скопіювати 2FA-код"
+  },
+  "toastLoginCopied": {
+    "message": "Логін скопійовано"
+  },
+  "toastPassCopied": {
+    "message": "Пароль скопійовано"
+  },
+  "toastTotpCopied": {
+    "message": "Код 2FA ({code}) скопійовано"
+  },
+  "toastImportSummary": {
+    "message": "{format}: додано {added}, пропущено дублів {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Додано записів: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Відкрийте розширення натисканням на іконку на потрібній сторінці"
+  },
+  "toastQrNoTotp": {
+    "message": "У QR-коді не знайдено ключ 2FA"
+  },
+  "toastQrLoaded": {
+    "message": "2FA-ключ зчитано з QR-коду"
+  },
+  "toastFilled": {
+    "message": "Дані підставлено на сторінку"
+  },
+  "toastNoFields": {
+    "message": "Поля входу або 2FA не знайдено"
+  },
+  "toastReloadPage": {
+    "message": "Оновіть сторінку (F5) і спробуйте ще раз"
+  },
+  "toastLinkedSite": {
+    "message": "Сайт {host} прив'язано до запису"
+  },
+  "toastImportErr": {
+    "message": "Помилка імпорту: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Це не зашифрований бекап SovKey"
+  },
+  "confirmRestoreBackup": {
+    "message": "Замінити поточне сховище файлом бекапу? Знадобиться майстер-пароль від бекапу."
+  },
+  "toastBackupLoaded": {
+    "message": "Бекап завантажено. Введіть майстер-пароль."
+  },
+  "toastVaultEmpty": {
+    "message": "Сховище порожнє"
+  },
+  "toastBackupDownloaded": {
+    "message": "Зашифрований бекап завантажено"
+  },
+  "toastMin8Chars": {
+    "message": "Мінімум 8 символів"
+  },
+  "toastPassMismatch": {
+    "message": "Паролі не співпадають"
+  },
+  "toastVaultCreated": {
+    "message": "Сховище створено"
+  },
+  "toastWrongPass": {
+    "message": "Невірний майстер-пароль"
+  },
+  "toastVaultOpened": {
+    "message": "Сховище відкрито!"
+  },
+  "toastBioOpened": {
+    "message": "Відкрито за відбитком"
+  },
+  "toastBioLinked": {
+    "message": "Відбиток (Windows Hello) підключено"
+  },
+  "toastBioDisabled": {
+    "message": "Вхід за відбитком вимкнено"
+  },
+  "toastLocked": {
+    "message": "Сховище заблоковано"
+  },
+  "toastDomainAdded": {
+    "message": "Додано домен {host}"
+  },
+  "toastDomainExists": {
+    "message": "Цей сайт уже є у списку"
+  },
+  "toastPassGenerated": {
+    "message": "Надійний пароль згенеровано"
+  },
+  "toastInvalidTotp": {
+    "message": "Невірний формат ключа 2FA (Base32 або otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Запис збережено"
+  },
+  "confirmDeleteItem": {
+    "message": "Видалити цей запис (включно з 2FA і Passkey)?"
+  },
+  "toastDeleted": {
+    "message": "Запис видалено"
+  },
+  "confirmDeletePasskey": {
+    "message": "Видалити Passkey для {rpId}? Без інших способів входу можна втратити доступ."
+  },
+  "toastPasteOtpUri": {
+    "message": "Вставте посилання otpauth:// або otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "Налаштування збережено"
+  },
+  "confirmWipeVault": {
+    "message": "Назавжди видалити УСІ паролі, 2FA-коди та Passkey?"
+  },
+  "toastWiped": {
+    "message": "Сховище очищено"
+  },
+  "bioErrCancelled": {
+    "message": "Вхід за відбитком скасовано або час вийшов"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox заблокував WebAuthn: оновіть Firefox 150+ і увімкніть дозволи в about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Браузер заблокував WebAuthn на сторінці розширення"
+  },
+  "bioErrNoPrf": {
+    "message": "Ключ PRF Windows Hello не підтримується в цій версії"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / сканер відбитків недоступний"
+  },
+  "bioErrDecrypt": {
+    "message": "Помилка розшифрування. Увійдіть за майстер-паролем і перепідключіть відбиток."
+  },
+  "qrErrNotFound": {
+    "message": "QR-код на зображенні не знайдено"
+  },
+  "impErrBadFile": {
+    "message": "Непідтримуваний або порожній файл"
+  },
+  "widgetPassword": {
+    "message": "Пароль"
+  },
+  "widgetLockedInfo": {
+    "message": "Сховище заблоковано. Натисніть на іконку SovKey на панелі браузера."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey заблоковано. Розблокуйте його через іконку на панелі та натисніть «Продовжити»."
+  },
+  "pkSite": {
+    "message": "Сайт"
+  },
+  "pkDomain": {
+    "message": "Домен"
+  },
+  "pkAccount": {
+    "message": "Акаунт"
+  },
+  "pkUnnamed": {
+    "message": "Без імені"
+  },
+  "pkContinueUnlocked": {
+    "message": "Я розблокував — продовжити"
+  },
+  "pkCancel": {
+    "message": "Скасувати"
+  },
+  "pkSavePrompt": {
+    "message": "Зберегти Passkey у SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Створити Passkey у SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Для цього акаунту вже є Passkey у SovKey. Можна використати Windows Hello або створити ще один ключ."
+  },
+  "pkWhereToSave": {
+    "message": "Куди зберегти ключ"
+  },
+  "pkAttachTo": {
+    "message": "Прикріпити до: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Створити новий запис"
+  },
+  "pkSaveBtn": {
+    "message": "Зберегти Passkey у SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Увійти за Passkey із SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Підтвердити вхід / дію (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Підтвердити"
+  },
+  "cmdAutofillDesc": {
+    "message": "Автозаповнення логіна або 2FA на поточній сторінці"
+  },
+  "typeLogin": {
+    "message": "Логін"
+  },
+  "typeNote": {
+    "message": "Нотатка"
+  },
+  "noteTag": {
+    "message": "НОТАТКА"
+  },
+  "tipFavorite": {
+    "message": "Закріпити в обраному"
+  },
+  "tipCopyNote": {
+    "message": "Копіювати нотатку"
+  },
+  "toastNoteCopied": {
+    "message": "Нотатку скопійовано"
+  },
+  "toastClipboardCleared": {
+    "message": "Буфер обміну очищено"
+  },
+  "toastFavAdded": {
+    "message": "Додано в обране"
+  },
+  "toastFavRemoved": {
+    "message": "Прибрано з обраного"
+  },
+  "genOptionsTitle": {
+    "message": "Налаштування генератора"
+  },
+  "genModePassword": {
+    "message": "Пароль"
+  },
+  "genModePassphrase": {
+    "message": "Фраза"
+  },
+  "genLength": {
+    "message": "Довжина"
+  },
+  "genWords": {
+    "message": "Слів"
+  },
+  "genSeparator": {
+    "message": "Роздільник"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Без 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Великі"
+  },
+  "genAddNumber": {
+    "message": "Цифра"
+  },
+  "genHistoryTitle": {
+    "message": "Останні згенеровані (сесія)"
+  },
+  "genHistoryEmpty": {
+    "message": "Історія генератора порожня"
+  },
+  "genUseBtn": {
+    "message": "Взяти"
+  },
+  "strengthWeak": {
+    "message": "Слабкий"
+  },
+  "strengthFair": {
+    "message": "Середній"
+  },
+  "strengthGood": {
+    "message": "Хороший"
+  },
+  "strengthStrong": {
+    "message": "Надійний"
+  },
+  "optPromptSave": {
+    "message": "Пропонувати зберегти або оновити пароль"
+  },
+  "hotkeyHint": {
+    "message": "Гаряча клавіша: Ctrl+Shift+L — швидке заповнення на сайті."
+  },
+  "clipboardClearLabel": {
+    "message": "Автоочищення буфера обміну"
+  },
+  "clipOff": {
+    "message": "Вимк."
+  },
+  "clip15s": {
+    "message": "Через 15 секунд"
+  },
+  "clip30s": {
+    "message": "Через 30 секунд"
+  },
+  "clip60s": {
+    "message": "Через 60 секунд"
+  },
+  "changeMasterBtn": {
+    "message": "Змінити майстер-пароль"
+  },
+  "currentPassLabel": {
+    "message": "Поточний майстер-пароль"
+  },
+  "newPassLabel": {
+    "message": "Новий майстер-пароль (від 8 символів)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Повторіть новий майстер-пароль"
+  },
+  "saveNewMasterBtn": {
+    "message": "Оновити майстер-пароль"
+  },
+  "toastMasterChanged": {
+    "message": "Майстер-пароль оновлено!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Майстер-пароль оновлено. Перепідключіть Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Невірний поточний майстер-пароль"
+  },
+  "healthCardTitle": {
+    "message": "Перевірка паролів (офлайн)"
+  },
+  "healthAllGood": {
+    "message": "Усі паролі надійні та унікальні!"
+  },
+  "healthSummary": {
+    "message": "Слабких: {weak} • Повторів: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Слабкий"
+  },
+  "healthReusedTag": {
+    "message": "Повтор ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Немає збережених паролів для перевірки."
+  },
+  "trashCardTitle": {
+    "message": "Кошик (30 днів)"
+  },
+  "trashCardDesc": {
+    "message": "Видалені записи зберігаються 30 днів перед остаточним видаленням."
+  },
+  "openTrashBtn": {
+    "message": "Відкрити кошик ({count})"
+  },
+  "trashTitle": {
+    "message": "Кошик"
+  },
+  "emptyTrashBtn": {
+    "message": "Очистити"
+  },
+  "trashEmpty": {
+    "message": "Кошик порожній."
+  },
+  "trashDaysLeft": {
+    "message": "Лишилось {days} дн."
+  },
+  "restoreBtn": {
+    "message": "Відновити"
+  },
+  "deleteForeverBtn": {
+    "message": "Видалити назавжди"
+  },
+  "toastMovedToTrash": {
+    "message": "Переміщено в кошик (30 днів)"
+  },
+  "toastRestored": {
+    "message": "Запис відновлено"
+  },
+  "confirmDeleteForever": {
+    "message": "Видалити запис назавжди? Цю дію не можна скасувати."
+  },
+  "confirmEmptyTrash": {
+    "message": "Видалити назавжди УСІ записи в кошику?"
+  },
+  "toastTrashEmptied": {
+    "message": "Кошик очищено"
+  },
+  "plainExportTitle": {
+    "message": "Відкритий експорт (перенесення)"
+  },
+  "plainExportWarn": {
+    "message": "Увага: файл CSV/JSON НЕ зашифровано! Видаліть його після перенесення."
+  },
+  "exportCsvBtn": {
+    "message": "Експорт CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Експорт JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Введіть майстер-пароль для експорту"
+  },
+  "toastPlainExported": {
+    "message": "Експортовано ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Зберегти вхід у SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Оновити пароль у SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Зберегти"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Оновити"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Як новий"
+  },
+  "saveBarDismissBtn": {
+    "message": "Не зараз"
+  },
+  "saveBarSavedMsg": {
+    "message": "Збережено у SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey заблоковано. Натисніть іконку на панелі браузера."
+  },
+  "pageToastNoMatch": {
+    "message": "Для цього сайту немає збережених записів."
+  },
+  "pageToastFilled": {
+    "message": "Заповнено через SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "Збіг URL"
+  },
+  "matchBase": {
+    "message": "Базовий домен (типово)"
+  },
+  "matchHost": {
+    "message": "Точний хост"
+  },
+  "matchOrigin": {
+    "message": "Точний хост і порт"
+  },
+  "matchNever": {
+    "message": "Не підставляти автоматично"
+  },
+  "passHistoryTitle": {
+    "message": "Історія паролів ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Попередніх паролів немає"
+  },
+  "toastOldPassCopied": {
+    "message": "Старий пароль скопійовано"
+  },
+  "toastOldPassRestored": {
+    "message": "Старий пароль підставлено"
+  },
+  "customFieldsTitle": {
+    "message": "Додаткові поля"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Додати поле"
+  },
+  "customFieldNamePh": {
+    "message": "Назва (PIN, UID...)"
+  },
+  "customFieldValPh": {
+    "message": "Значення"
+  },
+  "customFieldHiddenTip": {
+    "message": "Приховати значення"
+  },
+  "toastFieldCopied": {
+    "message": "Скопійовано: {name}"
+  },
+  "ctxFill": {
+    "message": "SovKey: Заповнити логін / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Згенерувати і вставити пароль"
+  },
+  "pageToastPassGen": {
+    "message": "Надійний пароль вставлено і скопійовано"
+  },
+  "hibpCheckBtn": {
+    "message": "Перевірити витоки (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Безпечна перевірка (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Надсилаються лише перші 5 символів SHA-1 хешу — самі паролі не залишають ваш ПК."
+  },
+  "hibpAllClean": {
+    "message": "Витоків серед ваших паролів не знайдено!"
+  },
+  "hibpFoundCount": {
+    "message": "Знайдено паролів у витоках: {count}"
+  },
+  "hibpError": {
+    "message": "Не вдалося зв'язатися з HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "Витік"
+  },
+  "aliasCardTitle": {
+    "message": "Email-аліаси (за бажанням)"
+  },
+  "aliasCardDesc": {
+    "message": "Створення одноразових пошт у 1 клік через ваш API-ключ SimpleLogin або Addy.io (шифрується в базі)."
+  },
+  "aliasProviderLabel": {
+    "message": "Сервіс"
+  },
+  "aliasOff": {
+    "message": "Вимк."
+  },
+  "aliasApiKeyLabel": {
+    "message": "API-ключ"
+  },
+  "aliasApiKeyPh": {
+    "message": "Вставте ваш API-ключ"
+  },
+  "aliasSaveBtn": {
+    "message": "Зберегти налаштування аліасів"
+  },
+  "aliasGenBtn": {
+    "message": "+ Аліас"
+  },
+  "toastAliasSaved": {
+    "message": "Налаштування аліасів збережено"
+  },
+  "toastAliasCreated": {
+    "message": "Email-аліас створено"
+  },
+  "toastAliasErr": {
+    "message": "Помилка аліасу: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Загальні"
+  },
+  "settingsTabSecurity": {
+    "message": "Безпека"
+  },
+  "settingsTabData": {
+    "message": "Дані"
+  },
+  "optWideLayout": {
+    "message": "Широке вікно у 2 колонки (як у Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Завантажувати іконки сайтів (надсилає домен у DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Дублювати"
+  },
+  "toastDuplicated": {
+    "message": "Запис продубльовано"
+  },
+  "copySuffix": {
+    "message": "(копія)"
+  },
+  "detailSelectPrompt": {
+    "message": "Оберіть запис ліворуч для перегляду"
+  },
+  "openUrlTip": {
+    "message": "Відкрити сайт"
+  },
+  "updatedLabel": {
+    "message": "Оновлено:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "Заповнити"
+  },
+  "copyBtn": {
+    "message": "Копіювати"
+  },
+  "copiedShort": {
+    "message": "Скопійовано"
+  },
+  "cmdLockDesc": {
+    "message": "Миттєво заблокувати SovKey"
+  },
+  "optLockOnSystemLock": {
+    "message": "Блокувати при блокуванні Windows / екрана (Win+L)"
+  },
+  "hotkeyHintV17": {
+    "message": "Клавіші: Ctrl+Shift+L — заповнити • Ctrl+Shift+K — заблокувати."
+  },
+  "unlockCooldownMsg": {
+    "message": "Забагато спроб. Зачекайте {sec}с..."
+  },
+  "backupReminderText": {
+    "message": "Рекомендуємо створити резервну копію — давно не робили бекап."
+  },
+  "emergencySheetBtn": {
+    "message": "Лист відновлення (PDF / друк)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Лист екстреного відновлення"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Роздрукуйте лист, заповніть вручну і зберігайте в надійному місці. SovKey не друкує ваш пароль."
+  },
+  "emergencyPrintBtn": {
+    "message": "Друк / Зберегти в PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Майстер-пароль (або особиста підказка):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Де зберігаються зашифровані бекапи (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "Адреса WebDAV і логін (якщо використовується):"
+  },
+  "emergencyFieldDate": {
+    "message": "Дата оновлення:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Як відновити базу на новому пристрої:"
+  },
+  "emergencyStep1": {
+    "message": "1. Встановіть SovKey у Brave, Chrome або Firefox (ПК чи Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Оберіть «Відновити з бекапу» або підключіть WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Розблокуйте сховище майстер-паролем, записаним вище."
+  },
+  "syncTabTitle": {
+    "message": "Синхр."
+  },
+  "syncCardTitle": {
+    "message": "Хмарна синхронізація"
+  },
+  "syncCardDesc": {
+    "message": "Синхронізує один зашифрований файл (sovkey-vault.skdb, AES-256-GCM) через безкоштовний секретний GitHub Gist або власний WebDAV-сервер."
+  },
+  "syncPresetLabel": {
+    "message": "Хмарний сервіс"
+  },
+  "syncPresetOff": {
+    "message": "Вимк."
+  },
+  "syncPresetCustom": {
+    "message": "Власна адреса WebDAV"
+  },
+  "syncUrlLabel": {
+    "message": "URL файлу WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "Логін / Email"
+  },
+  "syncPassLabel": {
+    "message": "Пароль додатку"
+  },
+  "syncAutoLabel": {
+    "message": "Автосинхронізація після змін"
+  },
+  "syncSaveBtn": {
+    "message": "Зберегти налаштування синхронізації"
+  },
+  "syncNowBtn": {
+    "message": "Синхронізувати"
+  },
+  "syncRemotePassPh": {
+    "message": "Майстер-пароль віддаленої бази (якщо інша сіль)"
+  },
+  "syncStatusNever": {
+    "message": "Ще не синхронізовано"
+  },
+  "syncStatusOk": {
+    "message": "Синхронізовано: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Синхронізація..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Введіть майстер-пароль нижче для першого об'єднання з хмарою (потрібно 1 раз)."
+  },
+  "toastSyncSaved": {
+    "message": "Налаштування синхронізації збережено"
+  },
+  "toastSyncSuccess": {
+    "message": "Синхронізовано! Додано: {added}, оновлено: {updated}."
+  },
+  "toastSyncErr": {
+    "message": "Помилка синхронізації: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Прямий обмін з телефоном (без хмар / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Передайте та об'єднайте зашифровану базу напряму по QR-коду або через файл — без хмарних серверів."
+  },
+  "p2pSendBtn": {
+    "message": "Надіслати по QR / коду"
+  },
+  "p2pReceiveBtn": {
+    "message": "Прийняти і об'єднати"
+  },
+  "mergeFileBtn": {
+    "message": "Розумне злиття з файлу (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Надсилання зашифрованої бази"
+  },
+  "p2pSendHint": {
+    "message": "Відскануйте QR-коди на телефоні (Firefox для Android) або скопіюйте зашифрований код перенесення."
+  },
+  "p2pFrameLabel": {
+    "message": "Частина {cur} із {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Пауза"
+  },
+  "p2pPlayBtn": {
+    "message": "Пуск"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Копіювати код перенесення"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Зашифрований код скопійовано"
+  },
+  "p2pReceiveTitle": {
+    "message": "Прийом та злиття бази"
+  },
+  "p2pCameraBtn": {
+    "message": "Сканувати камерою"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Зупинити камеру"
+  },
+  "p2pScanTabBtn": {
+    "message": "Сканувати з вкладки"
+  },
+  "p2pProgress": {
+    "message": "Отримано {got} із {total} частин"
+  },
+  "p2pPastePh": {
+    "message": "Або вставте код перенесення VK1:... сюди"
+  },
+  "p2pMasterPassPh": {
+    "message": "Майстер-пароль вхідної бази (якщо інша сіль)"
+  },
+  "p2pApplyBtn": {
+    "message": "Об'єднати з базою"
+  },
+  "toastMergeDone": {
+    "message": "Об'єднано! Додано: {added}, оновлено: {updated}."
+  },
+  "toastCameraErr": {
+    "message": "Камера недоступна або немає дозволу"
+  },
+  "toastInvalidTransfer": {
+    "message": "Некоректні або неповні дані перенесення"
+  },
+  "ssoProviderLabel": {
+    "message": "Спосіб входу"
+  },
+  "ssoNone": {
+    "message": "Пароль / Звичайний"
+  },
+  "ssoWallet": {
+    "message": "Web3-гаманець"
+  },
+  "ssoSignInWith": {
+    "message": "Вхід через {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Вхід через {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Скористайтеся кнопкою {provider} на сторінці"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Запам'ятати вхід через {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Показати кнопку"
+  },
+  "healthSharedWith": {
+    "message": "Збігається з: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Теги (через кому)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Крипта, Пошта, Банки..."
+  },
+  "emptyTagFilter": {
+    "message": "Немає записів із цим тегом."
+  },
+  "optHideTotp": {
+    "message": "Приховувати 2FA-коди крапками до натискання (приватність)"
+  },
+  "tipRevealTotp": {
+    "message": "Натисніть, щоб показати 2FA-код"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Натисніть, щоб показати"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA-код скопійовано (приховано)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Безкоштовно і надійно)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID (необов'язково — створиться сам)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Залиште порожнім для автопошуку або створення Gist"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub Token (лише право gist)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Створити токен на GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "Безкоштовно та з шифруванням AES-256-GCM. Створіть класичний токен лише з прапорцем «gist» і вставте нижче."
+  },
+  "optCompactCards": {
+    "message": "Компактні картки списку"
+  },
+  "shortcutsCardTitle": {
+    "message": "Гарячі клавіші"
+  },
+  "shortcutsCardDesc": {
+    "message": "Працюють у будь-якій розкладці клавіатури у списку та перегляді."
+  },
+  "kbdSearchDesc": {
+    "message": "Фокус у пошук"
+  },
+  "kbdNavDesc": {
+    "message": "Вибір запису"
+  },
+  "kbdOpenDesc": {
+    "message": "Відкрити або автозаповнити"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Копіювати логін"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Копіювати пароль"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Копіювати 2FA-код"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Новий запис"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Автозаповнити сайт (глобально)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Заблокувати базу (глобально)"
+  },
+  "setupGistBtn": {
+    "message": "Увійти через GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Підключення до GitHub Gist"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub токен (ghp_...) або код прив'язки SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "Завантажити та увійти"
+  },
+  "setupGistCancelBtn": {
+    "message": "Назад"
+  },
+  "setupGistLoading": {
+    "message": "Завантажуємо зашифровану базу з GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Прив'язати 2-й пристрій (QR / код)"
+  },
+  "pairDeviceTitle": {
+    "message": "Прив'язка 2-го пристрою (GitHub Gist)"
+  },
+  "pairDeviceHint": {
+    "message": "Відскануйте QR або скопіюйте код на телефон чи другий браузер. Містить лише gist-токен (без майстер-пароля)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Копіювати код прив'язки"
+  },
+  "pairCloseBtn": {
+    "message": "Закрити"
+  },
+  "toastPairCodeCopied": {
+    "message": "Код прив'язки скопійовано (зберігайте в таємниці!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Код прив'язки застосовано! Введіть майстер-пароль або синхронізуйте."
+  },
+  "toastSaltAligned": {
+    "message": "Ключі синхронізації узгоджено — повторних запитів пароля не буде!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Ключі синхронізації узгоджено! Прив'яжіть відбиток заново у «Безпека»."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Здоров'я паролів"
+  },
+  "sortBtnTitle": {
+    "message": "Порядок сортування"
+  },
+  "sortRecent": {
+    "message": "Недавні"
+  },
+  "sortName": {
+    "message": "А–Я"
+  },
+  "sortUpdated": {
+    "message": "Оновлені"
+  },
+  "optFavoritesStrip": {
+    "message": "Смужка обраного під пошуком"
+  },
+  "kdfLabel": {
+    "message": "Шифрування (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Оновити шифрування до Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Перешифровує базу алгоритмом Argon2id (64 МБ, 3 ітерації) для посиленого захисту від підбору."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Оновити зараз"
+  },
+  "toastKdfUpgraded": {
+    "message": "Базу оновлено до Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Базу оновлено до Argon2id (v2)! Прив'яжіть відбиток заново."
+  },
+  "tabCards": {
+    "message": "Картки"
+  },
+  "typeCard": {
+    "message": "Картка"
+  },
+  "cardTag": {
+    "message": "КАРТКА"
+  },
+  "otpTypeLabel": {
+    "message": "Тип 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "Лічильник"
+  },
+  "hotpNextBtn": {
+    "message": "Наступний ↻"
+  },
+  "toastHotpNext": {
+    "message": "Лічильник HOTP оновлено (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Власник картки"
+  },
+  "cardNumberLabel": {
+    "message": "Номер картки"
+  },
+  "cardExpiryLabel": {
+    "message": "Термін дії"
+  },
+  "cardExpMonthLabel": {
+    "message": "Місяць (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Рік (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (необов'язково)"
+  },
+  "fillCardBtn": {
+    "message": "Вставити картку на сайт"
+  },
+  "toastCardFilled": {
+    "message": "Дані картки підставлено на сторінку"
+  },
+  "toastNoCardFields": {
+    "message": "Поля банківської картки на сторінці не знайдено"
+  },
+  "toastCardNumCopied": {
+    "message": "Номер картки скопійовано"
+  },
+  "toastCardHolderCopied": {
+    "message": "Ім'я власника скопійовано"
+  },
+  "toastCardExpCopied": {
+    "message": "Термін дії скопійовано"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV скопійовано"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN скопійовано"
+  },
+  "attachmentsTitle": {
+    "message": "Зашифровані файли (до 1 МБ)"
+  },
+  "attachFileBtn": {
+    "message": "+ Прикріпити файл"
+  },
+  "attachmentSingleLabel": {
+    "message": "Файл"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Завантажити розшифрований файл"
+  },
+  "storageCardTitle": {
+    "message": "Сховище вкладень"
+  },
+  "storageUsageSummary": {
+    "message": "Файлів: {count} · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Прикріплено: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Файл розшифровано та завантажено"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Файл перевищує ліміт 1 МБ"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Перевищено загальний ліміт вкладень (5 МБ)"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Вкладення ({count}) виключено з QR — передайте через Gist/бекап"
+  },
+  "tabIdentity": {
+    "message": "Особа"
+  },
+  "typeIdentity": {
+    "message": "Особа"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "ПІБ"
+  },
+  "idEmailLabel": {
+    "message": "Email"
+  },
+  "idPhoneLabel": {
+    "message": "Телефон"
+  },
+  "idCompanyLabel": {
+    "message": "Організація"
+  },
+  "idAddressLabel": {
+    "message": "Адреса (вулиця, будинок)"
+  },
+  "idCityLabel": {
+    "message": "Місто"
+  },
+  "idPostalLabel": {
+    "message": "Поштовий індекс"
+  },
+  "idCountryLabel": {
+    "message": "Країна"
+  },
+  "idNumberLabel": {
+    "message": "Паспорт / Номер документа"
+  },
+  "fillIdentityBtn": {
+    "message": "Вставити дані на сайт"
+  },
+  "toastIdentityFilled": {
+    "message": "Особисті дані підставлено на сторінку"
+  },
+  "toastNoIdentityFields": {
+    "message": "Поля імені або адреси на сторінці не знайдено"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} скопійовано"
+  },
+  "verifyBackupBtn": {
+    "message": "Перевірити бекап"
+  },
+  "verifyBackupTitle": {
+    "message": "Перевірка бекапу (без зміни бази)"
+  },
+  "verifyBackupDesc": {
+    "message": "Перевіряє розшифровку файлу .skdb / .vkdb у пам'яті, не змінюючи поточну базу."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Перевірити файл"
+  },
+  "verifyBackupOk": {
+    "message": "Бекап справний · {kdf} · Записів: {total} (логіни: {logins}, картки: {cards}, особа: {identities}, нотатки: {notes}) · Файлів: {attachments}"
+  },
+  "verifyBackupBadPass": {
+    "message": "Неправильний майстер-пароль для цього бекапу"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Файл не є коректним бекапом SovKey (.skdb / .vkdb)"
+  }
+}

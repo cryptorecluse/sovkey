@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_search_short">Search</string>
+    <string name="shortcut_search_long">Search SovKey</string>
+    <string name="shortcut_totp_short">2FA Codes</string>
+    <string name="shortcut_totp_long">Open 2FA Codes</string>
+    <string name="shortcut_gen_short">Generator</string>
+    <string name="shortcut_gen_long">Password Generator</string>
+    <string name="shortcut_qr_short">QR Scanner</string>
+    <string name="shortcut_qr_long">Smart QR Scanner</string>
+</resources>

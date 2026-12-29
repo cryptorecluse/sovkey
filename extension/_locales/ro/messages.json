@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Parole, 2FA și Passkey"
+  },
+  "extDescription": {
+    "message": "Manager local criptat de parole, 2FA (TOTP) și Passkey (WebAuthn) cu completare automată, scanner QR și Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Creează seiful"
+  },
+  "setupSubtitle": {
+    "message": "Parola principală criptează seiful local (AES-256-GCM). Nu poate fi recuperată dacă este pierdută."
+  },
+  "masterPassLabel": {
+    "message": "Parola principală (min. 8 caractere)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Creează o parolă puternică"
+  },
+  "confirmPassLabel": {
+    "message": "Repetă parola principală"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Repetă parola"
+  },
+  "createAndOpen": {
+    "message": "Creează și deschide"
+  },
+  "orDivider": {
+    "message": "sau"
+  },
+  "restoreFromBackup": {
+    "message": "Restaurează din backup (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey este blocat"
+  },
+  "unlockSubtitle": {
+    "message": "Introdu parola principală sau folosește amprenta."
+  },
+  "masterPassShort": {
+    "message": "Parola principală"
+  },
+  "enterMasterPass": {
+    "message": "Introdu parola principală"
+  },
+  "unlockBtn": {
+    "message": "Deblochează"
+  },
+  "unlockBioBtn": {
+    "message": "Autentificare cu amprentă (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Deschide într-o filă nouă"
+  },
+  "settingsTitle": {
+    "message": "Setări, amprentă, import și backup"
+  },
+  "lockTitle": {
+    "message": "Blochează seiful"
+  },
+  "addBtn": {
+    "message": "+ Adaugă"
+  },
+  "searchPlaceholder": {
+    "message": "Caută după site, nume sau utilizator..."
+  },
+  "tabAll": {
+    "message": "Toate"
+  },
+  "tabSite": {
+    "message": "Site"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Înapoi"
+  },
+  "newItemTitle": {
+    "message": "Intrare nouă"
+  },
+  "editItemTitle": {
+    "message": "Editează intrarea"
+  },
+  "deleteBtn": {
+    "message": "Șterge"
+  },
+  "fieldName": {
+    "message": "Nume"
+  },
+  "fieldNamePlaceholder": {
+    "message": "ex. Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Domenii / URL-uri (unul pe linie)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Site curent"
+  },
+  "fieldUsername": {
+    "message": "Utilizator / Email"
+  },
+  "fieldPassword": {
+    "message": "Parolă"
+  },
+  "showBtn": {
+    "message": "Arată"
+  },
+  "hideBtn": {
+    "message": "Ascunde"
+  },
+  "generateBtn": {
+    "message": "Generează"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Parola contului"
+  },
+  "fieldTotp": {
+    "message": "Cheie secretă 2FA (Base32 sau QR)"
+  },
+  "scanScreenBtn": {
+    "message": "De pe ecran"
+  },
+  "scanImageBtn": {
+    "message": "Din imagine"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Cheie, otpauth:// sau lipește QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "Previzualizare 2FA:"
+  },
+  "attachedPasskeys": {
+    "message": "Passkey-uri asociate"
+  },
+  "fieldNotes": {
+    "message": "Note"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Coduri de rezervă sau comentariu"
+  },
+  "saveItemBtn": {
+    "message": "Salvează intrarea"
+  },
+  "settingsHeader": {
+    "message": "Setări și import"
+  },
+  "popupFileNotice": {
+    "message": "Pentru a alege fișiere sau a configura Windows Hello în Firefox, deschide pagina într-o filă. Poți lipi capturi QR aici cu Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Deschide într-o filă nouă"
+  },
+  "appearanceCardTitle": {
+    "message": "Aspect și limbă"
+  },
+  "themeLabel": {
+    "message": "Temă"
+  },
+  "themeAuto": {
+    "message": "Sistem (Auto)"
+  },
+  "themeDark": {
+    "message": "Întunecată"
+  },
+  "themeLight": {
+    "message": "Luminoasă"
+  },
+  "languageLabel": {
+    "message": "Limbă"
+  },
+  "languageAuto": {
+    "message": "Auto (Browser)"
+  },
+  "bioCardTitle": {
+    "message": "Amprentă (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Se verifică suportul Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "Autentificarea cu amprentă este activă. Parola principală rămâne necesară pentru backup."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello este disponibil. Asociază amprenta pentru deblocare fără parolă."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello nu este disponibil în acest browser. Folosește parola principală."
+  },
+  "bioEnableBtn": {
+    "message": "Activează amprenta"
+  },
+  "bioRelinkBtn": {
+    "message": "Reasociază"
+  },
+  "bioUnavailableBtn": {
+    "message": "Indisponibil"
+  },
+  "bioDisableBtn": {
+    "message": "Dezactivează"
+  },
+  "autofillCardTitle": {
+    "message": "Completare automată și Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Completează automat utilizatorul și parola"
+  },
+  "optAutofillTotp": {
+    "message": "Completează auto codul 2FA (dezactivat pentru burse — folosește butonul 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "Arată butonul SovKey în câmpuri"
+  },
+  "optEquivDomains": {
+    "message": "Recunoaște oglinzile oficiale și domeniile regionale"
+  },
+  "optEnablePasskeys": {
+    "message": "Salvează și folosește Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "La crearea unui Passkey, SovKey va propune atașarea la o intrare sau folosirea Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Import 2FA prin QR și Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Suportă QR otpauth:// și export Google Authenticator (otpauth-migration://). Apasă Ctrl+V pentru a lipi un QR."
+  },
+  "qrFromTabBtn": {
+    "message": "QR din filă"
+  },
+  "qrFromImgBtn": {
+    "message": "QR din imagine"
+  },
+  "qrUriPlaceholder": {
+    "message": "Sau lipește otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Importă linkuri 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "Import din fișier"
+  },
+  "importFileCardDesc": {
+    "message": "CSV din Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// și otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Alege fișier (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Backup criptat (între browsere)"
+  },
+  "backupCardDesc": {
+    "message": "Salvează parole, 2FA și Passkey într-un fișier criptat pentru Brave și Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Descarcă backup"
+  },
+  "restoreBackupBtn": {
+    "message": "Restaurează"
+  },
+  "securityCardTitle": {
+    "message": "Securitate"
+  },
+  "autoLockLabel": {
+    "message": "Blocare automată"
+  },
+  "lock5m": {
+    "message": "După 5 minute"
+  },
+  "lock15m": {
+    "message": "După 15 minute"
+  },
+  "lock30m": {
+    "message": "După 30 de minute"
+  },
+  "lock60m": {
+    "message": "După 1 oră"
+  },
+  "lockNever": {
+    "message": "Doar la închiderea browserului"
+  },
+  "dangerCardTitle": {
+    "message": "Resetează seiful"
+  },
+  "dangerCardDesc": {
+    "message": "Șterge permanent toate datele locale (parole, 2FA și Passkey) din acest browser."
+  },
+  "wipeVaultBtn": {
+    "message": "Șterge toate datele"
+  },
+  "emptyVault": {
+    "message": "Seiful este gol. Adaugă o intrare sau importă date în Setări."
+  },
+  "emptyCurrent": {
+    "message": "Nicio intrare pentru acest domeniu. Deschide «Toate» și apasă 🔗 pentru a asocia site-ul."
+  },
+  "emptyPasskey": {
+    "message": "Niciun Passkey salvat încă. Creează un Passkey pe orice site."
+  },
+  "emptySearch": {
+    "message": "Nimic nu corespunde filtrului."
+  },
+  "untitled": {
+    "message": "Fără titlu"
+  },
+  "noLogin": {
+    "message": "Fără utilizator"
+  },
+  "secSuffix": {
+    "message": "s"
+  },
+  "errorWord": {
+    "message": "Eroare"
+  },
+  "tipLinkSite": {
+    "message": "Asociază {host} și completează"
+  },
+  "tipFillPage": {
+    "message": "Completează pe site-ul curent"
+  },
+  "tipCopyUser": {
+    "message": "Copiază utilizatorul"
+  },
+  "tipCopyPass": {
+    "message": "Copiază parola"
+  },
+  "tipEdit": {
+    "message": "Editează"
+  },
+  "tipCopyTotp": {
+    "message": "Click pentru a copia codul 2FA"
+  },
+  "toastLoginCopied": {
+    "message": "Utilizator copiat"
+  },
+  "toastPassCopied": {
+    "message": "Parolă copiată"
+  },
+  "toastTotpCopied": {
+    "message": "Cod 2FA ({code}) copiat"
+  },
+  "toastImportSummary": {
+    "message": "{format}: adăugate {added}, duplicate omise {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Intrări adăugate: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Deschide SovKey făcând click pe iconiță pe pagina dorită"
+  },
+  "toastQrNoTotp": {
+    "message": "Nicio cheie 2FA găsită în codul QR"
+  },
+  "toastQrLoaded": {
+    "message": "Cheie 2FA citită din codul QR"
+  },
+  "toastFilled": {
+    "message": "Date completate pe pagină"
+  },
+  "toastNoFields": {
+    "message": "Nu s-au găsit câmpuri de autentificare sau 2FA"
+  },
+  "toastReloadPage": {
+    "message": "Reîncarcă pagina (F5) și încearcă din nou"
+  },
+  "toastLinkedSite": {
+    "message": "{host} a fost asociat intrării"
+  },
+  "toastImportErr": {
+    "message": "Eroare import: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Nu este un backup SovKey valid"
+  },
+  "confirmRestoreBackup": {
+    "message": "Înlocuiești seiful curent cu acest backup? Va fi necesară parola principală a backupului."
+  },
+  "toastBackupLoaded": {
+    "message": "Backup încărcat. Introdu parola principală."
+  },
+  "toastVaultEmpty": {
+    "message": "Seiful este gol"
+  },
+  "toastBackupDownloaded": {
+    "message": "Backup criptat descărcat"
+  },
+  "toastMin8Chars": {
+    "message": "Minim 8 caractere"
+  },
+  "toastPassMismatch": {
+    "message": "Parolele nu coincid"
+  },
+  "toastVaultCreated": {
+    "message": "Seif creat"
+  },
+  "toastWrongPass": {
+    "message": "Parolă principală incorectă"
+  },
+  "toastVaultOpened": {
+    "message": "Seif deblocat!"
+  },
+  "toastBioOpened": {
+    "message": "Deblocat cu amprentă"
+  },
+  "toastBioLinked": {
+    "message": "Amprenta (Windows Hello) activată"
+  },
+  "toastBioDisabled": {
+    "message": "Amprenta dezactivată"
+  },
+  "toastLocked": {
+    "message": "Seif blocat"
+  },
+  "toastDomainAdded": {
+    "message": "Domeniul {host} adăugat"
+  },
+  "toastDomainExists": {
+    "message": "Acest site este deja în listă"
+  },
+  "toastPassGenerated": {
+    "message": "Parolă puternică generată"
+  },
+  "toastInvalidTotp": {
+    "message": "Format cheie 2FA invalid (Base32 sau otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Intrare salvată"
+  },
+  "confirmDeleteItem": {
+    "message": "Ștergi această intrare (inclusiv 2FA și Passkey)?"
+  },
+  "toastDeleted": {
+    "message": "Intrare ștearsă"
+  },
+  "confirmDeletePasskey": {
+    "message": "Ștergi Passkey pentru {rpId}? Poți pierde accesul fără altă metodă."
+  },
+  "toastPasteOtpUri": {
+    "message": "Lipește un link otpauth:// sau otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "Setare salvată"
+  },
+  "confirmWipeVault": {
+    "message": "Ștergi definitiv TOATE parolele, codurile 2FA și Passkey?"
+  },
+  "toastWiped": {
+    "message": "Seif golit"
+  },
+  "bioErrCancelled": {
+    "message": "Autentificarea cu amprentă a fost anulată sau a expirat"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox a blocat WebAuthn: actualizează Firefox 150+ și activează permisiunile în about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Browserul a blocat WebAuthn pe pagina extensiei"
+  },
+  "bioErrNoPrf": {
+    "message": "Cheia PRF Windows Hello nu este suportată în această versiune"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / senzorul de amprentă indisponibil"
+  },
+  "bioErrDecrypt": {
+    "message": "Decriptare eșuată. Autentifică-te cu parola principală și reasociază amprenta."
+  },
+  "qrErrNotFound": {
+    "message": "Nu s-a găsit niciun cod QR în imagine"
+  },
+  "impErrBadFile": {
+    "message": "Fișier gol sau nesuportat"
+  },
+  "widgetPassword": {
+    "message": "Parolă"
+  },
+  "widgetLockedInfo": {
+    "message": "Seif blocat. Fă click pe iconița SovKey din bara browserului."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey este blocat. Deblochează-l din bara de instrumente și apasă Continuă."
+  },
+  "pkSite": {
+    "message": "Site"
+  },
+  "pkDomain": {
+    "message": "Domeniu"
+  },
+  "pkAccount": {
+    "message": "Cont"
+  },
+  "pkUnnamed": {
+    "message": "Fără nume"
+  },
+  "pkContinueUnlocked": {
+    "message": "Deblocat — Continuă"
+  },
+  "pkCancel": {
+    "message": "Anulează"
+  },
+  "pkSavePrompt": {
+    "message": "Salvezi Passkey în SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Creezi Passkey în SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Există deja un Passkey pentru acest cont în SovKey. Poți folosi Windows Hello sau crea o altă cheie."
+  },
+  "pkWhereToSave": {
+    "message": "Unde să salvezi cheia"
+  },
+  "pkAttachTo": {
+    "message": "Atașează la: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Creează intrare nouă"
+  },
+  "pkSaveBtn": {
+    "message": "Salvează Passkey în SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Te conectezi cu Passkey din SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Confirmă autentificarea / acțiunea (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Confirmă"
+  },
+  "cmdAutofillDesc": {
+    "message": "Completează autentificarea sau 2FA pe pagina curentă"
+  },
+  "typeLogin": {
+    "message": "Autentificare"
+  },
+  "typeNote": {
+    "message": "Notă securizată"
+  },
+  "noteTag": {
+    "message": "NOTĂ"
+  },
+  "tipFavorite": {
+    "message": "Fixează la favorite"
+  },
+  "tipCopyNote": {
+    "message": "Copiază nota"
+  },
+  "toastNoteCopied": {
+    "message": "Notă copiată"
+  },
+  "toastClipboardCleared": {
+    "message": "Clipboard golit"
+  },
+  "toastFavAdded": {
+    "message": "Adăugat la favorite"
+  },
+  "toastFavRemoved": {
+    "message": "Eliminat din favorite"
+  },
+  "genOptionsTitle": {
+    "message": "Opțiuni generator"
+  },
+  "genModePassword": {
+    "message": "Parolă"
+  },
+  "genModePassphrase": {
+    "message": "Frază"
+  },
+  "genLength": {
+    "message": "Lungime"
+  },
+  "genWords": {
+    "message": "Cuvinte"
+  },
+  "genSeparator": {
+    "message": "Separator"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Fără 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Majusc."
+  },
+  "genAddNumber": {
+    "message": "Cifră"
+  },
+  "genHistoryTitle": {
+    "message": "Generate recent (sesiune)"
+  },
+  "genHistoryEmpty": {
+    "message": "Niciun istoric încă"
+  },
+  "genUseBtn": {
+    "message": "Folosește"
+  },
+  "strengthWeak": {
+    "message": "Slabă"
+  },
+  "strengthFair": {
+    "message": "Medie"
+  },
+  "strengthGood": {
+    "message": "Bună"
+  },
+  "strengthStrong": {
+    "message": "Puternică"
+  },
+  "optPromptSave": {
+    "message": "Propune salvarea sau actualizarea parolelor noi"
+  },
+  "hotkeyHint": {
+    "message": "Scurtătură: Ctrl+Shift+L completează datele pe pagină."
+  },
+  "clipboardClearLabel": {
+    "message": "Golire automată clipboard"
+  },
+  "clipOff": {
+    "message": "Oprit"
+  },
+  "clip15s": {
+    "message": "După 15 secunde"
+  },
+  "clip30s": {
+    "message": "După 30 de secunde"
+  },
+  "clip60s": {
+    "message": "După 60 de secunde"
+  },
+  "changeMasterBtn": {
+    "message": "Schimbă parola principală"
+  },
+  "currentPassLabel": {
+    "message": "Parola principală curentă"
+  },
+  "newPassLabel": {
+    "message": "Parolă principală nouă (min. 8 caractere)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Repetă parola principală nouă"
+  },
+  "saveNewMasterBtn": {
+    "message": "Actualizează parola principală"
+  },
+  "toastMasterChanged": {
+    "message": "Parola principală actualizată!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Parolă schimbată. Reasociază Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Parola principală curentă este incorectă"
+  },
+  "healthCardTitle": {
+    "message": "Stare parole (Offline)"
+  },
+  "healthAllGood": {
+    "message": "Toate parolele sunt puternice și unice!"
+  },
+  "healthSummary": {
+    "message": "Slabe: {weak} • Reutilizate: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Slabă"
+  },
+  "healthReusedTag": {
+    "message": "Repetată ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Nu există parole salvate de verificat."
+  },
+  "trashCardTitle": {
+    "message": "Coș de gunoi (30 zile)"
+  },
+  "trashCardDesc": {
+    "message": "Intrările șterse se păstrează 30 de zile înainte de ștergerea definitivă."
+  },
+  "openTrashBtn": {
+    "message": "Deschide coșul ({count})"
+  },
+  "trashTitle": {
+    "message": "Coș de gunoi"
+  },
+  "emptyTrashBtn": {
+    "message": "Golește"
+  },
+  "trashEmpty": {
+    "message": "Coșul de gunoi este gol."
+  },
+  "trashDaysLeft": {
+    "message": "{days}z rămase"
+  },
+  "restoreBtn": {
+    "message": "Restaurează"
+  },
+  "deleteForeverBtn": {
+    "message": "Șterge definitiv"
+  },
+  "toastMovedToTrash": {
+    "message": "Mutat în coș (30 zile)"
+  },
+  "toastRestored": {
+    "message": "Intrare restaurată"
+  },
+  "confirmDeleteForever": {
+    "message": "Ștergi definitiv această intrare? Acțiune ireversibilă."
+  },
+  "confirmEmptyTrash": {
+    "message": "Ștergi definitiv TOATE intrările din coș?"
+  },
+  "toastTrashEmptied": {
+    "message": "Coș golit"
+  },
+  "plainExportTitle": {
+    "message": "Export necriptat (Migrare)"
+  },
+  "plainExportWarn": {
+    "message": "Atenție: CSV/JSON NU este criptat! Șterge fișierul după import."
+  },
+  "exportCsvBtn": {
+    "message": "Export CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Export JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Confirmă parola principală"
+  },
+  "toastPlainExported": {
+    "message": "Exportat ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Salvezi autentificarea în SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Actualizezi parola în SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Salvează"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Actualizează"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Ca nouă"
+  },
+  "saveBarDismissBtn": {
+    "message": "Nu acum"
+  },
+  "saveBarSavedMsg": {
+    "message": "Salvat în SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey este blocat. Apasă iconița din bară."
+  },
+  "pageToastNoMatch": {
+    "message": "Nu există intrări salvate pentru acest site."
+  },
+  "pageToastFilled": {
+    "message": "Completat de SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "Potrivire URL"
+  },
+  "matchBase": {
+    "message": "Domeniu de bază (implicit)"
+  },
+  "matchHost": {
+    "message": "Gazdă exactă"
+  },
+  "matchOrigin": {
+    "message": "Gazdă exactă + port"
+  },
+  "matchNever": {
+    "message": "Nu completa automat"
+  },
+  "passHistoryTitle": {
+    "message": "Istoric parole ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Fără parole anterioare"
+  },
+  "toastOldPassCopied": {
+    "message": "Parola anterioară copiată"
+  },
+  "toastOldPassRestored": {
+    "message": "Parola anterioară restaurată"
+  },
+  "customFieldsTitle": {
+    "message": "Câmpuri personalizate"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Adaugă câmp"
+  },
+  "customFieldNamePh": {
+    "message": "Nume (ex. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Valoare"
+  },
+  "customFieldHiddenTip": {
+    "message": "Ascunde valoarea"
+  },
+  "toastFieldCopied": {
+    "message": "{name} copiat"
+  },
+  "ctxFill": {
+    "message": "SovKey: Completează login / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Generează și inserează parolă"
+  },
+  "pageToastPassGen": {
+    "message": "Parolă puternică inserată și copiată"
+  },
+  "hibpCheckBtn": {
+    "message": "Verifică breșe de date (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Verificare sigură (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Se trimit doar primele 5 caractere ale hash-ului SHA-1 — parolele nu părăsesc dispozitivul."
+  },
+  "hibpAllClean": {
+    "message": "Nu s-au găsit parole compromise!"
+  },
+  "hibpFoundCount": {
+    "message": "Parole compromise găsite: {count}"
+  },
+  "hibpError": {
+    "message": "Nu s-a putut contacta HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "Compromisă"
+  },
+  "aliasCardTitle": {
+    "message": "Aliasuri email (Opțional)"
+  },
+  "aliasCardDesc": {
+    "message": "Generează emailuri mascate cu 1 click folosind cheia ta API SimpleLogin sau Addy.io (criptată în seif)."
+  },
+  "aliasProviderLabel": {
+    "message": "Furnizor"
+  },
+  "aliasOff": {
+    "message": "Oprit"
+  },
+  "aliasApiKeyLabel": {
+    "message": "Cheie API"
+  },
+  "aliasApiKeyPh": {
+    "message": "Lipește cheia API"
+  },
+  "aliasSaveBtn": {
+    "message": "Salvează setările alias"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Setările alias au fost salvate"
+  },
+  "toastAliasCreated": {
+    "message": "Alias email generat"
+  },
+  "toastAliasErr": {
+    "message": "Eroare alias: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "General"
+  },
+  "settingsTabSecurity": {
+    "message": "Securitate"
+  },
+  "settingsTabData": {
+    "message": "Date"
+  },
+  "optWideLayout": {
+    "message": "Fereastră lată pe 2 coloane (ca Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Încarcă iconițele site-urilor (trimite domeniul la DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Duplică"
+  },
+  "toastDuplicated": {
+    "message": "Intrare duplicată"
+  },
+  "copySuffix": {
+    "message": "(Copie)"
+  },
+  "detailSelectPrompt": {
+    "message": "Selectează o intrare pentru detalii"
+  },
+  "openUrlTip": {
+    "message": "Deschide site-ul"
+  },
+  "updatedLabel": {
+    "message": "Actualizat:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "Completează"
+  },
+  "copyBtn": {
+    "message": "Copiază"
+  },
+  "copiedShort": {
+    "message": "Copiat"
+  },
+  "cmdLockDesc": {
+    "message": "Blochează SovKey imediat"
+  },
+  "optLockOnSystemLock": {
+    "message": "Blochează seiful la blocarea Windows / dispozitivului"
+  },
+  "hotkeyHintV17": {
+    "message": "Scurtături: Ctrl+Shift+L completează • Ctrl+Shift+K blochează."
+  },
+  "unlockCooldownMsg": {
+    "message": "Prea multe încercări. Așteaptă {sec}s..."
+  },
+  "backupReminderText": {
+    "message": "Backup recomandat: nu ai salvat recent un backup criptat."
+  },
+  "emergencySheetBtn": {
+    "message": "Fișă de recuperare (Print/PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Fișă de Recuperare de Urgență"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Tipărește fișa, completeaz-o de mână și păstreaz-o într-un loc sigur."
+  },
+  "emergencyPrintBtn": {
+    "message": "Tipărește / Salvează PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Parola principală (sau indiciu):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Unde sunt salvate backup-urile (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "URL WebDAV și utilizator (dacă folosești):"
+  },
+  "emergencyFieldDate": {
+    "message": "Data:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Cum restaurezi pe un dispozitiv nou:"
+  },
+  "emergencyStep1": {
+    "message": "1. Instalează SovKey în Brave, Chrome sau Firefox (PC/Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Alege 'Restaurează din backup' sau conectează WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Deblochează cu parola principală de mai sus."
+  },
+  "syncTabTitle": {
+    "message": "Sincr."
+  },
+  "syncCardTitle": {
+    "message": "Sincronizare cloud"
+  },
+  "syncCardDesc": {
+    "message": "Sincronizează un fișier criptat AES-256-GCM (sovkey-vault.skdb) prin GitHub Gist secret gratuit sau propriul server WebDAV."
+  },
+  "syncPresetLabel": {
+    "message": "Serviciu"
+  },
+  "syncPresetOff": {
+    "message": "Oprit"
+  },
+  "syncPresetCustom": {
+    "message": "URL WebDAV personalizat"
+  },
+  "syncUrlLabel": {
+    "message": "URL fișier WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "Utilizator"
+  },
+  "syncPassLabel": {
+    "message": "Parolă aplicație"
+  },
+  "syncAutoLabel": {
+    "message": "Sincronizare automată după modificări"
+  },
+  "syncSaveBtn": {
+    "message": "Salvează setările de sincronizare"
+  },
+  "syncNowBtn": {
+    "message": "Sincronizează acum"
+  },
+  "syncRemotePassPh": {
+    "message": "Parolă principală la distanță (dacă diferă salt)"
+  },
+  "syncStatusNever": {
+    "message": "Nesincronizat încă"
+  },
+  "syncStatusOk": {
+    "message": "Ultima sincr.: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Se sincronizează..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Introdu parola principală pentru prima îmbinare cu cloud-ul (o singură dată)."
+  },
+  "toastSyncSaved": {
+    "message": "Setările de sincronizare salvate"
+  },
+  "toastSyncSuccess": {
+    "message": "Sincronizat! +{added} noi, {updated} actualizate."
+  },
+  "toastSyncErr": {
+    "message": "Eroare sincronizare: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Transfer direct (Fără cloud / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Transferă și îmbină seiful criptat prin QR sau fișier local — fără servere cloud."
+  },
+  "p2pSendBtn": {
+    "message": "Trimite prin QR / Cod"
+  },
+  "p2pReceiveBtn": {
+    "message": "Primește și îmbină"
+  },
+  "mergeFileBtn": {
+    "message": "Îmbinare inteligentă din fișier (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Trimite seiful criptat"
+  },
+  "p2pSendHint": {
+    "message": "Scanează codurile QR pe telefon (Firefox Android) sau copiază codul."
+  },
+  "p2pFrameLabel": {
+    "message": "Partea {cur} din {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Pauză"
+  },
+  "p2pPlayBtn": {
+    "message": "Redă"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Copiază codul de transfer"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Codul criptat a fost copiat"
+  },
+  "p2pReceiveTitle": {
+    "message": "Primește și îmbină seiful"
+  },
+  "p2pCameraBtn": {
+    "message": "Scanează cu camera"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Oprește camera"
+  },
+  "p2pScanTabBtn": {
+    "message": "Scanează din filă"
+  },
+  "p2pProgress": {
+    "message": "Primite {got} din {total} părți"
+  },
+  "p2pPastePh": {
+    "message": "Sau lipește codul VK1:... aici"
+  },
+  "p2pMasterPassPh": {
+    "message": "Parola principală primită (dacă diferă salt)"
+  },
+  "p2pApplyBtn": {
+    "message": "Îmbină în seif"
+  },
+  "toastMergeDone": {
+    "message": "Îmbinat! +{added} noi, {updated} actualizate."
+  },
+  "toastCameraErr": {
+    "message": "Camera indisponibilă sau permis refuzat"
+  },
+  "toastInvalidTransfer": {
+    "message": "Date de transfer invalide sau incomplete"
+  },
+  "ssoProviderLabel": {
+    "message": "Metodă de conectare"
+  },
+  "ssoNone": {
+    "message": "Parolă / Standard"
+  },
+  "ssoWallet": {
+    "message": "Portofel Web3"
+  },
+  "ssoSignInWith": {
+    "message": "Conectare cu {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Conectare cu {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Folosește butonul {provider} de pe pagină"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Reții conectarea cu {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Arată butonul"
+  },
+  "healthSharedWith": {
+    "message": "Aceeași parolă ca: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Etichete (separate prin virgulă)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Cripto, Email, Bănci..."
+  },
+  "emptyTagFilter": {
+    "message": "Nicio intrare cu această etichetă."
+  },
+  "optHideTotp": {
+    "message": "Ascunde codurile 2FA cu puncte până la clic"
+  },
+  "tipRevealTotp": {
+    "message": "Clic pentru a afișa codul 2FA"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Clic pentru afișare"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "Cod 2FA copiat (ascuns)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Gratuit și recomandat)"
+  },
+  "syncGistIdLabel": {
+    "message": "ID Gist (opțional — creat automat)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Lasă gol pentru găsire sau creare automată"
+  },
+  "syncGistTokenLabel": {
+    "message": "Token GitHub (doar permisiunea gist)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Creează token GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100% gratuit și criptat (AES-256-GCM). Creează un token clasic doar cu bifa 'gist' și lipește-l mai jos."
+  },
+  "optCompactCards": {
+    "message": "Carduri compacte în listă"
+  },
+  "shortcutsCardTitle": {
+    "message": "Scurtături de tastatură"
+  },
+  "shortcutsCardDesc": {
+    "message": "Funcționează în orice layout de tastatură în fereastră și vizualizare."
+  },
+  "kbdSearchDesc": {
+    "message": "Focus pe căutare"
+  },
+  "kbdNavDesc": {
+    "message": "Selectează intrarea"
+  },
+  "kbdOpenDesc": {
+    "message": "Deschide sau completează selecția"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Copiază autentificarea"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Copiază parola"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Copiază codul 2FA"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Adaugă intrare nouă"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Completează pagina activă (global)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Blochează seiful (global)"
+  },
+  "setupGistBtn": {
+    "message": "Conectare prin GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Conectare la GitHub Gist existent"
+  },
+  "setupGistTokenPh": {
+    "message": "Token GitHub (ghp_...) sau cod de asociere SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "Descarcă și deblochează"
+  },
+  "setupGistCancelBtn": {
+    "message": "Înapoi"
+  },
+  "setupGistLoading": {
+    "message": "Se descarcă seiful criptat de pe GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "Asociază al 2-lea dispozitiv (QR / Cod)"
+  },
+  "pairDeviceTitle": {
+    "message": "Asociază al 2-lea dispozitiv prin GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Scanează QR-ul sau copiază codul pe telefon sau alt browser. Conține doar tokenul gist (fără parola principală)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Copiază codul de asociere"
+  },
+  "pairCloseBtn": {
+    "message": "Închide"
+  },
+  "toastPairCodeCopied": {
+    "message": "Cod de asociere copiat (păstrează-l privat!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Cod aplicat! Introdu parola principală sau sincronizează."
+  },
+  "toastSaltAligned": {
+    "message": "Cheile de sincronizare au fost unificate!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Chei unificate! Reconectează amprenta în Securitate."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Starea parolelor"
+  },
+  "sortBtnTitle": {
+    "message": "Ordine de sortare"
+  },
+  "sortRecent": {
+    "message": "Recente"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Actualizate"
+  },
+  "optFavoritesStrip": {
+    "message": "Bara de favorite sub căutare"
+  },
+  "kdfLabel": {
+    "message": "Criptare (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Actualizează criptarea la Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Recriptează seiful cu Argon2id (64 MB, 3 iterații) pentru rezistență sporită împotriva GPU."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Actualizează acum"
+  },
+  "toastKdfUpgraded": {
+    "message": "Seiful a fost actualizat la Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Actualizat la Argon2id (v2)! Reconectează amprenta."
+  },
+  "tabCards": {
+    "message": "Carduri"
+  },
+  "typeCard": {
+    "message": "Card"
+  },
+  "cardTag": {
+    "message": "CARD"
+  },
+  "otpTypeLabel": {
+    "message": "Tip 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "Contor"
+  },
+  "hotpNextBtn": {
+    "message": "Următorul ↻"
+  },
+  "toastHotpNext": {
+    "message": "Contorul HOTP avansat (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Titular card"
+  },
+  "cardNumberLabel": {
+    "message": "Număr card"
+  },
+  "cardExpiryLabel": {
+    "message": "Expirare"
+  },
+  "cardExpMonthLabel": {
+    "message": "Lună (LL)"
+  },
+  "cardExpYearLabel": {
+    "message": "An (AA)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (opțional)"
+  },
+  "fillCardBtn": {
+    "message": "Completează cardul pe site"
+  },
+  "toastCardFilled": {
+    "message": "Datele cardului au fost completate"
+  },
+  "toastNoCardFields": {
+    "message": "Nu s-au găsit câmpuri de card pe această pagină"
+  },
+  "toastCardNumCopied": {
+    "message": "Numărul cardului a fost copiat"
+  },
+  "toastCardHolderCopied": {
+    "message": "Titularul a fost copiat"
+  },
+  "toastCardExpCopied": {
+    "message": "Data expirării a fost copiată"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV copiat"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN copiat"
+  },
+  "attachmentsTitle": {
+    "message": "Atașamente criptate (max 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Atașează fișier"
+  },
+  "attachmentSingleLabel": {
+    "message": "Fișier"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Descarcă fișierul decriptat"
+  },
+  "storageCardTitle": {
+    "message": "Stocare atașamente criptate"
+  },
+  "storageUsageSummary": {
+    "message": "{count} fișiere · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Atașat: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Fișier decriptat și descărcat"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Fișierul depășește limita de 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Limita de atașamente (5 MB) a fost depășită"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Atașamentele ({count}) omise din QR — folosește Gist/WebDAV sau backup"
+  },
+  "tabIdentity": {
+    "message": "Identitate"
+  },
+  "typeIdentity": {
+    "message": "Identitate"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Nume complet"
+  },
+  "idEmailLabel": {
+    "message": "Email"
+  },
+  "idPhoneLabel": {
+    "message": "Telefon"
+  },
+  "idCompanyLabel": {
+    "message": "Companie"
+  },
+  "idAddressLabel": {
+    "message": "Adresă"
+  },
+  "idCityLabel": {
+    "message": "Oraș"
+  },
+  "idPostalLabel": {
+    "message": "Cod poștal"
+  },
+  "idCountryLabel": {
+    "message": "Țară"
+  },
+  "idNumberLabel": {
+    "message": "CI / Pașaport"
+  },
+  "fillIdentityBtn": {
+    "message": "Completează identitatea pe site"
+  },
+  "toastIdentityFilled": {
+    "message": "Datele de identitate au fost completate"
+  },
+  "toastNoIdentityFields": {
+    "message": "Nu s-au găsit câmpuri de identitate sau adresă"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} copiat"
+  },
+  "verifyBackupBtn": {
+    "message": "Verifică backup"
+  },
+  "verifyBackupTitle": {
+    "message": "Verificare backup (doar citire)"
+  },
+  "verifyBackupDesc": {
+    "message": "Testează decriptarea unui fișier .skdb/.vkdb în memorie fără a modifica seiful curent."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Verifică fișierul"
+  },
+  "verifyBackupOk": {
+    "message": "Backup valid · {kdf} · {total} intrări ({logins} loginuri, {cards} carduri, {identities} ID, {notes} note) · {attachments} fișiere"
+  },
+  "verifyBackupBadPass": {
+    "message": "Parolă principală greșită pentru acest backup"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Fișierul nu este un backup SovKey valid (.skdb / .vkdb)"
+  }
+}

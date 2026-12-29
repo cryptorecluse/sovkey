@@ -1,0 +1,11 @@
+SovKey (Sovereign Key) is a free, open-source, zero-knowledge password manager, 2FA authenticator (TOTP & HOTP), Passkey provider, payment card & identity wallet, and encrypted file vault — with zero proprietary servers, zero telemetry, and zero paywalls.
+
+Key features:
+• Modern Cryptography: RFC 9106 Argon2id (64 MiB, 3 iterations, p=1) + AES-256-GCM (.skdb v2), with backward compatibility and one-click upgrade for legacy PBKDF2-SHA256 vaults.
+• 4 Entry Types: Logins, Bank Cards (Luhn check + brand detection + explicit autofill), Identity / Documents (contacts, address, masked ID/passport), and Secure Notes.
+• 2FA Authenticator: Built-in TOTP (RFC 6238) and HOTP (RFC 4226) with monotonic cross-device counter sync, QR scanning, and Google Authenticator migration import.
+• Native Passkeys (WebAuthn): ECDSA P-256 Passkeys inside your encrypted vault for Android 14–16 Credential Manager and desktop browsers.
+• Encrypted File Attachments: Store recovery codes, SSH/PGP keys, or scans (up to 1 MB per file / 5 MB per vault) with gzip compression inside AES-256-GCM.
+• Zero-Server Sync: Sync end-to-end encrypted vaults via your own private GitHub Gist, custom WebDAV, or offline P2P QR transfer.
+• Read-Only Backup Verification & Extended Import: Verify .skdb/.vkdb backups in memory without touching your vault; import from Bitwarden, Proton Pass, Chrome/Brave, Firefox, KeePassXC, 1Password, Aegis, 2FAS, and Google Authenticator.
+• 24 Languages with full RTL support, biometric unlock via Android Keystore, Quick Settings Tile, and Password Health audit.

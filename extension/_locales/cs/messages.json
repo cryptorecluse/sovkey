@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Hesla, 2FA a Passkey"
+  },
+  "extDescription": {
+    "message": "Lokální šifrovaný správce hesel, 2FA (TOTP) a Passkey (WebAuthn) s automatickým vyplňováním, QR skenerem a Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Vytvořit trezor"
+  },
+  "setupSubtitle": {
+    "message": "Hlavní heslo šifruje data lokálně (AES-256-GCM). Při ztrátě jej nelze obnovit."
+  },
+  "masterPassLabel": {
+    "message": "Hlavní heslo (min. 8 znaků)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Vytvořte silné heslo"
+  },
+  "confirmPassLabel": {
+    "message": "Zopakujte hlavní heslo"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Zopakujte heslo"
+  },
+  "createAndOpen": {
+    "message": "Vytvořit a otevřít"
+  },
+  "orDivider": {
+    "message": "nebo"
+  },
+  "restoreFromBackup": {
+    "message": "Obnovit ze zálohy (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey je zamčený"
+  },
+  "unlockSubtitle": {
+    "message": "Zadejte hlavní heslo nebo použijte otisk prstu."
+  },
+  "masterPassShort": {
+    "message": "Hlavní heslo"
+  },
+  "enterMasterPass": {
+    "message": "Zadejte hlavní heslo"
+  },
+  "unlockBtn": {
+    "message": "Odemknout"
+  },
+  "unlockBioBtn": {
+    "message": "Přihlásit otiskem (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Otevřít v nové kartě"
+  },
+  "settingsTitle": {
+    "message": "Nastavení, otisk, import a záloha"
+  },
+  "lockTitle": {
+    "message": "Zamknout trezor"
+  },
+  "addBtn": {
+    "message": "+ Přidat"
+  },
+  "searchPlaceholder": {
+    "message": "Hledat web, název nebo login..."
+  },
+  "tabAll": {
+    "message": "Vše"
+  },
+  "tabSite": {
+    "message": "Web"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Zpět"
+  },
+  "newItemTitle": {
+    "message": "Nový záznam"
+  },
+  "editItemTitle": {
+    "message": "Upravit záznam"
+  },
+  "deleteBtn": {
+    "message": "Smazat"
+  },
+  "fieldName": {
+    "message": "Název"
+  },
+  "fieldNamePlaceholder": {
+    "message": "např. Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Domény / URL (jedna na řádek)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Aktuální web"
+  },
+  "fieldUsername": {
+    "message": "Přihlašovací jméno / E-mail"
+  },
+  "fieldPassword": {
+    "message": "Heslo"
+  },
+  "showBtn": {
+    "message": "Zobrazit"
+  },
+  "hideBtn": {
+    "message": "Skrýt"
+  },
+  "generateBtn": {
+    "message": "Generovat"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Heslo k účtu"
+  },
+  "fieldTotp": {
+    "message": "Tajný klíč 2FA (Base32 nebo QR)"
+  },
+  "scanScreenBtn": {
+    "message": "Z obrazovky"
+  },
+  "scanImageBtn": {
+    "message": "Z obrázku"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Klíč, otpauth:// nebo vložte QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "Náhled 2FA:"
+  },
+  "attachedPasskeys": {
+    "message": "Připojené Passkey"
+  },
+  "fieldNotes": {
+    "message": "Poznámky"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Záložní kódy nebo poznámka"
+  },
+  "saveItemBtn": {
+    "message": "Uložit záznam"
+  },
+  "settingsHeader": {
+    "message": "Nastavení a import"
+  },
+  "popupFileNotice": {
+    "message": "Pro výběr souborů nebo nastavení Windows Hello ve Firefoxu otevřete tuto stránku na kartě. Snímky QR lze vložit zde pomocí Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Otevřít v nové kartě"
+  },
+  "appearanceCardTitle": {
+    "message": "Vzhled a jazyk"
+  },
+  "themeLabel": {
+    "message": "Motiv"
+  },
+  "themeAuto": {
+    "message": "Systémový (Auto)"
+  },
+  "themeDark": {
+    "message": "Tmavý"
+  },
+  "themeLight": {
+    "message": "Světlý"
+  },
+  "languageLabel": {
+    "message": "Jazyk"
+  },
+  "languageAuto": {
+    "message": "Auto (Prohlížeč)"
+  },
+  "bioCardTitle": {
+    "message": "Otisk prstu (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Kontrola Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "Přihlášení otiskem je aktivní. Hlavní heslo zůstává nutné pro zálohy."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello je dostupné. Propojte otisk pro odemykání bez hesla."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello není v tomto prohlížeči dostupné. Použijte hlavní heslo."
+  },
+  "bioEnableBtn": {
+    "message": "Zapnout otisk"
+  },
+  "bioRelinkBtn": {
+    "message": "Znovu propojit"
+  },
+  "bioUnavailableBtn": {
+    "message": "Nedostupné"
+  },
+  "bioDisableBtn": {
+    "message": "Vypnout"
+  },
+  "autofillCardTitle": {
+    "message": "Automatické vyplňování a Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Automaticky vyplňovat login a heslo"
+  },
+  "optAutofillTotp": {
+    "message": "Automaticky vyplňovat 2FA kód (pro burzy vypněte — použijte tlačítko 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "Zobrazit tlačítko SovKey v polích"
+  },
+  "optEquivDomains": {
+    "message": "Rozpoznávat oficiální zrcadla a regionální domény"
+  },
+  "optEnablePasskeys": {
+    "message": "Ukládat a používat Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "Při vytváření Passkey nabídne SovKey připojení k záznamu nebo Windows Hello."
+  },
+  "qrCardTitle": {
+    "message": "Import 2FA z QR a Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Podporuje QR otpauth:// i export Google Authenticator (otpauth-migration://). Vložte QR přes Ctrl+V."
+  },
+  "qrFromTabBtn": {
+    "message": "QR z karty"
+  },
+  "qrFromImgBtn": {
+    "message": "QR z obrázku"
+  },
+  "qrUriPlaceholder": {
+    "message": "Nebo vložte otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "Importovat odkazy 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "Import ze souboru"
+  },
+  "importFileCardDesc": {
+    "message": "CSV z Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// a otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Vybrat soubor (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Šifrovaná záloha (mezi prohlížeči)"
+  },
+  "backupCardDesc": {
+    "message": "Uloží hesla, 2FA a Passkey do jednoho šifrovaného souboru pro Brave a Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Stáhnout zálohu"
+  },
+  "restoreBackupBtn": {
+    "message": "Obnovit"
+  },
+  "securityCardTitle": {
+    "message": "Zabezpečení"
+  },
+  "autoLockLabel": {
+    "message": "Automatické zamčení"
+  },
+  "lock5m": {
+    "message": "Po 5 minutách"
+  },
+  "lock15m": {
+    "message": "Po 15 minutách"
+  },
+  "lock30m": {
+    "message": "Po 30 minutách"
+  },
+  "lock60m": {
+    "message": "Po 1 hodině"
+  },
+  "lockNever": {
+    "message": "Pouze při zavření prohlížeče"
+  },
+  "dangerCardTitle": {
+    "message": "Resetovat trezor"
+  },
+  "dangerCardDesc": {
+    "message": "Trvale smaže všechna lokální data (hesla, 2FA a Passkey) z tohoto prohlížeče."
+  },
+  "wipeVaultBtn": {
+    "message": "Smazat všechna data"
+  },
+  "emptyVault": {
+    "message": "Trezor je prázdný. Přidejte záznam nebo importujte data v Nastavení."
+  },
+  "emptyCurrent": {
+    "message": "Pro tuto doménu nejsou záznamy. Otevřete «Vše» a klikněte na 🔗."
+  },
+  "emptyPasskey": {
+    "message": "Zatím žádné Passkey. Vytvořte Passkey na libovolném webu."
+  },
+  "emptySearch": {
+    "message": "Nic neodpovídá filtru."
+  },
+  "untitled": {
+    "message": "Bez názvu"
+  },
+  "noLogin": {
+    "message": "Bez loginu"
+  },
+  "secSuffix": {
+    "message": "s"
+  },
+  "errorWord": {
+    "message": "Chyba"
+  },
+  "tipLinkSite": {
+    "message": "Připojit {host} a vyplnit"
+  },
+  "tipFillPage": {
+    "message": "Vyplnit na tomto webu"
+  },
+  "tipCopyUser": {
+    "message": "Kopírovat login"
+  },
+  "tipCopyPass": {
+    "message": "Kopírovat heslo"
+  },
+  "tipEdit": {
+    "message": "Upravit"
+  },
+  "tipCopyTotp": {
+    "message": "Klikněte pro zkopírování 2FA kódu"
+  },
+  "toastLoginCopied": {
+    "message": "Login zkopírován"
+  },
+  "toastPassCopied": {
+    "message": "Heslo zkopírováno"
+  },
+  "toastTotpCopied": {
+    "message": "2FA kód ({code}) zkopírován"
+  },
+  "toastImportSummary": {
+    "message": "{format}: přidáno {added}, přeskočeno duplicit {skipped}."
+  },
+  "toastAddedCount": {
+    "message": "Přidáno záznamů: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Otevřete SovKey ikonou na cílové stránce"
+  },
+  "toastQrNoTotp": {
+    "message": "V QR kódu nebyl nalezen klíč 2FA"
+  },
+  "toastQrLoaded": {
+    "message": "Klíč 2FA načten z QR kódu"
+  },
+  "toastFilled": {
+    "message": "Údaje vyplněny na stránce"
+  },
+  "toastNoFields": {
+    "message": "Nebyla nalezena pole přihlášení ani 2FA"
+  },
+  "toastReloadPage": {
+    "message": "Obnovte stránku (F5) a zkuste znovu"
+  },
+  "toastLinkedSite": {
+    "message": "Web {host} připojen k záznamu"
+  },
+  "toastImportErr": {
+    "message": "Chyba importu: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Neplatná šifrovaná záloha SovKey"
+  },
+  "confirmRestoreBackup": {
+    "message": "Nahradit současný trezor touto zálohou? Bude potřeba její hlavní heslo."
+  },
+  "toastBackupLoaded": {
+    "message": "Záloha načtena. Zadejte hlavní heslo."
+  },
+  "toastVaultEmpty": {
+    "message": "Trezor je prázdný"
+  },
+  "toastBackupDownloaded": {
+    "message": "Šifrovaná záloha stažena"
+  },
+  "toastMin8Chars": {
+    "message": "Minimálně 8 znaků"
+  },
+  "toastPassMismatch": {
+    "message": "Hesla se neshodují"
+  },
+  "toastVaultCreated": {
+    "message": "Trezor vytvořen"
+  },
+  "toastWrongPass": {
+    "message": "Nesprávné hlavní heslo"
+  },
+  "toastVaultOpened": {
+    "message": "Trezor odemčen!"
+  },
+  "toastBioOpened": {
+    "message": "Odemčeno otiskem prstu"
+  },
+  "toastBioLinked": {
+    "message": "Otisk (Windows Hello) aktivován"
+  },
+  "toastBioDisabled": {
+    "message": "Přihlášení otiskem vypnuto"
+  },
+  "toastLocked": {
+    "message": "Trezor zamčen"
+  },
+  "toastDomainAdded": {
+    "message": "Přidána doména {host}"
+  },
+  "toastDomainExists": {
+    "message": "Tento web už je v seznamu"
+  },
+  "toastPassGenerated": {
+    "message": "Silné heslo vygenerováno"
+  },
+  "toastInvalidTotp": {
+    "message": "Neplatný formát 2FA klíče (Base32 nebo otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Záznam uložen"
+  },
+  "confirmDeleteItem": {
+    "message": "Smazat tento záznam (včetně 2FA a Passkey)?"
+  },
+  "toastDeleted": {
+    "message": "Záznam smazán"
+  },
+  "confirmDeletePasskey": {
+    "message": "Smazat Passkey pro {rpId}? Bez jiné metody můžete ztratit přístup."
+  },
+  "toastPasteOtpUri": {
+    "message": "Vložte odkaz otpauth:// nebo otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "Nastavení uloženo"
+  },
+  "confirmWipeVault": {
+    "message": "Trvale smazat VŠECHNA hesla, 2FA kódy a Passkey?"
+  },
+  "toastWiped": {
+    "message": "Trezor vymazán"
+  },
+  "bioErrCancelled": {
+    "message": "Přihlášení otiskem zrušeno nebo vypršelo"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox blokuje WebAuthn: aktualizujte na Firefox 150+ a povolte oprávnění v about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Prohlížeč zablokoval WebAuthn na stránce rozšíření"
+  },
+  "bioErrNoPrf": {
+    "message": "Klíč PRF Windows Hello není v této verzi podporován"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / čtečka otisků není dostupná"
+  },
+  "bioErrDecrypt": {
+    "message": "Dešifrování selhalo. Přihlaste se hlavním heslem a znovu propojte otisk."
+  },
+  "qrErrNotFound": {
+    "message": "V obrázku nebyl nalezen QR kód"
+  },
+  "impErrBadFile": {
+    "message": "Nepodporovaný nebo prázdný soubor"
+  },
+  "widgetPassword": {
+    "message": "Heslo"
+  },
+  "widgetLockedInfo": {
+    "message": "Trezor je zamčený. Klikněte na ikonu SovKey na liště."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey je zamčený. Odemkněte jej přes ikonu na liště a klikněte na Pokračovat."
+  },
+  "pkSite": {
+    "message": "Web"
+  },
+  "pkDomain": {
+    "message": "Doména"
+  },
+  "pkAccount": {
+    "message": "Účet"
+  },
+  "pkUnnamed": {
+    "message": "Bez názvu"
+  },
+  "pkContinueUnlocked": {
+    "message": "Odemčeno — Pokračovat"
+  },
+  "pkCancel": {
+    "message": "Zrušit"
+  },
+  "pkSavePrompt": {
+    "message": "Uložit Passkey do SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Vytvořit Passkey ve SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Pro tento účet již Passkey existuje. Můžete použít Windows Hello nebo vytvořit další klíč."
+  },
+  "pkWhereToSave": {
+    "message": "Kam uložit klíč"
+  },
+  "pkAttachTo": {
+    "message": "Připojit k: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Vytvořit nový záznam"
+  },
+  "pkSaveBtn": {
+    "message": "Uložit Passkey do SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Přihlásit pomocí Passkey z SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Potvrdit přihlášení / akci (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Potvrdit"
+  },
+  "cmdAutofillDesc": {
+    "message": "Vyplnit přihlášení nebo 2FA na aktuální stránce"
+  },
+  "typeLogin": {
+    "message": "Přihlášení"
+  },
+  "typeNote": {
+    "message": "Bezpečná poznámka"
+  },
+  "noteTag": {
+    "message": "POZNÁMKA"
+  },
+  "tipFavorite": {
+    "message": "Připnout do oblíbených"
+  },
+  "tipCopyNote": {
+    "message": "Kopírovat poznámku"
+  },
+  "toastNoteCopied": {
+    "message": "Poznámka zkopírována"
+  },
+  "toastClipboardCleared": {
+    "message": "Schránka vymazána"
+  },
+  "toastFavAdded": {
+    "message": "Přidáno do oblíbených"
+  },
+  "toastFavRemoved": {
+    "message": "Odebráno z oblíbených"
+  },
+  "genOptionsTitle": {
+    "message": "Nastavení generátoru"
+  },
+  "genModePassword": {
+    "message": "Heslo"
+  },
+  "genModePassphrase": {
+    "message": "Fráze"
+  },
+  "genLength": {
+    "message": "Délka"
+  },
+  "genWords": {
+    "message": "Slova"
+  },
+  "genSeparator": {
+    "message": "Oddělovač"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Bez 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Velká pís."
+  },
+  "genAddNumber": {
+    "message": "Číslo"
+  },
+  "genHistoryTitle": {
+    "message": "Naposledy vygenerováno (relace)"
+  },
+  "genHistoryEmpty": {
+    "message": "Zatím žádná historie"
+  },
+  "genUseBtn": {
+    "message": "Použít"
+  },
+  "strengthWeak": {
+    "message": "Slabé"
+  },
+  "strengthFair": {
+    "message": "Střední"
+  },
+  "strengthGood": {
+    "message": "Dobré"
+  },
+  "strengthStrong": {
+    "message": "Silné"
+  },
+  "optPromptSave": {
+    "message": "Nabízet uložení nebo aktualizaci hesel"
+  },
+  "hotkeyHint": {
+    "message": "Zkratka: Ctrl+Shift+L vyplní údaje na aktivní stránce."
+  },
+  "clipboardClearLabel": {
+    "message": "Automatické mazání schránky"
+  },
+  "clipOff": {
+    "message": "Vypnuto"
+  },
+  "clip15s": {
+    "message": "Po 15 sekundách"
+  },
+  "clip30s": {
+    "message": "Po 30 sekundách"
+  },
+  "clip60s": {
+    "message": "Po 60 sekundách"
+  },
+  "changeMasterBtn": {
+    "message": "Změnit hlavní heslo"
+  },
+  "currentPassLabel": {
+    "message": "Současné hlavní heslo"
+  },
+  "newPassLabel": {
+    "message": "Nové hlavní heslo (min. 8 znaků)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Zopakujte nové hlavní heslo"
+  },
+  "saveNewMasterBtn": {
+    "message": "Aktualizovat hlavní heslo"
+  },
+  "toastMasterChanged": {
+    "message": "Hlavní heslo aktualizováno!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Heslo změněno. Znovu propojte Windows Hello."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Současné hlavní heslo je nesprávné"
+  },
+  "healthCardTitle": {
+    "message": "Kontrola hesel (Offline)"
+  },
+  "healthAllGood": {
+    "message": "Všechna hesla jsou silná a jedinečná!"
+  },
+  "healthSummary": {
+    "message": "Slabá: {weak} • Opakovaná: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Slabé"
+  },
+  "healthReusedTag": {
+    "message": "Opakované ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Zatím žádná hesla ke kontrole."
+  },
+  "trashCardTitle": {
+    "message": "Koš (30 dní)"
+  },
+  "trashCardDesc": {
+    "message": "Smazané záznamy se uchovávají 30 dní před trvalým odstraněním."
+  },
+  "openTrashBtn": {
+    "message": "Otevřít koš ({count})"
+  },
+  "trashTitle": {
+    "message": "Koš"
+  },
+  "emptyTrashBtn": {
+    "message": "Vysypat"
+  },
+  "trashEmpty": {
+    "message": "Koš je prázdný."
+  },
+  "trashDaysLeft": {
+    "message": "Zbývá {days}d"
+  },
+  "restoreBtn": {
+    "message": "Obnovit"
+  },
+  "deleteForeverBtn": {
+    "message": "Smazat trvale"
+  },
+  "toastMovedToTrash": {
+    "message": "Přesunuto do koše (30 dní)"
+  },
+  "toastRestored": {
+    "message": "Záznam obnoven"
+  },
+  "confirmDeleteForever": {
+    "message": "Trvale smazat tento záznam? Nelze vrátit zpět."
+  },
+  "confirmEmptyTrash": {
+    "message": "Trvale smazat VŠECHNY záznamy v koši?"
+  },
+  "toastTrashEmptied": {
+    "message": "Koš vyprázdněn"
+  },
+  "plainExportTitle": {
+    "message": "Nešifrovaný export (Migrace)"
+  },
+  "plainExportWarn": {
+    "message": "Pozor: CSV/JSON NENÍ šifrovaný! Soubor po přenosu smažte."
+  },
+  "exportCsvBtn": {
+    "message": "Export CSV"
+  },
+  "exportJsonBtn": {
+    "message": "Export JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Potvrďte hlavní heslo pro export"
+  },
+  "toastPlainExported": {
+    "message": "Exportováno ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Uložit přihlášení do SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Aktualizovat heslo ve SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Uložit"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Aktualizovat"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Jako nový"
+  },
+  "saveBarDismissBtn": {
+    "message": "Nyní ne"
+  },
+  "saveBarSavedMsg": {
+    "message": "Uloženo ve SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey je zamčený. Klikněte na ikonu na liště."
+  },
+  "pageToastNoMatch": {
+    "message": "Pro tento web nebyl nalezen žádný záznam."
+  },
+  "pageToastFilled": {
+    "message": "Vyplněno přes SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "Shoda URL"
+  },
+  "matchBase": {
+    "message": "Základní doména (výchozí)"
+  },
+  "matchHost": {
+    "message": "Přesný hostitel"
+  },
+  "matchOrigin": {
+    "message": "Přesný hostitel + port"
+  },
+  "matchNever": {
+    "message": "Nikdy nevyplňovat"
+  },
+  "passHistoryTitle": {
+    "message": "Historie hesel ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Žádná předchozí hesla"
+  },
+  "toastOldPassCopied": {
+    "message": "Předchozí heslo zkopírováno"
+  },
+  "toastOldPassRestored": {
+    "message": "Předchozí heslo obnoveno"
+  },
+  "customFieldsTitle": {
+    "message": "Vlastní pole"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Přidat pole"
+  },
+  "customFieldNamePh": {
+    "message": "Název (např. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Hodnota"
+  },
+  "customFieldHiddenTip": {
+    "message": "Skrýt hodnotu"
+  },
+  "toastFieldCopied": {
+    "message": "{name} zkopírováno"
+  },
+  "ctxFill": {
+    "message": "SovKey: Vyplnit login / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Vygenerovat a vložit heslo"
+  },
+  "pageToastPassGen": {
+    "message": "Silné heslo vloženo a zkopírováno"
+  },
+  "hibpCheckBtn": {
+    "message": "Zkontrolovat úniky (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Bezpečná kontrola (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Odesílá se jen prvních 5 znaků SHA-1 hashe — vaše hesla nikdy neopustí PC."
+  },
+  "hibpAllClean": {
+    "message": "Nebyla nalezena žádná uniklá hesla!"
+  },
+  "hibpFoundCount": {
+    "message": "Nalezeno uniklých hesel: {count}"
+  },
+  "hibpError": {
+    "message": "Nelze se připojit k HIBP"
+  },
+  "healthBreachedTag": {
+    "message": "Únik"
+  },
+  "aliasCardTitle": {
+    "message": "E-mailové aliasy (Volitelné)"
+  },
+  "aliasCardDesc": {
+    "message": "Vytvořte maskovaný e-mail 1 kliknutím přes vlastní API klíč SimpleLogin nebo Addy.io (šifrováno v trezoru)."
+  },
+  "aliasProviderLabel": {
+    "message": "Poskytovatel"
+  },
+  "aliasOff": {
+    "message": "Vypnuto"
+  },
+  "aliasApiKeyLabel": {
+    "message": "API klíč"
+  },
+  "aliasApiKeyPh": {
+    "message": "Vložte svůj API klíč"
+  },
+  "aliasSaveBtn": {
+    "message": "Uložit nastavení aliasů"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Nastavení aliasů uloženo"
+  },
+  "toastAliasCreated": {
+    "message": "E-mailový alias vytvořen"
+  },
+  "toastAliasErr": {
+    "message": "Chyba aliasu: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Obecné"
+  },
+  "settingsTabSecurity": {
+    "message": "Zabezpečení"
+  },
+  "settingsTabData": {
+    "message": "Data"
+  },
+  "optWideLayout": {
+    "message": "Široké okno se 2 sloupci (jako Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Načítat ikony webů (odesílá doménu na DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Duplikovat"
+  },
+  "toastDuplicated": {
+    "message": "Záznam duplikován"
+  },
+  "copySuffix": {
+    "message": "(Kopie)"
+  },
+  "detailSelectPrompt": {
+    "message": "Vyberte záznam vlevo pro zobrazení detailů"
+  },
+  "openUrlTip": {
+    "message": "Otevřít web"
+  },
+  "updatedLabel": {
+    "message": "Aktualizováno:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "Vyplnit"
+  },
+  "copyBtn": {
+    "message": "Kopírovat"
+  },
+  "copiedShort": {
+    "message": "Zkopírováno"
+  },
+  "cmdLockDesc": {
+    "message": "Okamžitě zamknout SovKey"
+  },
+  "optLockOnSystemLock": {
+    "message": "Zamknout trezor při zamknutí Windows / zařízení"
+  },
+  "hotkeyHintV17": {
+    "message": "Zkratky: Ctrl+Shift+L vyplní • Ctrl+Shift+K zamkne."
+  },
+  "unlockCooldownMsg": {
+    "message": "Příliš mnoho pokusů. Počkejte {sec}s..."
+  },
+  "backupReminderText": {
+    "message": "Doporučená záloha: delší dobu jste nestáhli šifrovanou zálohu."
+  },
+  "emergencySheetBtn": {
+    "message": "Nouzový list obnovení (Tisk/PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Nouzový list obnovení"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Vytiskněte, vyplňte ručně a uložte na bezpečném místě."
+  },
+  "emergencyPrintBtn": {
+    "message": "Tisk / Uložit PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Hlavní heslo (nebo nápověda):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Kde jsou uloženy zálohy (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV URL a login (pokud používáte):"
+  },
+  "emergencyFieldDate": {
+    "message": "Datum:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Jak obnovit na novém zařízení:"
+  },
+  "emergencyStep1": {
+    "message": "1. Nainstalujte SovKey v Brave, Chrome nebo Firefox (PC/Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Zvolte 'Obnovit ze zálohy' nebo připojte WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Odemkněte hlavním heslem uvedeným výše."
+  },
+  "syncTabTitle": {
+    "message": "Synch."
+  },
+  "syncCardTitle": {
+    "message": "Cloudová synchronizace"
+  },
+  "syncCardDesc": {
+    "message": "Synchronizuje jeden soubor šifrovaný AES-256-GCM (sovkey-vault.skdb) přes bezplatný tajný GitHub Gist nebo vlastní WebDAV server."
+  },
+  "syncPresetLabel": {
+    "message": "Služba"
+  },
+  "syncPresetOff": {
+    "message": "Vypnuto"
+  },
+  "syncPresetCustom": {
+    "message": "Vlastní WebDAV URL"
+  },
+  "syncUrlLabel": {
+    "message": "URL souboru WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "Uživatelské jméno"
+  },
+  "syncPassLabel": {
+    "message": "Heslo aplikace"
+  },
+  "syncAutoLabel": {
+    "message": "Automatická synchronizace po změnách"
+  },
+  "syncSaveBtn": {
+    "message": "Uložit nastavení synchronizace"
+  },
+  "syncNowBtn": {
+    "message": "Synchronizovat nyní"
+  },
+  "syncRemotePassPh": {
+    "message": "Hlavní heslo vzdáleného trezoru (je-li jiný salt)"
+  },
+  "syncStatusNever": {
+    "message": "Zatím nesynchronizováno"
+  },
+  "syncStatusOk": {
+    "message": "Poslední synch.: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Synchronizuji..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Zadejte hlavní heslo pro první sloučení s cloudem (jen jednou)."
+  },
+  "toastSyncSaved": {
+    "message": "Nastavení synchronizace uloženo"
+  },
+  "toastSyncSuccess": {
+    "message": "Synchronizováno! +{added} nových, {updated} aktualizováno."
+  },
+  "toastSyncErr": {
+    "message": "Chyba synchronizace: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Přímý přenos zařízení (Bez cloudu / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Přeneste a slučte šifrovaný trezor přes QR nebo soubor — bez cloudových serverů."
+  },
+  "p2pSendBtn": {
+    "message": "Odeslat přes QR / Kód"
+  },
+  "p2pReceiveBtn": {
+    "message": "Přijmout a sloučit"
+  },
+  "mergeFileBtn": {
+    "message": "Chytré sloučení ze souboru (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Odeslat šifrovaný trezor"
+  },
+  "p2pSendHint": {
+    "message": "Naskenujte QR na mobilu (Firefox Android) nebo zkopírujte přenosový kód."
+  },
+  "p2pFrameLabel": {
+    "message": "Část {cur} z {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Pauza"
+  },
+  "p2pPlayBtn": {
+    "message": "Start"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Kopírovat přenosový kód"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Přenosový kód zkopírován"
+  },
+  "p2pReceiveTitle": {
+    "message": "Přijmout a sloučit trezor"
+  },
+  "p2pCameraBtn": {
+    "message": "Skenovat kamerou"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Zastavit kameru"
+  },
+  "p2pScanTabBtn": {
+    "message": "Skenovat z karty"
+  },
+  "p2pProgress": {
+    "message": "Přijato {got} z {total} částí"
+  },
+  "p2pPastePh": {
+    "message": "Nebo vložte kód VK1:... sem"
+  },
+  "p2pMasterPassPh": {
+    "message": "Hlavní heslo příchozího trezoru (je-li potřeba)"
+  },
+  "p2pApplyBtn": {
+    "message": "Sloučit do trezoru"
+  },
+  "toastMergeDone": {
+    "message": "Sloučeno! +{added} nových, {updated} aktualizováno."
+  },
+  "toastCameraErr": {
+    "message": "Kamera nedostupná nebo zamítnuta"
+  },
+  "toastInvalidTransfer": {
+    "message": "Neplatná nebo neúplná přenosová data"
+  },
+  "ssoProviderLabel": {
+    "message": "Způsob přihlášení"
+  },
+  "ssoNone": {
+    "message": "Heslo / Běžné"
+  },
+  "ssoWallet": {
+    "message": "Web3 peněženka"
+  },
+  "ssoSignInWith": {
+    "message": "Přihlášení přes {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Přihlášení přes {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Použijte tlačítko {provider} na této stránce"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Zapamatovat přihlášení přes {provider}?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Najít tlačítko"
+  },
+  "healthSharedWith": {
+    "message": "Stejné heslo jako: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Štítky (oddělené čárkou)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Krypto, E-mail, Banka..."
+  },
+  "emptyTagFilter": {
+    "message": "Žádné záznamy s tímto štítkem."
+  },
+  "optHideTotp": {
+    "message": "Skrýt 2FA kódy tečkami do kliknutí (Soukromí)"
+  },
+  "tipRevealTotp": {
+    "message": "Kliknutím zobrazíte 2FA kód"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Kliknutím zobrazit"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA kód zkopírován (skrytý)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Zdarma a doporučeno)"
+  },
+  "syncGistIdLabel": {
+    "message": "ID Gistu (volitelné — vytvoří se samo)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Ponechte prázdné pro automatické nalezení/vytvoření"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub Token (pouze oprávnění gist)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "Vytvořit GitHub token (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100% zdarma a šifrováno (AES-256-GCM). Vytvořte klasický token jen s oprávněním 'gist' a vložte níže."
+  },
+  "optCompactCards": {
+    "message": "Kompaktní karty seznamu"
+  },
+  "shortcutsCardTitle": {
+    "message": "Klávesové zkratky"
+  },
+  "shortcutsCardDesc": {
+    "message": "Fungují v libovolném rozložení klávesnice v okně i detailu."
+  },
+  "kbdSearchDesc": {
+    "message": "Vyhledávání"
+  },
+  "kbdNavDesc": {
+    "message": "Vybrat záznam"
+  },
+  "kbdOpenDesc": {
+    "message": "Otevřít nebo vyplnit vybraný"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Kopírovat přihlášení"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Kopírovat heslo"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "Kopírovat 2FA kód"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Nový záznam"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Vyplnit aktivní stránku (globálně)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Zamknout trezor (globálně)"
+  },
+  "setupGistBtn": {
+    "message": "Přihlásit přes GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Připojit existující GitHub Gist"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub token (ghp_...) nebo párovací kód SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "Stáhnout a odemknout"
+  },
+  "setupGistCancelBtn": {
+    "message": "Zpět"
+  },
+  "setupGistLoading": {
+    "message": "Stahování šifrovaného trezoru z GitHubu..."
+  },
+  "pairDeviceBtn": {
+    "message": "Spárovat 2. zařízení (QR / Kód)"
+  },
+  "pairDeviceTitle": {
+    "message": "Spárování 2. zařízení přes GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Naskenujte QR nebo zkopírujte kód do telefonu či jiného prohlížeče. Obsahuje jen gist token (bez hlavního hesla)."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Kopírovat párovací kód"
+  },
+  "pairCloseBtn": {
+    "message": "Zavřít"
+  },
+  "toastPairCodeCopied": {
+    "message": "Párovací kód zkopírován (uchovejte v tajnosti!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Kód použit! Zadejte hlavní heslo nebo synchronizujte."
+  },
+  "toastSaltAligned": {
+    "message": "Klíče synchronizace sjednoceny!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Klíče sjednoceny! Znovu propojte otisk v Zabezpečení."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Zdraví hesel"
+  },
+  "sortBtnTitle": {
+    "message": "Řazení"
+  },
+  "sortRecent": {
+    "message": "Nedávné"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Upravené"
+  },
+  "optFavoritesStrip": {
+    "message": "Lišta oblíbených pod hledáním"
+  },
+  "kdfLabel": {
+    "message": "Šifrování (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Aktualizovat na Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Znovu zašifruje trezor pomocí Argon2id (64 MB, 3 iterace) pro vyšší odolnost proti GPU."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Aktualizovat nyní"
+  },
+  "toastKdfUpgraded": {
+    "message": "Trezor aktualizován na Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Aktualizováno na Argon2id (v2)! Znovu aktivujte otisk."
+  },
+  "tabCards": {
+    "message": "Karty"
+  },
+  "typeCard": {
+    "message": "Karta"
+  },
+  "cardTag": {
+    "message": "KARTA"
+  },
+  "otpTypeLabel": {
+    "message": "Typ 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "Počítadlo"
+  },
+  "hotpNextBtn": {
+    "message": "Další ↻"
+  },
+  "toastHotpNext": {
+    "message": "Počítadlo HOTP posunuto (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Držitel karty"
+  },
+  "cardNumberLabel": {
+    "message": "Číslo karty"
+  },
+  "cardExpiryLabel": {
+    "message": "Platnost"
+  },
+  "cardExpMonthLabel": {
+    "message": "Měsíc (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Rok (RR)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (volitelně)"
+  },
+  "fillCardBtn": {
+    "message": "Vyplnit kartu na webu"
+  },
+  "toastCardFilled": {
+    "message": "Údaje karty vyplněny na stránce"
+  },
+  "toastNoCardFields": {
+    "message": "Na této stránce nebyla nalezena pole platební karty"
+  },
+  "toastCardNumCopied": {
+    "message": "Číslo karty zkopírováno"
+  },
+  "toastCardHolderCopied": {
+    "message": "Držitel zkopírován"
+  },
+  "toastCardExpCopied": {
+    "message": "Platnost zkopírována"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV zkopírováno"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN zkopírován"
+  },
+  "attachmentsTitle": {
+    "message": "Šifrované přílohy (max. 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Připojit soubor"
+  },
+  "attachmentSingleLabel": {
+    "message": "Soubor"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Stáhnout dešifrovaný soubor"
+  },
+  "storageCardTitle": {
+    "message": "Úložiště příloh"
+  },
+  "storageUsageSummary": {
+    "message": "{count} souborů · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Připojeno: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Soubor dešifrován a stažen"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Soubor překračuje limit 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Překročen limit příloh trezoru (5 MB)"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Přílohy ({count}) vynechány v QR — synchronizujte přes Gist/WebDAV nebo zálohu"
+  },
+  "tabIdentity": {
+    "message": "Identita"
+  },
+  "typeIdentity": {
+    "message": "Identita"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Celé jméno"
+  },
+  "idEmailLabel": {
+    "message": "E-mail"
+  },
+  "idPhoneLabel": {
+    "message": "Telefon"
+  },
+  "idCompanyLabel": {
+    "message": "Společnost"
+  },
+  "idAddressLabel": {
+    "message": "Ulice a číslo"
+  },
+  "idCityLabel": {
+    "message": "Město"
+  },
+  "idPostalLabel": {
+    "message": "PSČ"
+  },
+  "idCountryLabel": {
+    "message": "Země"
+  },
+  "idNumberLabel": {
+    "message": "Číslo dokladu / pasu"
+  },
+  "fillIdentityBtn": {
+    "message": "Vyplnit identitu na webu"
+  },
+  "toastIdentityFilled": {
+    "message": "Údaje identity vyplněny na stránce"
+  },
+  "toastNoIdentityFields": {
+    "message": "Na stránce nebyla nalezena pole identity ani adresy"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} zkopírováno"
+  },
+  "verifyBackupBtn": {
+    "message": "Ověřit zálohu"
+  },
+  "verifyBackupTitle": {
+    "message": "Ověření zálohy (pouze pro čtení)"
+  },
+  "verifyBackupDesc": {
+    "message": "Otestuje dešifrování souboru .skdb/.vkdb v paměti bez úpravy aktuálního trezoru."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Ověřit soubor"
+  },
+  "verifyBackupOk": {
+    "message": "Záloha v pořádku · {kdf} · {total} záznamů ({logins} přihlášení, {cards} karet, {identities} ID, {notes} pozn.) · {attachments} souborů"
+  },
+  "verifyBackupBadPass": {
+    "message": "Nesprávné hlavní heslo pro tuto zálohu"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Soubor není platnou zálohou SovKey (.skdb / .vkdb)"
+  }
+}

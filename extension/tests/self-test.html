@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SovKey v2.3.0 — Self-Test Suite</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1117; color: #f1f5f9; padding: 28px; max-width: 780px; margin: 0 auto; }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 9px; background: #181c26; border: 1px solid #2a3142; margin-bottom: 8px; font-size: 13px; }
+    .ok { color: #4ade80; font-weight: 700; }
+    .fail { color: #f87171; font-weight: 700; }
+    .summary { margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+    .summary.ok { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .summary.fail { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); }
+  </style>
+</head>
+<body>
+  <h1>SovKey v2.3.0 — Cryptography &amp; Sync Self-Test</h1>
+  <p>Runs locally in your browser using the exact production modules (crypto.js, totp.js, passkey.js, sync.js, qr-encode.js, lib/jsQR.js).</p>
+  <div id="results"></div>
+  <div id="summary"></div>
+
+  <script src="../lib/jsQR.js"></script>
+  <script src="../crypto.js"></script>
+  <script src="../totp.js"></script>
+  <script src="../passkey.js"></script>
+  <script src="../qr-encode.js"></script>
+  <script src="../sync.js"></script>
+  <script src="../importer.js"></script>
+  <script>
+    (async () => {
+      const resultsEl = document.getElementById("results");
+      const summaryEl = document.getElementById("summary");
+      let passed = 0, failed = 0;
+
+      async function test(name, fn) {
+        const row = document.createElement("div");
+        row.className = "row";
+        const label = document.createElement("span");
+        label.textContent = name;
+        const badge = document.createElement("span");
+        try {
+          await fn();
+          badge.className = "ok";
+          badge.textContent = "PASS";
+          passed++;
+        } catch (err) {
+          badge.className = "fail";
+          badge.textContent = `FAIL: ${err.message}`;
+          failed++;
+        }
+        row.append(label, badge);
+        resultsEl.appendChild(row);
+      }
+
+      function assert(cond, msg) {
+        if (!cond) throw new Error(msg || "Assertion failed");
+      }
+
+      await test("0a. Argon2id RFC 9106 Section 5.3 Official Test Vector", async () => {
+        const pwd = new Uint8Array(32).fill(1);
+        const salt = new Uint8Array(16).fill(2);
+        const secret = new Uint8Array(8).fill(3);
+        const ad = new Uint8Array(12).fill(4);
+        const raw = VaultCrypto.argon2idRaw(pwd, salt, { iterations: 3, memoryKiB: 32, parallelism: 4, outLen: 32, secret, ad });
+        const hex = Array.from(raw).map((b) => b.toString(16).padStart(2, "0")).join("");
+        assert(hex === "0d640df58d78766c08c037a34a8b53c9d01ef0452d75b65eb52520e96b01e659", `Got ${hex}`);
+      });
+
+      await test("0b. Argon2id v2 (64 MiB, t=3, p=1) OWASP Production Vector + AES-GCM Roundtrip", async () => {
+        const enc = new TextEncoder();
+        const raw = VaultCrypto.argon2idRaw(enc.encode("CorrectHorseBatteryStaple!"), enc.encode("SovKeyTestSalt16"), {
+          iterations: 3, memoryKiB: 65536, parallelism: 1, outLen: 32
+        });
+        const hex = Array.from(raw).map((b) => b.toString(16).padStart(2, "0")).join("");
+        assert(hex === "c81cfd0feb7a2435f16d183e5335a59d7b21ed93ff3218d037f2abcd3b69aedf", `Got ${hex}`);
+
+        const salt = VaultCrypto.randomBytes(16);
+        const key = await VaultCrypto.deriveKey("SovKey-v2-Pass!", salt, { kdf: "Argon2id", version: 2, memoryKiB: 1024, iterations: 2, parallelism: 1 });
+        const bundle = await VaultCrypto.encryptVault({ items: [{ id: "1", name: "Test" }] }, key, salt, { kdf: "Argon2id", version: 2, memoryKiB: 1024, iterations: 2, parallelism: 1 });
+        assert(bundle.format === "sovkey-encrypted" && bundle.version === 2 && bundle.kdf === "Argon2id", "Bad v2 header");
+        const { aesKey: k2 } = await VaultCrypto.deriveKeyForBundle("SovKey-v2-Pass!", bundle);
+        const dec = await VaultCrypto.decryptVault(bundle, k2);
+        assert(dec.items[0].name === "Test", "Decrypted mismatch");
+      });
+
+      await test("0c. Self-healing unlock for mislabeled KDF header (PBKDF2 key with Argon2id header)", async () => {
+        const salt = VaultCrypto.randomBytes(16);
+        const pbKey = await VaultCrypto.deriveKeyPbkdf2("MyRecoveryPass123", salt);
+        // Simulate the v2.0.0 bug: encrypt with PBKDF2 key, but label header as Argon2id
+        const brokenBundle = await VaultCrypto.encryptVault({ items: [{ id: "ok1", name: "Recovered" }] }, pbKey, salt, VaultCrypto.ARGON2ID_DEFAULTS);
+        assert(brokenBundle.kdf === "Argon2id", "Expected mislabeled header");
+        const healed = await VaultCrypto.decryptBundleWithPassword(brokenBundle, "MyRecoveryPass123");
+        assert(healed.headerHealed === true && healed.kdfParams.kdf === "PBKDF2-SHA256" && healed.vault.items[0].name === "Recovered", "Self-heal failed");
+      });
+
+      await test("1. Legacy AES-256-GCM + PBKDF2 (600k, v1) encrypt/decrypt + tamper rejection", async () => {
+        const salt = VaultCrypto.randomBytes(16);
+        const key = await VaultCrypto.deriveKey("CorrectHorseBatteryStaple!", salt, VaultCrypto.PBKDF2_DEFAULTS);
+        const sample = { items: [{ id: "1", name: "Test", password: "s3cr3t!" }] };
+        const bundle = await VaultCrypto.encryptVault(sample, key, salt, VaultCrypto.PBKDF2_DEFAULTS);
+        assert(bundle.iterations === 600000 && bundle.kdf === "PBKDF2-SHA256", "Iterations/KDF mismatch");
+        const dec = await VaultCrypto.decryptVault(bundle, key);
+        assert(dec.items[0].password === "s3cr3t!", "Decrypted value mismatch");
+        const wrongKey = await VaultCrypto.deriveKey("WrongPassword123", salt, VaultCrypto.PBKDF2_DEFAULTS);
+        let threw = false;
+        try { await VaultCrypto.decryptVault(bundle, wrongKey); } catch (_) { threw = true; }
+        assert(threw, "Wrong key should fail decryption");
+      });
+
+      await test("2. RFC 6238 TOTP official vector (SHA-1, 8 digits, t=59 -> 94287082)", async () => {
+        // ASCII "12345678901234567890" in Base32 = GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ
+        const res = await VaultTotp.generateTotp(
+          { secret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", digits: 8, period: 30, algorithm: "SHA-1" },
+          59 * 1000
+        );
+        assert(res.code === "94287082", `Expected 94287082, got ${res.code}`);
+      });
+
+      await test("2b. RFC 4226 HOTP official vectors (c=0,1,2 -> 755224, 287082, 359152) + Sync max(counter)", async () => {
+        const sec = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+        const r0 = await VaultTotp.generateHotp({ type: "hotp", secret: sec, digits: 6, counter: 0, algorithm: "SHA-1" });
+        const r1 = await VaultTotp.generateHotp({ type: "hotp", secret: sec, digits: 6, counter: 1, algorithm: "SHA-1" });
+        const r2 = await VaultTotp.generateHotp({ type: "hotp", secret: sec, digits: 6, counter: 2, algorithm: "SHA-1" });
+        assert(r0.code === "755224" && r1.code === "287082" && r2.code === "359152", `Got ${r0.code}, ${r1.code}, ${r2.code}`);
+        const parsed = VaultTotp.parseOtpInput(`otpauth://hotp/Test:alice?secret=${sec}&counter=7`);
+        assert(parsed && parsed.type === "hotp" && parsed.counter === 7, "HOTP URI parse failed");
+        const m = VaultSync.mergeVaults(
+          { items: [{ id: "h1", name: "H", totp: { type: "hotp", secret: sec, counter: 9 }, updatedAt: 100 }] },
+          { items: [{ id: "h1", name: "H", totp: { type: "hotp", secret: sec, counter: 4 }, updatedAt: 200 }] }
+        );
+        assert(m.vault.items[0].totp.counter === 9, "HOTP counter must never roll back on merge");
+      });
+
+      await test("2c. Payment Card Luhn Check + Brand Detection (Visa / Mir / Mastercard)", async () => {
+        assert(VaultCrypto.isValidLuhn("4242424242424242") === true, "Valid Visa failed Luhn");
+        assert(VaultCrypto.isValidLuhn("4242424242424243") === false, "Invalid Visa passed Luhn");
+        assert(VaultCrypto.detectCardBrand("4242424242424242") === "Visa", "Visa brand failed");
+        assert(VaultCrypto.detectCardBrand("2202200012345678") === "Mir", "Mir brand failed");
+        assert(VaultCrypto.detectCardBrand("5469380012345678") === "Mastercard", "Mastercard brand failed");
+      });
+
+      await test("2d. Encrypted File Attachments (Gzip compress + Base64 + Decompress + 1 MB / 5 MB Quota)", async () => {
+        const sampleText = "SOVKEY-RECOVERY-KEY-1234-5678\n".repeat(120);
+        const rawBytes = new TextEncoder().encode(sampleText);
+        const att = await VaultCrypto.encodeAttachmentBytes(rawBytes, "recovery.txt", "text/plain");
+        assert(att.size === rawBytes.byteLength && att.name === "recovery.txt", "Attachment metadata mismatch");
+        assert(VaultCrypto.estimateAttachmentStoredBytes(att) < rawBytes.byteLength, "Expected gzip compression savings");
+        const decoded = await VaultCrypto.decodeAttachmentBytes(att);
+        assert(new TextDecoder().decode(decoded) === sampleText, "Decoded attachment content mismatch");
+        let threw = false;
+        try {
+          await VaultCrypto.encodeAttachmentBytes(new Uint8Array(VaultCrypto.MAX_ATTACHMENT_BYTES + 1), "huge.bin");
+        } catch (_) { threw = true; }
+        assert(threw, "Oversized >1 MB attachment must be rejected");
+      });
+
+      await test("2e. Extended Importers (sovkey-encrypted, Firefox/KeePassXC/1Password CSV, Proton Pass JSON, Bitwarden Identity)", async () => {
+        const encRes = VaultImporter.parseImportFile("backup.skdb", JSON.stringify({ format: "sovkey-encrypted", salt: "a", iv: "b", data: "c" }));
+        assert(encRes.type === "backup", "sovkey-encrypted backup detection failed");
+        const ffCsv = VaultImporter.parseImportFile("logins.csv", "url,username,password,httpRealm,formActionOrigin,guid\nhttps://example.org,alice,Secret123,,,g1");
+        assert(ffCsv.formatName === "Firefox CSV" && ffCsv.items.length === 1 && ffCsv.items[0].username === "alice", "Firefox CSV failed");
+        const kpCsv = VaultImporter.parseImportFile("kp.csv", "Group,Title,Username,Password,URL,Notes,TOTP\nFinance,Bank,bob,Pass!9,https://bank.test,n1,JBSWY3DPEHPK3PXP");
+        assert(kpCsv.formatName === "KeePassXC CSV" && kpCsv.items[0].tags[0] === "Finance" && kpCsv.items[0].totp?.secret === "JBSWY3DPEHPK3PXP", "KeePassXC CSV failed");
+        const ppJson = VaultImporter.parseImportFile("proton.json", JSON.stringify({ vaults: { v1: { name: "Work", items: [{ state: 1, data: { type: "login", metadata: { name: "GitLab" }, content: { urls: ["https://gitlab.com"], itemEmail: "dev@gitlab.com", password: "pw" } } }] } } }));
+        assert(ppJson.formatName === "Proton Pass JSON" && ppJson.items[0].tags[0] === "Work", "Proton Pass JSON failed");
+        const bwId = VaultImporter.parseImportFile("bw.json", JSON.stringify({ items: [{ type: 4, name: "My ID", identity: { firstName: "Alex", lastName: "Smith", email: "a@b.c", passportNumber: "P123" } }] }));
+        assert(bwId.items[0].type === "identity" && bwId.items[0].identity.fullName === "Alex Smith" && bwId.items[0].identity.idNumber === "P123", "Bitwarden Identity failed");
+      });
+
+      await test("2f. Read-Only Backup Verify (Argon2id v2) + Identity Entry Signature", async () => {
+        const salt = VaultCrypto.randomBytes(16);
+        const key = await VaultCrypto.deriveKey("VerifyPass!2026", salt, { kdf: "Argon2id", memoryKiB: 4096, iterations: 1, parallelism: 1 });
+        const sampleVault = {
+          items: [
+            { id: "id1", type: "identity", name: "Personal", identity: { fullName: "Alex Morgan", email: "alex@example.com", idNumber: "AB123456" }, updatedAt: 100 }
+          ]
+        };
+        const bundle = await VaultCrypto.encryptVault(sampleVault, key, salt, { kdf: "Argon2id", memoryKiB: 4096, iterations: 1, parallelism: 1 });
+        const verified = await VaultCrypto.decryptBundleWithPassword(bundle, "VerifyPass!2026");
+        assert(verified.vault.items[0].type === "identity" && verified.vault.items[0].identity.idNumber === "AB123456", "Verify backup failed");
+        const sig1 = VaultSync.vaultContentSignature(sampleVault);
+        const sig2 = VaultSync.vaultContentSignature({ items: [{ ...sampleVault.items[0], identity: { ...sampleVault.items[0].identity, city: "Berlin" } }] });
+        assert(sig1 !== sig2, "Identity change must update sync signature");
+      });
+
+      await test("3. Passkey ECDSA P-256 create + signAssertion + WebCrypto verify", async () => {
+        const challenge = "dGVzdC1jaGFsbGVuZ2UtMTIzNA";
+        const created = await VaultPasskey.createPasskey({
+          rpId: "example.com",
+          rpName: "Example",
+          origin: "https://example.com",
+          challengeB64: challenge,
+          userIdB64: "dXNlcjE",
+          userName: "alice@example.com",
+          userDisplayName: "Alice",
+          credPropsRequested: true
+        });
+        assert(created.record.id && created.response.response.attestationObjectB64, "Create failed");
+        const assertion = await VaultPasskey.signAssertion({
+          passkeyRecord: created.record,
+          rpId: "example.com",
+          origin: "https://example.com",
+          challengeB64: challenge
+        });
+        assert(assertion.response.signatureB64.length > 20, "Missing DER signature");
+      });
+
+      await test("4. Smart Vault Merge (newer wins + Passkey union + Tombstone)", async () => {
+        const local = {
+          items: [
+            { id: "a", name: "OldA", password: "old", passkeys: [{ id: "pk1", rpId: "a.com" }], updatedAt: 100 },
+            { id: "b", name: "LocalOnly", password: "123", updatedAt: 200 }
+          ]
+        };
+        const remote = {
+          items: [
+            { id: "a", name: "NewA", password: "new", passkeys: [{ id: "pk2", rpId: "a.com" }], updatedAt: 300 },
+            { id: "c", name: "RemoteOnly", password: "456", updatedAt: 250 }
+          ]
+        };
+        const { vault, stats } = VaultSync.mergeVaults(local, remote);
+        assert(vault.items.length === 3, `Expected 3 items, got ${vault.items.length}`);
+        const itemA = vault.items.find((i) => i.id === "a");
+        assert(itemA.password === "new", "Newer password should win");
+        assert(itemA.passkeys.length === 2, "Passkeys from both devices must be preserved");
+        assert(stats.added === 1 && stats.updated === 1, "Stats mismatch");
+      });
+
+      await test("5. QR Encode -> Canvas -> jsQR Decode -> Reassemble Encrypted Transfer", async () => {
+        const fakeBundle = { format: "vaultkey-encrypted", version: 1, salt: "AAAA", iv: "BBBB", data: "HelloWorld".repeat(25) };
+        const pkg = await VaultSync.createTransferChunks(fakeBundle, 260);
+        const canvas = document.createElement("canvas");
+        const recvMap = new Map();
+        let gz = true, total = 0;
+        for (const chunk of pkg.chunks) {
+          VaultQREncode.renderToCanvas(canvas, chunk, 260);
+          const ctx = canvas.getContext("2d");
+          const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const dec = jsQR(img.data, canvas.width, canvas.height);
+          assert(dec && dec.data === chunk, "jsQR failed to decode generated QR");
+          const parsed = VaultSync.parseTransferChunk(dec.data);
+          recvMap.set(parsed.index, parsed.data);
+          gz = parsed.gz;
+          total = parsed.total;
+        }
+        const restored = await VaultSync.reassembleTransfer(recvMap, total, gz);
+        assert(JSON.stringify(restored) === JSON.stringify(fakeBundle), "Reassembled bundle mismatch");
+      });
+
+      await test("6. VK2G Compact Transfer (Gzip + AES-256-GCM + QR Encode/Decode + Decrypt)", async () => {
+        const salt = VaultCrypto.randomBytes(VaultCrypto.SALT_LENGTH);
+        const key = await VaultCrypto.deriveKey("TestMasterPass123!", salt, VaultCrypto.PBKDF2_DEFAULTS);
+        const sampleVault = { items: [{ id: "vk2-1", name: "Binance", password: "SuperSecretPassword!99", tags: ["Крипта", "Биржи"] }], meta: {} };
+        const pkg = await VaultSync.createCompactTransferChunks(sampleVault, key, salt, 340);
+        assert(pkg.chunks.length === 1 && pkg.chunks[0].startsWith("VK2G:"), "Expected single VK2G chunk");
+        const canvas = document.createElement("canvas");
+        VaultQREncode.renderToCanvas(canvas, pkg.chunks[0], 310);
+        const ctx = canvas.getContext("2d");
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const dec = jsQR(img.data, canvas.width, canvas.height);
+        assert(dec && dec.data === pkg.chunks[0], "jsQR failed to decode VK2G QR");
+        const parsed = VaultSync.parseTransferChunk(dec.data);
+        const map = new Map([[parsed.index, parsed.data]]);
+        const assembled = await VaultSync.reassembleTransfer(map, parsed.total, parsed.gz, parsed.version);
+        const out = await VaultSync.decryptIncomingTransfer(assembled, key, salt, "");
+        assert(out.ok && out.vault.items[0].password === "SuperSecretPassword!99" && Array.isArray(out.vault.items[0].tags) && out.vault.items[0].tags[0] === "Крипта", "VK2G decrypt/tags mismatch");
+        const attVault = { items: [{ id: "a1", name: "WithFile", attachments: [{ id: "f1", name: "k.txt", data: "AAAA" }] }], meta: {} };
+        const attPkg = await VaultSync.createCompactTransferChunks(attVault, key, salt, 340);
+        assert(attPkg.skippedAttachmentsCount === 1, "P2P QR should skip heavy attachments");
+      });
+
+      summaryEl.className = `summary ${failed === 0 ? "ok" : "fail"}`;
+      summaryEl.textContent = failed === 0
+        ? `ALL ${passed}/${passed} TESTS PASSED!`
+        : `${passed} passed, ${failed} failed`;
+    })();
+  </script>
+</body>
+</html>

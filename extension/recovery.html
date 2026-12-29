@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SovKey — Emergency Recovery Sheet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 28px 16px;
+      line-height: 1.5;
+    }
+    .sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #0f172a;
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: #2563eb; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px;
+    }
+    h1 { font-size: 20px; font-weight: 800; }
+    .sub { color: #475569; font-size: 13px; margin-bottom: 22px; }
+    .box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .box-label { font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 28px; }
+    .box-line { border-bottom: 1px solid #cbd5e1; height: 22px; }
+    .checklist {
+      margin-top: 22px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .checklist h2 { font-size: 14px; margin-bottom: 8px; }
+    .checklist p { font-size: 13px; color: #334155; margin-bottom: 4px; }
+    .btn-print {
+      background: #2563eb; color: #fff; border: none; border-radius: 8px;
+      padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-print:hover { background: #1d4ed8; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; padding: 12px; max-width: 100%; }
+      .btn-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="head">
+      <div class="brand">
+        <div class="logo">S</div>
+        <h1 data-i18n="emergencySheetTitle">SovKey — Emergency Recovery Sheet</h1>
+      </div>
+      <button type="button" id="btn-print" class="btn-print" data-i18n="emergencyPrintBtn">Print / Save as PDF</button>
+    </div>
+
+    <p class="sub" data-i18n="emergencySheetSubtitle">Print this sheet, fill it in by hand, and store it in a safe place.</p>
+
+    <div class="box">
+      <div class="box-label" data-i18n="emergencyFieldMaster">Master Password (or private hint):</div>
+      <div class="box-line"></div>
+      <div class="box-line"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-label" data-i18n="emergencyFieldBackup">Where encrypted backups (.skdb / .vkdb / .json) are stored:</div>
+      <div class="box-line"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-label" data-i18n="emergencyFieldWebdav">WebDAV Sync URL &amp; Username (if used):</div>
+      <div class="box-line"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-label" data-i18n="emergencyFieldDate">Date updated:</div>
+      <div class="box-line"></div>
+    </div>
+
+    <div class="checklist">
+      <h2 data-i18n="emergencyChecklistTitle">How to restore on a new device:</h2>
+      <p data-i18n="emergencyStep1">1. Install SovKey in Brave, Chrome, or Firefox (PC or Android).</p>
+      <p data-i18n="emergencyStep2">2. Choose 'Restore from backup (.skdb)' or connect GitHub Gist / WebDAV sync.</p>
+      <p data-i18n="emergencyStep3">3. Unlock with the master password written above.</p>
+    </div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="recovery.js"></script>
+</body>
+</html>

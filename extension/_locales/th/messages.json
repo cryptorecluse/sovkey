@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — รหัสผ่าน, 2FA และ Passkey"
+  },
+  "extDescription": {
+    "message": "ตัวจัดการรหัสผ่านเข้ารหัสในเครื่อง, ตัวสร้างรหัส 2FA (TOTP) และ Passkey (WebAuthn) พร้อมกรอกอัตโนมัติ สแกน QR และ Windows Hello"
+  },
+  "setupTitle": {
+    "message": "สร้างห้องนิรภัย"
+  },
+  "setupSubtitle": {
+    "message": "รหัสผ่านหลักจะเข้ารหัสข้อมูลในเครื่อง (AES-256-GCM) หากลืมจะไม่สามารถกู้คืนได้"
+  },
+  "masterPassLabel": {
+    "message": "รหัสผ่านหลัก (อย่างน้อย 8 ตัวอักษร)"
+  },
+  "masterPassPlaceholder": {
+    "message": "สร้างรหัสผ่านที่ปลอดภัย"
+  },
+  "confirmPassLabel": {
+    "message": "ยืนยันรหัสผ่านหลัก"
+  },
+  "confirmPassPlaceholder": {
+    "message": "พิมพ์รหัสผ่านอีกครั้ง"
+  },
+  "createAndOpen": {
+    "message": "สร้างและเปิดใช้งาน"
+  },
+  "orDivider": {
+    "message": "หรือ"
+  },
+  "restoreFromBackup": {
+    "message": "กู้คืนจากไฟล์สำรอง (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey ถูกล็อก"
+  },
+  "unlockSubtitle": {
+    "message": "กรอกรหัสผ่านหลักหรือใช้ลายนิ้วมือ"
+  },
+  "masterPassShort": {
+    "message": "รหัสผ่านหลัก"
+  },
+  "enterMasterPass": {
+    "message": "กรอกรหัสผ่านหลัก"
+  },
+  "unlockBtn": {
+    "message": "ปลดล็อก"
+  },
+  "unlockBioBtn": {
+    "message": "เข้าสู่ระบบด้วยลายนิ้วมือ (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "เปิดในแท็บใหม่"
+  },
+  "settingsTitle": {
+    "message": "ตั้งค่า ลายนิ้วมือ นำเข้า และสำรองข้อมูล"
+  },
+  "lockTitle": {
+    "message": "ล็อกห้องนิรภัย"
+  },
+  "addBtn": {
+    "message": "+ เพิ่ม"
+  },
+  "searchPlaceholder": {
+    "message": "ค้นหาเว็บไซต์ ชื่อ หรือชื่อผู้ใช้..."
+  },
+  "tabAll": {
+    "message": "ทั้งหมด"
+  },
+  "tabSite": {
+    "message": "เว็บนี้"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← กลับ"
+  },
+  "newItemTitle": {
+    "message": "รายการใหม่"
+  },
+  "editItemTitle": {
+    "message": "แก้ไขรายการ"
+  },
+  "deleteBtn": {
+    "message": "ลบ"
+  },
+  "fieldName": {
+    "message": "ชื่อ"
+  },
+  "fieldNamePlaceholder": {
+    "message": "เช่น Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "โดเมน / URL (บรรทัดละ 1 รายการ)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ เว็บปัจจุบัน"
+  },
+  "fieldUsername": {
+    "message": "ชื่อผู้ใช้ / อีเมล"
+  },
+  "fieldPassword": {
+    "message": "รหัสผ่าน"
+  },
+  "showBtn": {
+    "message": "แสดง"
+  },
+  "hideBtn": {
+    "message": "ซ่อน"
+  },
+  "generateBtn": {
+    "message": "สุ่มรหัส"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "รหัสผ่านบัญชี"
+  },
+  "fieldTotp": {
+    "message": "คีย์ลับ 2FA (Base32 หรือ QR)"
+  },
+  "scanScreenBtn": {
+    "message": "จากหน้าจอ"
+  },
+  "scanImageBtn": {
+    "message": "จากรูปภาพ"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "คีย์, otpauth:// หรือวางภาพ QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "ตัวอย่างรหัส 2FA:"
+  },
+  "attachedPasskeys": {
+    "message": "Passkey ที่เชื่อมต่อ"
+  },
+  "fieldNotes": {
+    "message": "บันทึก"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "รหัสสำรองหรือหมายเหตุ"
+  },
+  "saveItemBtn": {
+    "message": "บันทึกรายการ"
+  },
+  "settingsHeader": {
+    "message": "ตั้งค่าและนำเข้า"
+  },
+  "popupFileNotice": {
+    "message": "หากต้องการเลือกไฟล์หรือตั้งค่า Windows Hello ใน Firefox ให้เปิดหน้านี้ในแท็บใหม่ คุณสามารถวางภาพ QR ที่นี่ด้วย Ctrl+V"
+  },
+  "openSettingsTabBtn": {
+    "message": "เปิดในแท็บใหม่"
+  },
+  "appearanceCardTitle": {
+    "message": "ธีมและภาษา"
+  },
+  "themeLabel": {
+    "message": "ธีม"
+  },
+  "themeAuto": {
+    "message": "ตามระบบ (อัตโนมัติ)"
+  },
+  "themeDark": {
+    "message": "มืด"
+  },
+  "themeLight": {
+    "message": "สว่าง"
+  },
+  "languageLabel": {
+    "message": "ภาษา"
+  },
+  "languageAuto": {
+    "message": "อัตโนมัติ (เบราว์เซอร์)"
+  },
+  "bioCardTitle": {
+    "message": "ลายนิ้วมือ (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "กำลังตรวจสอบ Windows Hello..."
+  },
+  "bioEnabledDesc": {
+    "message": "เปิดใช้ลายนิ้วมือแล้ว รหัสผ่านหลักยังคงจำเป็นสำหรับการสำรองข้อมูล"
+  },
+  "bioAvailableDesc": {
+    "message": "รองรับ Windows Hello ผูกลายนิ้วมือเพื่อปลดล็อกโดยไม่ต้องพิมพ์รหัสผ่าน"
+  },
+  "bioUnavailableDesc": {
+    "message": "ไม่พบ Windows Hello ในเบราว์เซอร์นี้ กรุณาใช้รหัสผ่านหลัก"
+  },
+  "bioEnableBtn": {
+    "message": "เปิดใช้ลายนิ้วมือ"
+  },
+  "bioRelinkBtn": {
+    "message": "เชื่อมต่อใหม่"
+  },
+  "bioUnavailableBtn": {
+    "message": "ไม่รองรับ"
+  },
+  "bioDisableBtn": {
+    "message": "ปิดใช้งาน"
+  },
+  "autofillCardTitle": {
+    "message": "กรอกอัตโนมัติและ Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "กรอกชื่อผู้ใช้และรหัสผ่านอัตโนมัติ"
+  },
+  "optAutofillTotp": {
+    "message": "กรอกรหัส 2FA อัตโนมัติ (แนะนำให้ปิดสำหรับกระดานเทรด — ใช้ปุ่ม 2FA)"
+  },
+  "optInlineWidget": {
+    "message": "แสดงปุ่ม SovKey ในช่องกรอกข้อมูล"
+  },
+  "optEquivDomains": {
+    "message": "จับคู่โดเมนทางการและโดเมนภูมิภาค"
+  },
+  "optEnablePasskeys": {
+    "message": "บันทึกและใช้งาน Passkey (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "เมื่อสร้าง Passkey บนเว็บไซต์ SovKey จะเสนอให้ผูกกับรายการเดิมหรือใช้ Windows Hello"
+  },
+  "qrCardTitle": {
+    "message": "นำเข้า 2FA จาก QR และ Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "รองรับ QR otpauth:// และไฟล์ส่งออก Google Authenticator (otpauth-migration://) กด Ctrl+V เพื่อวางภาพ QR"
+  },
+  "qrFromTabBtn": {
+    "message": "สแกน QR แท็บนี้"
+  },
+  "qrFromImgBtn": {
+    "message": "QR จากรูปภาพ"
+  },
+  "qrUriPlaceholder": {
+    "message": "หรือวาง otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "นำเข้าลิงก์ 2FA"
+  },
+  "importFileCardTitle": {
+    "message": "นำเข้าจากไฟล์"
+  },
+  "importFileCardDesc": {
+    "message": "CSV จาก Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// และ otpauth-migration://"
+  },
+  "chooseFileBtn": {
+    "message": "เลือกไฟล์ (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "สำรองข้อมูลเข้ารหัส (ย้ายข้ามเบราว์เซอร์)"
+  },
+  "backupCardDesc": {
+    "message": "บันทึกรหัสผ่าน 2FA และ Passkey ในไฟล์เข้ารหัสเดียวเพื่อย้ายระหว่าง Brave และ Firefox"
+  },
+  "exportBackupBtn": {
+    "message": "ดาวน์โหลดไฟล์สำรอง"
+  },
+  "restoreBackupBtn": {
+    "message": "กู้คืน"
+  },
+  "securityCardTitle": {
+    "message": "ความปลอดภัย"
+  },
+  "autoLockLabel": {
+    "message": "ล็อกอัตโนมัติ"
+  },
+  "lock5m": {
+    "message": "หลัง 5 นาที"
+  },
+  "lock15m": {
+    "message": "หลัง 15 นาที"
+  },
+  "lock30m": {
+    "message": "หลัง 30 นาที"
+  },
+  "lock60m": {
+    "message": "หลัง 1 ชั่วโมง"
+  },
+  "lockNever": {
+    "message": "เมื่อปิดเบราว์เซอร์เท่านั้น"
+  },
+  "dangerCardTitle": {
+    "message": "รีเซ็ตห้องนิรภัย"
+  },
+  "dangerCardDesc": {
+    "message": "ลบข้อมูลทั้งหมดในเบราว์เซอร์นี้อย่างถาวร (รหัสผ่าน 2FA และ Passkey)"
+  },
+  "wipeVaultBtn": {
+    "message": "ลบข้อมูลทั้งหมด"
+  },
+  "emptyVault": {
+    "message": "ห้องนิรภัยว่างเปล่า เพิ่มรายการใหม่หรือนำเข้าข้อมูลในการตั้งค่า"
+  },
+  "emptyCurrent": {
+    "message": "ไม่มีรายการสำหรับโดเมนนี้ เปิด «ทั้งหมด» แล้วคลิก 🔗 เพื่อผูกเว็บไซต์นี้"
+  },
+  "emptyPasskey": {
+    "message": "ยังไม่มี Passkey ที่บันทึกไว้ สร้าง Passkey บนเว็บไซต์ใดก็ได้"
+  },
+  "emptySearch": {
+    "message": "ไม่พบรายการที่ตรงกัน"
+  },
+  "untitled": {
+    "message": "ไม่มีชื่อ"
+  },
+  "noLogin": {
+    "message": "ไม่มีชื่อผู้ใช้"
+  },
+  "secSuffix": {
+    "message": "วิ"
+  },
+  "errorWord": {
+    "message": "ผิดพลาด"
+  },
+  "tipLinkSite": {
+    "message": "ผูก {host} และกรอกข้อมูล"
+  },
+  "tipFillPage": {
+    "message": "กรอกลงในเว็บปัจจุบัน"
+  },
+  "tipCopyUser": {
+    "message": "คัดลอกชื่อผู้ใช้"
+  },
+  "tipCopyPass": {
+    "message": "คัดลอกรหัสผ่าน"
+  },
+  "tipEdit": {
+    "message": "แก้ไข"
+  },
+  "tipCopyTotp": {
+    "message": "คลิกเพื่อคัดลอกรหัส 2FA"
+  },
+  "toastLoginCopied": {
+    "message": "คัดลอกชื่อผู้ใช้แล้ว"
+  },
+  "toastPassCopied": {
+    "message": "คัดลอกรหัสผ่านแล้ว"
+  },
+  "toastTotpCopied": {
+    "message": "คัดลอกรหัส 2FA ({code}) แล้ว"
+  },
+  "toastImportSummary": {
+    "message": "{format}: เพิ่ม {added} รายการ, ข้ามซ้ำ {skipped} รายการ"
+  },
+  "toastAddedCount": {
+    "message": "เพิ่มแล้ว {added} รายการ"
+  },
+  "toastOpenOnSite": {
+    "message": "เปิด SovKey โดยคลิกไอคอนบนหน้าเว็บเป้าหมาย"
+  },
+  "toastQrNoTotp": {
+    "message": "ไม่พบคีย์ 2FA ใน QR Code"
+  },
+  "toastQrLoaded": {
+    "message": "อ่านคีย์ 2FA จาก QR Code แล้ว"
+  },
+  "toastFilled": {
+    "message": "กรอกข้อมูลลงในหน้าเว็บแล้ว"
+  },
+  "toastNoFields": {
+    "message": "ไม่พบช่องเข้าสู่ระบบหรือ 2FA"
+  },
+  "toastReloadPage": {
+    "message": "รีเฟรชหน้าเว็บ (F5) แล้วลองใหม่"
+  },
+  "toastLinkedSite": {
+    "message": "ผูก {host} กับรายการแล้ว"
+  },
+  "toastImportErr": {
+    "message": "ข้อผิดพลาดการนำเข้า: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "ไม่ใช่ไฟล์สำรอง SovKey ที่ถูกต้อง"
+  },
+  "confirmRestoreBackup": {
+    "message": "แทนที่ห้องนิรภัยปัจจุบันด้วยไฟล์สำรองนี้หรือไม่? ต้องใช้รหัสผ่านหลักของไฟล์สำรอง"
+  },
+  "toastBackupLoaded": {
+    "message": "โหลดไฟล์สำรองแล้ว กรอกรหัสผ่านหลัก"
+  },
+  "toastVaultEmpty": {
+    "message": "ห้องนิรภัยว่างเปล่า"
+  },
+  "toastBackupDownloaded": {
+    "message": "ดาวน์โหลดไฟล์สำรองเข้ารหัสแล้ว"
+  },
+  "toastMin8Chars": {
+    "message": "อย่างน้อย 8 ตัวอักษร"
+  },
+  "toastPassMismatch": {
+    "message": "รหัสผ่านไม่ตรงกัน"
+  },
+  "toastVaultCreated": {
+    "message": "สร้างห้องนิรภัยแล้ว"
+  },
+  "toastWrongPass": {
+    "message": "รหัสผ่านหลักไม่ถูกต้อง"
+  },
+  "toastVaultOpened": {
+    "message": "ปลดล็อกแล้ว!"
+  },
+  "toastBioOpened": {
+    "message": "ปลดล็อกด้วยลายนิ้วมือแล้ว"
+  },
+  "toastBioLinked": {
+    "message": "เปิดใช้ลายนิ้วมือ (Windows Hello) แล้ว"
+  },
+  "toastBioDisabled": {
+    "message": "ปิดใช้ลายนิ้วมือแล้ว"
+  },
+  "toastLocked": {
+    "message": "ล็อกห้องนิรภัยแล้ว"
+  },
+  "toastDomainAdded": {
+    "message": "เพิ่มโดเมน {host} แล้ว"
+  },
+  "toastDomainExists": {
+    "message": "เว็บไซต์นี้อยู่ในรายการแล้ว"
+  },
+  "toastPassGenerated": {
+    "message": "สร้างรหัสผ่านที่ปลอดภัยแล้ว"
+  },
+  "toastInvalidTotp": {
+    "message": "รูปแบบคีย์ 2FA ไม่ถูกต้อง (Base32 หรือ otpauth://)"
+  },
+  "toastSaved": {
+    "message": "บันทึกรายการแล้ว"
+  },
+  "confirmDeleteItem": {
+    "message": "ลบรายการนี้ (รวมถึง 2FA และ Passkey) หรือไม่?"
+  },
+  "toastDeleted": {
+    "message": "ลบรายการแล้ว"
+  },
+  "confirmDeletePasskey": {
+    "message": "ลบ Passkey สำหรับ {rpId} หรือไม่? หากไม่มีวิธีเข้าสู่ระบบอื่นอาจเสียสิทธิ์เข้าถึง"
+  },
+  "toastPasteOtpUri": {
+    "message": "วางลิงก์ otpauth:// หรือ otpauth-migration://"
+  },
+  "toastSettingSaved": {
+    "message": "บันทึกการตั้งค่าแล้ว"
+  },
+  "confirmWipeVault": {
+    "message": "ลบข้อมูลรหัสผ่าน 2FA และ Passkey ทั้งหมดอย่างถาวรหรือไม่?"
+  },
+  "toastWiped": {
+    "message": "ล้างห้องนิรภัยแล้ว"
+  },
+  "bioErrCancelled": {
+    "message": "ยกเลิกหรือหมดเวลาสแกนลายนิ้วมือ"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox บล็อก WebAuthn: อัปเดต Firefox 150+ และเปิดสิทธิ์ใน about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "เบราว์เซอร์บล็อก WebAuthn บนหน้าส่วนขยาย"
+  },
+  "bioErrNoPrf": {
+    "message": "ไม่รองรับคีย์ PRF ของ Windows Hello ในเวอร์ชันนี้"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / ตัวสแกนลายนิ้วมือไม่พร้อมใช้งาน"
+  },
+  "bioErrDecrypt": {
+    "message": "ถอดรหัสไม่สำเร็จ กรุณาเข้าด้วยรหัสผ่านหลักแล้วผูกลายนิ้วมือใหม่"
+  },
+  "qrErrNotFound": {
+    "message": "ไม่พบ QR Code ในภาพ"
+  },
+  "impErrBadFile": {
+    "message": "ไฟล์ไม่รองรับหรือว่างเปล่า"
+  },
+  "widgetPassword": {
+    "message": "รหัสผ่าน"
+  },
+  "widgetLockedInfo": {
+    "message": "ห้องนิรภัยถูกล็อก คลิกไอคอน SovKey บนแถบเครื่องมือ"
+  },
+  "pkLockedDesc": {
+    "message": "SovKey ถูกล็อก กรุณาปลดล็อกจากแถบเครื่องมือแล้วกดดำเนินการต่อ"
+  },
+  "pkSite": {
+    "message": "เว็บไซต์"
+  },
+  "pkDomain": {
+    "message": "โดเมน"
+  },
+  "pkAccount": {
+    "message": "บัญชี"
+  },
+  "pkUnnamed": {
+    "message": "ไม่มีชื่อ"
+  },
+  "pkContinueUnlocked": {
+    "message": "ปลดล็อกแล้ว — ดำเนินการต่อ"
+  },
+  "pkCancel": {
+    "message": "ยกเลิก"
+  },
+  "pkSavePrompt": {
+    "message": "บันทึก Passkey ใน SovKey หรือไม่?"
+  },
+  "pkCreateTitle": {
+    "message": "สร้าง Passkey ใน SovKey หรือไม่?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "มี Passkey สำหรับบัญชีนี้ใน SovKey แล้ว คุณสามารถใช้ Windows Hello หรือสร้างคีย์ใหม่"
+  },
+  "pkWhereToSave": {
+    "message": "บันทึกคีย์ไว้ที่"
+  },
+  "pkAttachTo": {
+    "message": "ผูกกับ: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ สร้างรายการใหม่"
+  },
+  "pkSaveBtn": {
+    "message": "บันทึก Passkey ใน SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "เข้าสู่ระบบด้วย Passkey จาก SovKey หรือไม่?"
+  },
+  "pkConfirmTitle": {
+    "message": "ยืนยันการเข้าสู่ระบบ / การดำเนินการ (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "ยืนยัน"
+  },
+  "cmdAutofillDesc": {
+    "message": "กรอกชื่อผู้ใช้หรือ 2FA อัตโนมัติในหน้าปัจจุบัน"
+  },
+  "typeLogin": {
+    "message": "เข้าสู่ระบบ"
+  },
+  "typeNote": {
+    "message": "บันทึกปลอดภัย"
+  },
+  "noteTag": {
+    "message": "บันทึก"
+  },
+  "tipFavorite": {
+    "message": "ปักหมุดรายการโปรด"
+  },
+  "tipCopyNote": {
+    "message": "คัดลอกบันทึก"
+  },
+  "toastNoteCopied": {
+    "message": "คัดลอกบันทึกแล้ว"
+  },
+  "toastClipboardCleared": {
+    "message": "ล้างคลิปบอร์ดแล้ว"
+  },
+  "toastFavAdded": {
+    "message": "เพิ่มในรายการโปรดแล้ว"
+  },
+  "toastFavRemoved": {
+    "message": "นำออกจากรายการโปรดแล้ว"
+  },
+  "genOptionsTitle": {
+    "message": "ตั้งค่าตัวสร้างรหัสผ่าน"
+  },
+  "genModePassword": {
+    "message": "รหัสผ่าน"
+  },
+  "genModePassphrase": {
+    "message": "วลีรหัสผ่าน"
+  },
+  "genLength": {
+    "message": "ความยาว"
+  },
+  "genWords": {
+    "message": "จำนวนคำ"
+  },
+  "genSeparator": {
+    "message": "ตัวคั่น"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "ไม่เอา 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "ตัวพิมพ์ใหญ่"
+  },
+  "genAddNumber": {
+    "message": "ตัวเลข"
+  },
+  "genHistoryTitle": {
+    "message": "สร้างล่าสุด (เซสชันนี้)"
+  },
+  "genHistoryEmpty": {
+    "message": "ยังไม่มีประวัติ"
+  },
+  "genUseBtn": {
+    "message": "ใช้"
+  },
+  "strengthWeak": {
+    "message": "อ่อน"
+  },
+  "strengthFair": {
+    "message": "พอใช้"
+  },
+  "strengthGood": {
+    "message": "ดี"
+  },
+  "strengthStrong": {
+    "message": "ปลอดภัยสูง"
+  },
+  "optPromptSave": {
+    "message": "เสนอให้บันทึกหรืออัปเดตรหัสผ่านใหม่"
+  },
+  "hotkeyHint": {
+    "message": "คีย์ลัด: Ctrl+Shift+L กรอกข้อมูลลงในหน้าเว็บทันที"
+  },
+  "clipboardClearLabel": {
+    "message": "ล้างคลิปบอร์ดอัตโนมัติ"
+  },
+  "clipOff": {
+    "message": "ปิด"
+  },
+  "clip15s": {
+    "message": "หลัง 15 วินาที"
+  },
+  "clip30s": {
+    "message": "หลัง 30 วินาที"
+  },
+  "clip60s": {
+    "message": "หลัง 60 วินาที"
+  },
+  "changeMasterBtn": {
+    "message": "เปลี่ยนรหัสผ่านหลัก"
+  },
+  "currentPassLabel": {
+    "message": "รหัสผ่านหลักปัจจุบัน"
+  },
+  "newPassLabel": {
+    "message": "รหัสผ่านหลักใหม่ (อย่างน้อย 8 ตัวอักษร)"
+  },
+  "confirmNewPassLabel": {
+    "message": "ยืนยันรหัสผ่านหลักใหม่"
+  },
+  "saveNewMasterBtn": {
+    "message": "อัปเดตรหัสผ่านหลัก"
+  },
+  "toastMasterChanged": {
+    "message": "เปลี่ยนรหัสผ่านหลักแล้ว!"
+  },
+  "toastMasterChangedBio": {
+    "message": "เปลี่ยนรหัสผ่านแล้ว กรุณาเชื่อมต่อ Windows Hello ใหม่"
+  },
+  "toastCurrentPassWrong": {
+    "message": "รหัสผ่านหลักปัจจุบันไม่ถูกต้อง"
+  },
+  "healthCardTitle": {
+    "message": "ตรวจสุขภาพรหัสผ่าน (ออฟไลน์)"
+  },
+  "healthAllGood": {
+    "message": "รหัสผ่านทั้งหมดปลอดภัยและไม่ซ้ำกัน!"
+  },
+  "healthSummary": {
+    "message": "อ่อน: {weak} • ซ้ำกัน: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "อ่อน"
+  },
+  "healthReusedTag": {
+    "message": "ซ้ำ ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "ยังไม่มีรหัสผ่านให้ตรวจสอบ"
+  },
+  "trashCardTitle": {
+    "message": "ถังขยะ (30 วัน)"
+  },
+  "trashCardDesc": {
+    "message": "รายการที่ลบจะถูกเก็บไว้ 30 วันก่อนลบถาวร"
+  },
+  "openTrashBtn": {
+    "message": "เปิดถังขยะ ({count})"
+  },
+  "trashTitle": {
+    "message": "ถังขยะ"
+  },
+  "emptyTrashBtn": {
+    "message": "ล้างทั้งหมด"
+  },
+  "trashEmpty": {
+    "message": "ถังขยะว่างเปล่า"
+  },
+  "trashDaysLeft": {
+    "message": "เหลือ {days} วัน"
+  },
+  "restoreBtn": {
+    "message": "กู้คืน"
+  },
+  "deleteForeverBtn": {
+    "message": "ลบถาวร"
+  },
+  "toastMovedToTrash": {
+    "message": "ย้ายไปถังขยะแล้ว (เก็บ 30 วัน)"
+  },
+  "toastRestored": {
+    "message": "กู้คืนรายการแล้ว"
+  },
+  "confirmDeleteForever": {
+    "message": "ลบรายการนี้ถาวรหรือไม่? ไม่สามารถกู้คืนได้"
+  },
+  "confirmEmptyTrash": {
+    "message": "ลบรายการทั้งหมดในถังขยะถาวรหรือไม่?"
+  },
+  "toastTrashEmptied": {
+    "message": "ล้างถังขยะแล้ว"
+  },
+  "plainExportTitle": {
+    "message": "ส่งออกไม่เข้ารหัส (ย้ายข้อมูล)"
+  },
+  "plainExportWarn": {
+    "message": "คำเตือน: ไฟล์ CSV/JSON ไม่ได้เข้ารหัส! กรุณาลบไฟล์หลังย้ายเสร็จ"
+  },
+  "exportCsvBtn": {
+    "message": "ส่งออก CSV"
+  },
+  "exportJsonBtn": {
+    "message": "ส่งออก JSON"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "ยืนยันรหัสผ่านหลักเพื่อส่งออก"
+  },
+  "toastPlainExported": {
+    "message": "ส่งออกแล้ว ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "บันทึกข้อมูลเข้าสู่ระบบใน SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "อัปเดตรหัสผ่านใน SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "บันทึก"
+  },
+  "saveBarUpdateBtn": {
+    "message": "อัปเดต"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "บันทึกใหม่"
+  },
+  "saveBarDismissBtn": {
+    "message": "ไว้ทีหลัง"
+  },
+  "saveBarSavedMsg": {
+    "message": "บันทึกใน SovKey แล้ว!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey ถูกล็อก คลิกไอคอนบนแถบเครื่องมือเพื่อปลดล็อก"
+  },
+  "pageToastNoMatch": {
+    "message": "ไม่พบรายการที่บันทึกไว้สำหรับเว็บไซต์นี้"
+  },
+  "pageToastFilled": {
+    "message": "กรอกข้อมูลโดย SovKey แล้ว"
+  },
+  "urlMatchLabel": {
+    "message": "การจับคู่ URL"
+  },
+  "matchBase": {
+    "message": "โดเมนหลัก (ค่าเริ่มต้น)"
+  },
+  "matchHost": {
+    "message": "โฮสต์ตรงกันทุกตัว"
+  },
+  "matchOrigin": {
+    "message": "โฮสต์และพอร์ตตรงกัน"
+  },
+  "matchNever": {
+    "message": "ไม่กรอกอัตโนมัติ"
+  },
+  "passHistoryTitle": {
+    "message": "ประวัติรหัสผ่าน ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "ไม่มีรหัสผ่านก่อนหน้า"
+  },
+  "toastOldPassCopied": {
+    "message": "คัดลอกรหัสผ่านเก่าแล้ว"
+  },
+  "toastOldPassRestored": {
+    "message": "กู้คืนรหัสผ่านเก่าแล้ว"
+  },
+  "customFieldsTitle": {
+    "message": "ฟิลด์เพิ่มเติม"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ เพิ่มฟิลด์"
+  },
+  "customFieldNamePh": {
+    "message": "ชื่อ (เช่น PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "ค่า"
+  },
+  "customFieldHiddenTip": {
+    "message": "ซ่อนค่า"
+  },
+  "toastFieldCopied": {
+    "message": "คัดลอก {name} แล้ว"
+  },
+  "ctxFill": {
+    "message": "SovKey: กรอกชื่อผู้ใช้ / 2FA"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: สุ่มและแทรกรหัสผ่าน"
+  },
+  "pageToastPassGen": {
+    "message": "แทรกและคัดลอกรหัสผ่านแล้ว"
+  },
+  "hibpCheckBtn": {
+    "message": "ตรวจรหัสผ่านรั่วไหล (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "กำลังตรวจสอบอย่างปลอดภัย (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "ส่งเฉพาะ 5 ตัวอักษรแรกของแฮช SHA-1 รหัสผ่านจริงไม่เคยออกจากเครื่องคุณ"
+  },
+  "hibpAllClean": {
+    "message": "ไม่พบรหัสผ่านที่รั่วไหล!"
+  },
+  "hibpFoundCount": {
+    "message": "พบรหัสผ่านรั่วไหล: {count}"
+  },
+  "hibpError": {
+    "message": "ไม่สามารถเชื่อมต่อ HIBP ได้"
+  },
+  "healthBreachedTag": {
+    "message": "รั่วไหล"
+  },
+  "aliasCardTitle": {
+    "message": "อีเมลสำรอง / Alias (ไม่บังคับ)"
+  },
+  "aliasCardDesc": {
+    "message": "สร้างอีเมลปกปิดใน 1 คลิกด้วยคีย์ API ของ SimpleLogin หรือ Addy.io (เข้ารหัสในห้องนิรภัย)"
+  },
+  "aliasProviderLabel": {
+    "message": "ผู้ให้บริการ"
+  },
+  "aliasOff": {
+    "message": "ปิด"
+  },
+  "aliasApiKeyLabel": {
+    "message": "คีย์ API"
+  },
+  "aliasApiKeyPh": {
+    "message": "วางคีย์ API ของคุณ"
+  },
+  "aliasSaveBtn": {
+    "message": "บันทึกการตั้งค่า Alias"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "บันทึกการตั้งค่า Alias แล้ว"
+  },
+  "toastAliasCreated": {
+    "message": "สร้างอีเมล Alias แล้ว"
+  },
+  "toastAliasErr": {
+    "message": "ข้อผิดพลาด Alias: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "ทั่วไป"
+  },
+  "settingsTabSecurity": {
+    "message": "ความปลอดภัย"
+  },
+  "settingsTabData": {
+    "message": "ข้อมูล"
+  },
+  "optWideLayout": {
+    "message": "หน้าต่างกว้าง 2 คอลัมน์ (แบบ Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "โหลดไอคอนเว็บไซต์ (ส่งโดเมนไป DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "ทำซ้ำ"
+  },
+  "toastDuplicated": {
+    "message": "ทำซ้ำรายการแล้ว"
+  },
+  "copySuffix": {
+    "message": "(สำเนา)"
+  },
+  "detailSelectPrompt": {
+    "message": "เลือกรายการทางซ้ายเพื่อดูรายละเอียด"
+  },
+  "openUrlTip": {
+    "message": "เปิดเว็บไซต์"
+  },
+  "updatedLabel": {
+    "message": "อัปเดต:"
+  },
+  "passkeysLabel": {
+    "message": "Passkey"
+  },
+  "fillBtn": {
+    "message": "กรอกข้อมูล"
+  },
+  "copyBtn": {
+    "message": "คัดลอก"
+  },
+  "copiedShort": {
+    "message": "คัดลอกแล้ว"
+  },
+  "cmdLockDesc": {
+    "message": "ล็อก SovKey ทันที"
+  },
+  "optLockOnSystemLock": {
+    "message": "ล็อกห้องนิรภัยเมื่อล็อกหน้าจอ Windows / อุปกรณ์"
+  },
+  "hotkeyHintV17": {
+    "message": "คีย์ลัด: Ctrl+Shift+L กรอกข้อมูล • Ctrl+Shift+K ล็อกทันที"
+  },
+  "unlockCooldownMsg": {
+    "message": "ลองผิดหลายครั้ง กรุณารอ {sec} วิ..."
+  },
+  "backupReminderText": {
+    "message": "แนะนำให้สำรองข้อมูล: คุณไม่ได้ดาวน์โหลดไฟล์สำรองเข้ารหัสมานานแล้ว"
+  },
+  "emergencySheetBtn": {
+    "message": "ใบกู้คืนฉุกเฉิน (พิมพ์/PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — ใบกู้คืนฉุกเฉิน"
+  },
+  "emergencySheetSubtitle": {
+    "message": "พิมพ์ใบนี้ กรอกด้วยมือ และเก็บไว้ในที่ปลอดภัย"
+  },
+  "emergencyPrintBtn": {
+    "message": "พิมพ์ / บันทึก PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "รหัสผ่านหลัก (หรือคำใบ้):"
+  },
+  "emergencyFieldBackup": {
+    "message": "ตำแหน่งไฟล์สำรอง (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "URL WebDAV และชื่อผู้ใช้ (ถ้าใช้):"
+  },
+  "emergencyFieldDate": {
+    "message": "วันที่:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "วิธีกู้คืนบนอุปกรณ์ใหม่:"
+  },
+  "emergencyStep1": {
+    "message": "1. ติดตั้ง SovKey ใน Brave, Chrome หรือ Firefox (PC/Android)"
+  },
+  "emergencyStep2": {
+    "message": "2. เลือก 'กู้คืนจากไฟล์สำรอง' หรือเชื่อมต่อ WebDAV"
+  },
+  "emergencyStep3": {
+    "message": "3. ปลดล็อกด้วยรหัสผ่านหลักด้านบน"
+  },
+  "syncTabTitle": {
+    "message": "ซิงค์"
+  },
+  "syncCardTitle": {
+    "message": "ซิงค์คลาวด์"
+  },
+  "syncCardDesc": {
+    "message": "ซิงค์ไฟล์เข้ารหัส AES-256-GCM (sovkey-vault.skdb) ผ่าน GitHub Gist ลับฟรี หรือเซิร์ฟเวอร์ WebDAV ของคุณเอง"
+  },
+  "syncPresetLabel": {
+    "message": "ผู้ให้บริการ"
+  },
+  "syncPresetOff": {
+    "message": "ปิด"
+  },
+  "syncPresetCustom": {
+    "message": "URL WebDAV กำหนดเอง"
+  },
+  "syncUrlLabel": {
+    "message": "URL ไฟล์ WebDAV"
+  },
+  "syncUserLabel": {
+    "message": "ชื่อผู้ใช้"
+  },
+  "syncPassLabel": {
+    "message": "รหัสผ่านแอป"
+  },
+  "syncAutoLabel": {
+    "message": "ซิงค์อัตโนมัติหลังแก้ไข"
+  },
+  "syncSaveBtn": {
+    "message": "บันทึกการตั้งค่าซิงค์"
+  },
+  "syncNowBtn": {
+    "message": "ซิงค์ทันที"
+  },
+  "syncRemotePassPh": {
+    "message": "รหัสผ่านหลักปลายทาง (กรณี salt ต่างกัน)"
+  },
+  "syncStatusNever": {
+    "message": "ยังไม่เคยซิงค์"
+  },
+  "syncStatusOk": {
+    "message": "ซิงค์ล่าสุด: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "กำลังซิงค์..."
+  },
+  "syncNeedMasterPass": {
+    "message": "กรอกรหัสผ่านหลักเพื่อรวมข้อมูลกับคลาวด์ครั้งแรก (ทำครั้งเดียว)"
+  },
+  "toastSyncSaved": {
+    "message": "บันทึกการตั้งค่าซิงค์แล้ว"
+  },
+  "toastSyncSuccess": {
+    "message": "ซิงค์สำเร็จ! เพิ่ม {added}, อัปเดต {updated}"
+  },
+  "toastSyncErr": {
+    "message": "ซิงค์ผิดพลาด: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "ซิงค์ตรงระหว่างอุปกรณ์ (ไม่ใช้คลาวด์ / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "ส่งและรวมฐานข้อมูลเข้ารหัสผ่าน QR หรือไฟล์ในเครื่องโดยตรง ไร้เซิร์ฟเวอร์คลาวด์"
+  },
+  "p2pSendBtn": {
+    "message": "ส่งผ่าน QR / โค้ด"
+  },
+  "p2pReceiveBtn": {
+    "message": "รับและรวมข้อมูล"
+  },
+  "mergeFileBtn": {
+    "message": "รวมข้อมูลจากไฟล์ (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "ส่งฐานข้อมูลเข้ารหัส"
+  },
+  "p2pSendHint": {
+    "message": "สแกน QR บนมือถือ (Firefox Android) หรือคัดลอกโค้ดโอนย้าย"
+  },
+  "p2pFrameLabel": {
+    "message": "ส่วนที่ {cur} จาก {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "หยุดชั่วคราว"
+  },
+  "p2pPlayBtn": {
+    "message": "เล่นต่อ"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "คัดลอกโค้ดโอนย้าย"
+  },
+  "toastTransferCodeCopied": {
+    "message": "คัดลอกโค้ดเข้ารหัสแล้ว"
+  },
+  "p2pReceiveTitle": {
+    "message": "รับและรวมฐานข้อมูล"
+  },
+  "p2pCameraBtn": {
+    "message": "สแกนด้วยกล้อง"
+  },
+  "p2pStopCameraBtn": {
+    "message": "ปิดกล้อง"
+  },
+  "p2pScanTabBtn": {
+    "message": "สแกนจากแท็บ"
+  },
+  "p2pProgress": {
+    "message": "รับแล้ว {got} จาก {total} ส่วน"
+  },
+  "p2pPastePh": {
+    "message": "หรือวางโค้ด VK1:... ที่นี่"
+  },
+  "p2pMasterPassPh": {
+    "message": "รหัสผ่านหลักของข้อมูลที่รับ (ถ้า salt ต่างกัน)"
+  },
+  "p2pApplyBtn": {
+    "message": "รวมเข้าห้องนิรภัย"
+  },
+  "toastMergeDone": {
+    "message": "รวมสำเร็จ! เพิ่ม {added}, อัปเดต {updated}"
+  },
+  "toastCameraErr": {
+    "message": "ไม่สามารถเข้าถึงกล้องได้"
+  },
+  "toastInvalidTransfer": {
+    "message": "ข้อมูลโอนย้ายไม่ถูกต้องหรือไม่ครบ"
+  },
+  "ssoProviderLabel": {
+    "message": "วิธีเข้าสู่ระบบ"
+  },
+  "ssoNone": {
+    "message": "รหัสผ่าน / ปกติ"
+  },
+  "ssoWallet": {
+    "message": "กระเป๋า Web3"
+  },
+  "ssoSignInWith": {
+    "message": "เข้าสู่ระบบด้วย {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "เข้าสู่ระบบด้วย {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "ใช้ปุ่ม {provider} บนหน้านี้"
+  },
+  "ssoSaveBarTitle": {
+    "message": "จำการเข้าสู่ระบบด้วย {provider} หรือไม่?"
+  },
+  "ssoHighlightBtn": {
+    "message": "หาปุ่ม"
+  },
+  "healthSharedWith": {
+    "message": "รหัสผ่านซ้ำกับ: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "แท็ก (คั่นด้วยจุลภาค)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "คริปโต, อีเมล, ธนาคาร..."
+  },
+  "emptyTagFilter": {
+    "message": "ไม่มีรายการที่มีแท็กนี้"
+  },
+  "optHideTotp": {
+    "message": "ซ่อนรหัส 2FA ด้วยจุดจนกว่าจะคลิก (โหมดส่วนตัว)"
+  },
+  "tipRevealTotp": {
+    "message": "คลิกเพื่อแสดงรหัส 2FA"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • คลิกเพื่อแสดง"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "คัดลอกรหัส 2FA แล้ว (ซ่อนอยู่)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (ฟรีและแนะนำ)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist ID (ไม่บังคับ — สร้างอัตโนมัติ)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "เว้นว่างเพื่อค้นหาหรือสร้างอัตโนมัติ"
+  },
+  "syncGistTokenLabel": {
+    "message": "โทเค็น GitHub (สิทธิ์ gist เท่านั้น)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "สร้างโทเค็น GitHub (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "ฟรี 100% และเข้ารหัส (AES-256-GCM) สร้างโทเค็นคลาสสิกโดยเลือกเฉพาะ 'gist' แล้ววางด้านล่าง"
+  },
+  "optCompactCards": {
+    "message": "การ์ดรายการแบบกะทัดรัด"
+  },
+  "shortcutsCardTitle": {
+    "message": "แป้นพิมพ์ลัด"
+  },
+  "shortcutsCardDesc": {
+    "message": "ใช้งานได้กับทุกรูปแบบแป้นพิมพ์ในป๊อปอัปและมุมมองรายละเอียด"
+  },
+  "kbdSearchDesc": {
+    "message": "โฟกัสช่องค้นหา"
+  },
+  "kbdNavDesc": {
+    "message": "เลือกรายการ"
+  },
+  "kbdOpenDesc": {
+    "message": "เปิดหรือกรอกรายการที่เลือก"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "คัดลอกชื่อผู้ใช้"
+  },
+  "kbdCopyPassDesc": {
+    "message": "คัดลอกรหัสผ่าน"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "คัดลอกรหัส 2FA"
+  },
+  "kbdNewEntryDesc": {
+    "message": "เพิ่มรายการใหม่"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "กรอกหน้าเว็บปัจจุบัน (ทั่วไป)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "ล็อกตู้นิรภัย (ทั่วไป)"
+  },
+  "setupGistBtn": {
+    "message": "เข้าสู่ระบบด้วย GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "เชื่อมต่อ GitHub Gist ที่มีอยู่"
+  },
+  "setupGistTokenPh": {
+    "message": "โทเค็น GitHub (ghp_...) หรือรหัสจับคู่ SKGH:..."
+  },
+  "setupGistConnectBtn": {
+    "message": "ดาวน์โหลดและปลดล็อก"
+  },
+  "setupGistCancelBtn": {
+    "message": "กลับ"
+  },
+  "setupGistLoading": {
+    "message": "กำลังดาวน์โหลดตู้นิรภัยที่เข้ารหัสจาก GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "จับคู่อุปกรณ์ที่ 2 (QR / รหัส)"
+  },
+  "pairDeviceTitle": {
+    "message": "จับคู่อุปกรณ์ที่ 2 ผ่าน GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "สแกน QR หรือคัดลอกรหัสไปยังมือถือหรือเบราว์เซอร์อื่น มีเฉพาะโทเค็น gist (ไม่มีรหัสผ่านหลัก)"
+  },
+  "pairCopyCodeBtn": {
+    "message": "คัดลอกรหัสจับคู่"
+  },
+  "pairCloseBtn": {
+    "message": "ปิด"
+  },
+  "toastPairCodeCopied": {
+    "message": "คัดลอกรหัสจับคู่แล้ว (เก็บเป็นความลับ!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "ใช้รหัสแล้ว! กรอกรหัสผ่านหลักหรือซิงค์"
+  },
+  "toastSaltAligned": {
+    "message": "รวมคีย์ซิงค์เรียบร้อยแล้ว!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "รวมคีย์แล้ว! เชื่อมต่อลายนิ้วมือใหม่ในความปลอดภัย"
+  },
+  "healthAuditBtnTitle": {
+    "message": "สุขภาพรหัสผ่าน"
+  },
+  "sortBtnTitle": {
+    "message": "เรียงลำดับ"
+  },
+  "sortRecent": {
+    "message": "ล่าสุด"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "อัปเดต"
+  },
+  "optFavoritesStrip": {
+    "message": "แถบรายการโปรดใต้ช่องค้นหา"
+  },
+  "kdfLabel": {
+    "message": "การเข้ารหัส (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "อัปเกรดเป็น Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "เข้ารหัสใหม่ด้วย Argon2id (64 MB, 3 รอบ) เพื่อป้องกันการถอดรหัสด้วย GPU ที่แข็งแกร่งขึ้น"
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "อัปเกรดตอนนี้"
+  },
+  "toastKdfUpgraded": {
+    "message": "อัปเกรดเป็น Argon2id (v2) แล้ว!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "อัปเกรดเป็น Argon2id (v2) แล้ว! โปรดตั้งค่าลายนิ้วมือใหม่"
+  },
+  "tabCards": {
+    "message": "บัตร"
+  },
+  "typeCard": {
+    "message": "บัตร"
+  },
+  "cardTag": {
+    "message": "บัตร"
+  },
+  "otpTypeLabel": {
+    "message": "ประเภท 2FA"
+  },
+  "hotpCounterLabel": {
+    "message": "ตัวนับ"
+  },
+  "hotpNextBtn": {
+    "message": "ถัดไป ↻"
+  },
+  "toastHotpNext": {
+    "message": "อัปเดตตัวนับ HOTP แล้ว (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "ชื่อผู้ถือบัตร"
+  },
+  "cardNumberLabel": {
+    "message": "หมายเลขบัตร"
+  },
+  "cardExpiryLabel": {
+    "message": "วันหมดอายุ"
+  },
+  "cardExpMonthLabel": {
+    "message": "เดือน (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "ปี (YY)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (ไม่บังคับ)"
+  },
+  "fillCardBtn": {
+    "message": "กรอกบัตรบนเว็บไซต์"
+  },
+  "toastCardFilled": {
+    "message": "กรอกข้อมูลบัตรบนหน้าเว็บแล้ว"
+  },
+  "toastNoCardFields": {
+    "message": "ไม่พบช่องกรอกบัตรชำระเงินบนหน้านี้"
+  },
+  "toastCardNumCopied": {
+    "message": "คัดลอกหมายเลขบัตรแล้ว"
+  },
+  "toastCardHolderCopied": {
+    "message": "คัดลอกชื่อผู้ถือบัตรแล้ว"
+  },
+  "toastCardExpCopied": {
+    "message": "คัดลอกวันหมดอายุแล้ว"
+  },
+  "toastCardCvvCopied": {
+    "message": "คัดลอก CVV แล้ว"
+  },
+  "toastCardPinCopied": {
+    "message": "คัดลอก PIN แล้ว"
+  },
+  "attachmentsTitle": {
+    "message": "ไฟล์แนบเข้ารหัส (สูงสุด 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ แนบไฟล์"
+  },
+  "attachmentSingleLabel": {
+    "message": "ไฟล์"
+  },
+  "downloadAttachmentBtn": {
+    "message": "ดาวน์โหลดไฟล์ที่ถอดรหัสแล้ว"
+  },
+  "storageCardTitle": {
+    "message": "พื้นที่เก็บไฟล์แนบ"
+  },
+  "storageUsageSummary": {
+    "message": "{count} ไฟล์ · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "แนบแล้ว: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "ถอดรหัสและดาวน์โหลดไฟล์แล้ว"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "ไฟล์เกินขีดจำกัด 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "เกินขีดจำกัดไฟล์แนบทั้งหมด (5 MB)"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "ข้ามไฟล์แนบ ({count}) ใน QR — ซิงค์ผ่าน Gist/WebDAV หรือไฟล์สำรอง"
+  },
+  "tabIdentity": {
+    "message": "ข้อมูลตัวตน"
+  },
+  "typeIdentity": {
+    "message": "ตัวตน"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "ชื่อ-นามสกุล"
+  },
+  "idEmailLabel": {
+    "message": "อีเมล"
+  },
+  "idPhoneLabel": {
+    "message": "โทรศัพท์"
+  },
+  "idCompanyLabel": {
+    "message": "บริษัท"
+  },
+  "idAddressLabel": {
+    "message": "ที่อยู่"
+  },
+  "idCityLabel": {
+    "message": "เมือง"
+  },
+  "idPostalLabel": {
+    "message": "รหัสไปรษณีย์"
+  },
+  "idCountryLabel": {
+    "message": "ประเทศ"
+  },
+  "idNumberLabel": {
+    "message": "เลขบัตรประชาชน / พาสปอร์ต"
+  },
+  "fillIdentityBtn": {
+    "message": "กรอกข้อมูลตัวตนบนเว็บ"
+  },
+  "toastIdentityFilled": {
+    "message": "กรอกข้อมูลตัวตนบนหน้าเว็บแล้ว"
+  },
+  "toastNoIdentityFields": {
+    "message": "ไม่พบช่องชื่อหรือที่อยู่บนหน้านี้"
+  },
+  "toastIdFieldCopied": {
+    "message": "คัดลอก {label} แล้ว"
+  },
+  "verifyBackupBtn": {
+    "message": "ตรวจสอบไฟล์สำรอง"
+  },
+  "verifyBackupTitle": {
+    "message": "ตรวจสอบไฟล์สำรอง (อ่านอย่างเดียว)"
+  },
+  "verifyBackupDesc": {
+    "message": "ทดสอบถอดรหัสไฟล์ .skdb/.vkdb ในหน่วยความจำโดยไม่แก้ไขตู้นิรภัยปัจจุบันของคุณ"
+  },
+  "verifyBackupRunBtn": {
+    "message": "ตรวจสอบไฟล์"
+  },
+  "verifyBackupOk": {
+    "message": "ไฟล์สำรองสมบูรณ์ · {kdf} · {total} รายการ ({logins} ล็อกอิน, {cards} บัตร, {identities} ตัวตน, {notes} โน้ต) · {attachments} ไฟล์"
+  },
+  "verifyBackupBadPass": {
+    "message": "รหัสผ่านหลักไม่ถูกต้องสำหรับไฟล์สำรองนี้"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "ไฟล์ไม่ใช่ข้อมูลสำรอง SovKey ที่ถูกต้อง (.skdb / .vkdb)"
+  }
+}

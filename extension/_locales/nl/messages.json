@@ -1,0 +1,1463 @@
+{
+  "extName": {
+    "message": "SovKey — Wachtwoorden, 2FA & Passkey"
+  },
+  "extDescription": {
+    "message": "Lokaal versleutelde wachtwoordmanager, 2FA-authenticator (TOTP) en Passkey-beheerder (WebAuthn) met automatisch invullen, QR-scanner en Windows Hello."
+  },
+  "setupTitle": {
+    "message": "Kluis aanmaken"
+  },
+  "setupSubtitle": {
+    "message": "Uw hoofdwachtwoord versleutelt de kluis lokaal (AES-256-GCM). Herstel bij verlies is niet mogelijk."
+  },
+  "masterPassLabel": {
+    "message": "Hoofdwachtwoord (min. 8 tekens)"
+  },
+  "masterPassPlaceholder": {
+    "message": "Maak een sterk wachtwoord"
+  },
+  "confirmPassLabel": {
+    "message": "Herhaal hoofdwachtwoord"
+  },
+  "confirmPassPlaceholder": {
+    "message": "Herhaal wachtwoord"
+  },
+  "createAndOpen": {
+    "message": "Aanmaken & Openen"
+  },
+  "orDivider": {
+    "message": "of"
+  },
+  "restoreFromBackup": {
+    "message": "Herstellen vanuit back-up (.json)"
+  },
+  "unlockTitle": {
+    "message": "SovKey is vergrendeld"
+  },
+  "unlockSubtitle": {
+    "message": "Voer uw hoofdwachtwoord in of gebruik uw vingerafdruk."
+  },
+  "masterPassShort": {
+    "message": "Hoofdwachtwoord"
+  },
+  "enterMasterPass": {
+    "message": "Voer hoofdwachtwoord in"
+  },
+  "unlockBtn": {
+    "message": "Ontgrendelen"
+  },
+  "unlockBioBtn": {
+    "message": "Inloggen met vingerafdruk (Windows Hello)"
+  },
+  "openInTabTitle": {
+    "message": "Openen in nieuw tabblad"
+  },
+  "settingsTitle": {
+    "message": "Instellingen, vingerafdruk, importeren & back-up"
+  },
+  "lockTitle": {
+    "message": "Kluis vergrendelen"
+  },
+  "addBtn": {
+    "message": "+ Toevoegen"
+  },
+  "searchPlaceholder": {
+    "message": "Zoek op site, naam of login..."
+  },
+  "tabAll": {
+    "message": "Alles"
+  },
+  "tabSite": {
+    "message": "Site"
+  },
+  "tabTotp": {
+    "message": "2FA"
+  },
+  "tabPasskey": {
+    "message": "Passkey"
+  },
+  "backBtn": {
+    "message": "← Terug"
+  },
+  "newItemTitle": {
+    "message": "Nieuw item"
+  },
+  "editItemTitle": {
+    "message": "Item bewerken"
+  },
+  "deleteBtn": {
+    "message": "Verwijderen"
+  },
+  "fieldName": {
+    "message": "Naam"
+  },
+  "fieldNamePlaceholder": {
+    "message": "bijv. Binance, GitHub"
+  },
+  "fieldUrl": {
+    "message": "Domeinen / URL's (één per regel)"
+  },
+  "addCurrentSiteBtn": {
+    "message": "+ Huidige site"
+  },
+  "fieldUsername": {
+    "message": "Gebruikersnaam / E-mail"
+  },
+  "fieldPassword": {
+    "message": "Wachtwoord"
+  },
+  "showBtn": {
+    "message": "Tonen"
+  },
+  "hideBtn": {
+    "message": "Verbergen"
+  },
+  "generateBtn": {
+    "message": "Genereren"
+  },
+  "fieldPasswordPlaceholder": {
+    "message": "Accountwachtwoord"
+  },
+  "fieldTotp": {
+    "message": "2FA Geheime sleutel (Base32 of QR)"
+  },
+  "scanScreenBtn": {
+    "message": "Van scherm"
+  },
+  "scanImageBtn": {
+    "message": "Uit afbeelding"
+  },
+  "fieldTotpPlaceholder": {
+    "message": "Sleutel, otpauth:// of plak QR (Ctrl+V)"
+  },
+  "totpPreviewLabel": {
+    "message": "2FA-voorbeeld:"
+  },
+  "attachedPasskeys": {
+    "message": "Gekoppelde Passkeys"
+  },
+  "fieldNotes": {
+    "message": "Notities"
+  },
+  "fieldNotesPlaceholder": {
+    "message": "Herstelcodes of opmerking"
+  },
+  "saveItemBtn": {
+    "message": "Item opslaan"
+  },
+  "settingsHeader": {
+    "message": "Instellingen & Importeren"
+  },
+  "popupFileNotice": {
+    "message": "Open deze pagina in een tabblad om bestanden te kiezen of Windows Hello in Firefox in te stellen. QR-screenshots kunt u hier plakken met Ctrl+V."
+  },
+  "openSettingsTabBtn": {
+    "message": "Openen in nieuw tabblad"
+  },
+  "appearanceCardTitle": {
+    "message": "Weergave & Taal"
+  },
+  "themeLabel": {
+    "message": "Thema"
+  },
+  "themeAuto": {
+    "message": "Systeem (Auto)"
+  },
+  "themeDark": {
+    "message": "Donker"
+  },
+  "themeLight": {
+    "message": "Licht"
+  },
+  "languageLabel": {
+    "message": "Taal"
+  },
+  "languageAuto": {
+    "message": "Auto (Browser)"
+  },
+  "bioCardTitle": {
+    "message": "Vingerafdruk (Windows Hello)"
+  },
+  "bioChecking": {
+    "message": "Windows Hello controleren..."
+  },
+  "bioEnabledDesc": {
+    "message": "Inloggen met vingerafdruk is actief. Uw hoofdwachtwoord blijft nodig voor back-ups."
+  },
+  "bioAvailableDesc": {
+    "message": "Windows Hello is beschikbaar. Koppel uw vingerafdruk om zonder wachtwoord te ontgrendelen."
+  },
+  "bioUnavailableDesc": {
+    "message": "Windows Hello niet gevonden in deze browser. Gebruik uw hoofdwachtwoord."
+  },
+  "bioEnableBtn": {
+    "message": "Vingerafdruk inschakelen"
+  },
+  "bioRelinkBtn": {
+    "message": "Opnieuw koppelen"
+  },
+  "bioUnavailableBtn": {
+    "message": "Niet beschikbaar"
+  },
+  "bioDisableBtn": {
+    "message": "Uitschakelen"
+  },
+  "autofillCardTitle": {
+    "message": "Automatisch invullen & Passkey"
+  },
+  "optAutofillLogin": {
+    "message": "Login en wachtwoord automatisch invullen"
+  },
+  "optAutofillTotp": {
+    "message": "2FA-code automatisch invullen (uit voor beurzen — gebruik 2FA-knop)"
+  },
+  "optInlineWidget": {
+    "message": "SovKey-knop tonen in invoervelden"
+  },
+  "optEquivDomains": {
+    "message": "Officiële mirrors & regionale domeinen herkennen"
+  },
+  "optEnablePasskeys": {
+    "message": "Passkeys opslaan en gebruiken (WebAuthn)"
+  },
+  "autofillHint": {
+    "message": "Bij het aanmaken van een Passkey stelt SovKey voor om deze te koppelen of Windows Hello te gebruiken."
+  },
+  "qrCardTitle": {
+    "message": "2FA importeren via QR & Google Authenticator"
+  },
+  "qrCardDesc": {
+    "message": "Ondersteunt otpauth:// QR en Google Authenticator-export (otpauth-migration://). Druk op Ctrl+V voor een QR-screenshot."
+  },
+  "qrFromTabBtn": {
+    "message": "QR van tabblad"
+  },
+  "qrFromImgBtn": {
+    "message": "QR uit afbeelding"
+  },
+  "qrUriPlaceholder": {
+    "message": "Of plak otpauth-migration://offline?data=..."
+  },
+  "importUriBtn": {
+    "message": "2FA-links importeren"
+  },
+  "importFileCardTitle": {
+    "message": "Importeren uit bestand"
+  },
+  "importFileCardDesc": {
+    "message": "CSV van Brave/Chrome/Firefox, Bitwarden (JSON/CSV), Aegis, 2FAS, otpauth:// en otpauth-migration://."
+  },
+  "chooseFileBtn": {
+    "message": "Bestand kiezen (.csv, .json, .txt)"
+  },
+  "backupCardTitle": {
+    "message": "Versleutelde back-up (tussen browsers)"
+  },
+  "backupCardDesc": {
+    "message": "Slaat wachtwoorden, 2FA en Passkeys op in één versleuteld bestand voor Brave en Firefox."
+  },
+  "exportBackupBtn": {
+    "message": "Back-up downloaden"
+  },
+  "restoreBackupBtn": {
+    "message": "Herstellen"
+  },
+  "securityCardTitle": {
+    "message": "Beveiliging"
+  },
+  "autoLockLabel": {
+    "message": "Automatisch vergrendelen"
+  },
+  "lock5m": {
+    "message": "Na 5 minuten"
+  },
+  "lock15m": {
+    "message": "Na 15 minuten"
+  },
+  "lock30m": {
+    "message": "Na 30 minuten"
+  },
+  "lock60m": {
+    "message": "Na 1 uur"
+  },
+  "lockNever": {
+    "message": "Alleen bij sluiten van browser"
+  },
+  "dangerCardTitle": {
+    "message": "Kluis resetten"
+  },
+  "dangerCardDesc": {
+    "message": "Verwijdert alle lokale gegevens (wachtwoorden, 2FA en Passkeys) definitief uit deze browser."
+  },
+  "wipeVaultBtn": {
+    "message": "Alle gegevens verwijderen"
+  },
+  "emptyVault": {
+    "message": "Uw kluis is leeg. Voeg een item toe of importeer gegevens in Instellingen."
+  },
+  "emptyCurrent": {
+    "message": "Geen items voor dit domein. Open «Alles» en klik 🔗 om deze site te koppelen."
+  },
+  "emptyPasskey": {
+    "message": "Nog geen Passkeys opgeslagen. Maak een Passkey aan op een website."
+  },
+  "emptySearch": {
+    "message": "Geen resultaten voor dit filter."
+  },
+  "untitled": {
+    "message": "Naamloos"
+  },
+  "noLogin": {
+    "message": "Geen login"
+  },
+  "secSuffix": {
+    "message": "s"
+  },
+  "errorWord": {
+    "message": "Fout"
+  },
+  "tipLinkSite": {
+    "message": "Koppel {host} en vul in"
+  },
+  "tipFillPage": {
+    "message": "Invullen op huidige site"
+  },
+  "tipCopyUser": {
+    "message": "Login kopiëren"
+  },
+  "tipCopyPass": {
+    "message": "Wachtwoord kopiëren"
+  },
+  "tipEdit": {
+    "message": "Bewerken"
+  },
+  "tipCopyTotp": {
+    "message": "Klik om 2FA-code te kopiëren"
+  },
+  "toastLoginCopied": {
+    "message": "Login gekopieerd"
+  },
+  "toastPassCopied": {
+    "message": "Wachtwoord gekopieerd"
+  },
+  "toastTotpCopied": {
+    "message": "2FA-code ({code}) gekopieerd"
+  },
+  "toastImportSummary": {
+    "message": "{format}: {added} toegevoegd, {skipped} duplicaten overgeslagen."
+  },
+  "toastAddedCount": {
+    "message": "Items toegevoegd: {added}"
+  },
+  "toastOpenOnSite": {
+    "message": "Open SovKey via het pictogram op de doelpagina"
+  },
+  "toastQrNoTotp": {
+    "message": "Geen 2FA-sleutel gevonden in QR-code"
+  },
+  "toastQrLoaded": {
+    "message": "2FA-sleutel gescand uit QR-code"
+  },
+  "toastFilled": {
+    "message": "Gegevens ingevuld op de pagina"
+  },
+  "toastNoFields": {
+    "message": "Geen login- of 2FA-velden gevonden"
+  },
+  "toastReloadPage": {
+    "message": "Herlaad de pagina (F5) en probeer opnieuw"
+  },
+  "toastLinkedSite": {
+    "message": "{host} gekoppeld aan item"
+  },
+  "toastImportErr": {
+    "message": "Importfout: {msg}"
+  },
+  "toastNotBackup": {
+    "message": "Geen geldige SovKey-back-up"
+  },
+  "confirmRestoreBackup": {
+    "message": "Huidige kluis vervangen door deze back-up? Het hoofdwachtwoord van de back-up is vereist."
+  },
+  "toastBackupLoaded": {
+    "message": "Back-up geladen. Voer hoofdwachtwoord in."
+  },
+  "toastVaultEmpty": {
+    "message": "Kluis is leeg"
+  },
+  "toastBackupDownloaded": {
+    "message": "Versleutelde back-up gedownload"
+  },
+  "toastMin8Chars": {
+    "message": "Minimaal 8 tekens"
+  },
+  "toastPassMismatch": {
+    "message": "Wachtwoorden komen niet overeen"
+  },
+  "toastVaultCreated": {
+    "message": "Kluis aangemaakt"
+  },
+  "toastWrongPass": {
+    "message": "Onjuist hoofdwachtwoord"
+  },
+  "toastVaultOpened": {
+    "message": "Kluis ontgrendeld!"
+  },
+  "toastBioOpened": {
+    "message": "Ontgrendeld met vingerafdruk"
+  },
+  "toastBioLinked": {
+    "message": "Vingerafdruk (Windows Hello) ingeschakeld"
+  },
+  "toastBioDisabled": {
+    "message": "Vingerafdruk uitgeschakeld"
+  },
+  "toastLocked": {
+    "message": "Kluis vergrendeld"
+  },
+  "toastDomainAdded": {
+    "message": "Domein {host} toegevoegd"
+  },
+  "toastDomainExists": {
+    "message": "Deze site staat al in de lijst"
+  },
+  "toastPassGenerated": {
+    "message": "Sterk wachtwoord gegenereerd"
+  },
+  "toastInvalidTotp": {
+    "message": "Ongeldig 2FA-formaat (Base32 of otpauth://)"
+  },
+  "toastSaved": {
+    "message": "Item opgeslagen"
+  },
+  "confirmDeleteItem": {
+    "message": "Dit item (incl. 2FA en Passkeys) verwijderen?"
+  },
+  "toastDeleted": {
+    "message": "Item verwijderd"
+  },
+  "confirmDeletePasskey": {
+    "message": "Passkey voor {rpId} verwijderen? Zonder andere methode kunt u toegang verliezen."
+  },
+  "toastPasteOtpUri": {
+    "message": "Plak een otpauth:// of otpauth-migration:// link"
+  },
+  "toastSettingSaved": {
+    "message": "Instelling opgeslagen"
+  },
+  "confirmWipeVault": {
+    "message": "Definitief ALLE wachtwoorden, 2FA-codes en Passkeys verwijderen?"
+  },
+  "toastWiped": {
+    "message": "Kluis gewist"
+  },
+  "bioErrCancelled": {
+    "message": "Vingerafdruk geannuleerd of verlopen"
+  },
+  "bioErrFirefox": {
+    "message": "Firefox blokkeert WebAuthn: update Firefox 150+ en schakel machtigingen in via about:addons → SovKey"
+  },
+  "bioErrSecurity": {
+    "message": "Browser blokkeert WebAuthn op de extensiepagina"
+  },
+  "bioErrNoPrf": {
+    "message": "Windows Hello PRF-sleutel wordt niet ondersteund in deze versie"
+  },
+  "bioErrUnavailable": {
+    "message": "Windows Hello / vingerafdrukscanner niet beschikbaar"
+  },
+  "bioErrDecrypt": {
+    "message": "Ontsleutelen mislukt. Log in met hoofdwachtwoord en koppel opnieuw."
+  },
+  "qrErrNotFound": {
+    "message": "Geen QR-code gevonden in afbeelding"
+  },
+  "impErrBadFile": {
+    "message": "Niet-ondersteund of leeg bestand"
+  },
+  "widgetPassword": {
+    "message": "Wachtwoord"
+  },
+  "widgetLockedInfo": {
+    "message": "Kluis vergrendeld. Klik op het SovKey-pictogram op de werkbalk."
+  },
+  "pkLockedDesc": {
+    "message": "SovKey is vergrendeld. Ontgrendel via de werkbalk en klik op Doorgaan."
+  },
+  "pkSite": {
+    "message": "Site"
+  },
+  "pkDomain": {
+    "message": "Domein"
+  },
+  "pkAccount": {
+    "message": "Account"
+  },
+  "pkUnnamed": {
+    "message": "Naamloos"
+  },
+  "pkContinueUnlocked": {
+    "message": "Ontgrendeld — Doorgaan"
+  },
+  "pkCancel": {
+    "message": "Annuleren"
+  },
+  "pkSavePrompt": {
+    "message": "Passkey opslaan in SovKey?"
+  },
+  "pkCreateTitle": {
+    "message": "Passkey aanmaken in SovKey?"
+  },
+  "pkAlreadyExistsWarn": {
+    "message": "Er bestaat al een Passkey voor dit account in SovKey. U kunt Windows Hello gebruiken of een nieuwe aanmaken."
+  },
+  "pkWhereToSave": {
+    "message": "Waar sleutel opslaan"
+  },
+  "pkAttachTo": {
+    "message": "Koppelen aan: {name}"
+  },
+  "pkCreateNewEntry": {
+    "message": "+ Nieuw item aanmaken"
+  },
+  "pkSaveBtn": {
+    "message": "Passkey opslaan in SovKey"
+  },
+  "pkLoginPrompt": {
+    "message": "Inloggen met Passkey uit SovKey?"
+  },
+  "pkConfirmTitle": {
+    "message": "Inloggen / actie bevestigen (Passkey)"
+  },
+  "pkConfirmBtn": {
+    "message": "Bevestigen"
+  },
+  "cmdAutofillDesc": {
+    "message": "Login of 2FA automatisch invullen op de huidige pagina"
+  },
+  "typeLogin": {
+    "message": "Login"
+  },
+  "typeNote": {
+    "message": "Veilige notitie"
+  },
+  "noteTag": {
+    "message": "NOTITIE"
+  },
+  "tipFavorite": {
+    "message": "Vastzetten bij favorieten"
+  },
+  "tipCopyNote": {
+    "message": "Notitie kopiëren"
+  },
+  "toastNoteCopied": {
+    "message": "Notitie gekopieerd"
+  },
+  "toastClipboardCleared": {
+    "message": "Klembord gewist"
+  },
+  "toastFavAdded": {
+    "message": "Toegevoegd aan favorieten"
+  },
+  "toastFavRemoved": {
+    "message": "Verwijderd uit favorieten"
+  },
+  "genOptionsTitle": {
+    "message": "Generatoropties"
+  },
+  "genModePassword": {
+    "message": "Wachtwoord"
+  },
+  "genModePassphrase": {
+    "message": "Wachtwoordzin"
+  },
+  "genLength": {
+    "message": "Lengte"
+  },
+  "genWords": {
+    "message": "Woorden"
+  },
+  "genSeparator": {
+    "message": "Scheidingsteken"
+  },
+  "genUpper": {
+    "message": "A-Z"
+  },
+  "genLower": {
+    "message": "a-z"
+  },
+  "genDigits": {
+    "message": "0-9"
+  },
+  "genSymbols": {
+    "message": "!@#"
+  },
+  "genNoAmbiguous": {
+    "message": "Geen 0Ol1"
+  },
+  "genCapitalize": {
+    "message": "Hoofdletter"
+  },
+  "genAddNumber": {
+    "message": "Cijfer"
+  },
+  "genHistoryTitle": {
+    "message": "Recent gegenereerd (sessie)"
+  },
+  "genHistoryEmpty": {
+    "message": "Nog geen recente wachtwoorden"
+  },
+  "genUseBtn": {
+    "message": "Gebruik"
+  },
+  "strengthWeak": {
+    "message": "Zwak"
+  },
+  "strengthFair": {
+    "message": "Redelijk"
+  },
+  "strengthGood": {
+    "message": "Goed"
+  },
+  "strengthStrong": {
+    "message": "Sterk"
+  },
+  "optPromptSave": {
+    "message": "Aanbieden om nieuwe wachtwoorden op te slaan of bij te werken"
+  },
+  "hotkeyHint": {
+    "message": "Sneltoets: Ctrl+Shift+L vult gegevens in op de actieve pagina."
+  },
+  "clipboardClearLabel": {
+    "message": "Klembord automatisch wissen"
+  },
+  "clipOff": {
+    "message": "Uit"
+  },
+  "clip15s": {
+    "message": "Na 15 seconden"
+  },
+  "clip30s": {
+    "message": "Na 30 seconden"
+  },
+  "clip60s": {
+    "message": "Na 60 seconden"
+  },
+  "changeMasterBtn": {
+    "message": "Hoofdwachtwoord wijzigen"
+  },
+  "currentPassLabel": {
+    "message": "Huidig hoofdwachtwoord"
+  },
+  "newPassLabel": {
+    "message": "Nieuw hoofdwachtwoord (min. 8 tekens)"
+  },
+  "confirmNewPassLabel": {
+    "message": "Herhaal nieuw hoofdwachtwoord"
+  },
+  "saveNewMasterBtn": {
+    "message": "Hoofdwachtwoord bijwerken"
+  },
+  "toastMasterChanged": {
+    "message": "Hoofdwachtwoord bijgewerkt!"
+  },
+  "toastMasterChangedBio": {
+    "message": "Hoofdwachtwoord gewijzigd. Koppel Windows Hello opnieuw."
+  },
+  "toastCurrentPassWrong": {
+    "message": "Huidig hoofdwachtwoord is onjuist"
+  },
+  "healthCardTitle": {
+    "message": "Wachtwoordcheck (Offline)"
+  },
+  "healthAllGood": {
+    "message": "Alle wachtwoorden zijn sterk en uniek!"
+  },
+  "healthSummary": {
+    "message": "Zwak: {weak} • Hergebruikt: {reused}"
+  },
+  "healthWeakTag": {
+    "message": "Zwak"
+  },
+  "healthReusedTag": {
+    "message": "Hergebruikt ×{count}"
+  },
+  "healthNoPasswords": {
+    "message": "Nog geen wachtwoorden om te controleren."
+  },
+  "trashCardTitle": {
+    "message": "Prullenbak (30 dagen)"
+  },
+  "trashCardDesc": {
+    "message": "Verwijderde items worden 30 dagen bewaard vóór definitieve verwijdering."
+  },
+  "openTrashBtn": {
+    "message": "Prullenbak openen ({count})"
+  },
+  "trashTitle": {
+    "message": "Prullenbak"
+  },
+  "emptyTrashBtn": {
+    "message": "Legen"
+  },
+  "trashEmpty": {
+    "message": "Prullenbak is leeg."
+  },
+  "trashDaysLeft": {
+    "message": "Nog {days}d"
+  },
+  "restoreBtn": {
+    "message": "Herstellen"
+  },
+  "deleteForeverBtn": {
+    "message": "Definitief wissen"
+  },
+  "toastMovedToTrash": {
+    "message": "Verplaatst naar prullenbak (30 dagen)"
+  },
+  "toastRestored": {
+    "message": "Item hersteld"
+  },
+  "confirmDeleteForever": {
+    "message": "Dit item definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
+  },
+  "confirmEmptyTrash": {
+    "message": "ALLE items in de prullenbak definitief verwijderen?"
+  },
+  "toastTrashEmptied": {
+    "message": "Prullenbak geleegd"
+  },
+  "plainExportTitle": {
+    "message": "Onversleutelde export (Migratie)"
+  },
+  "plainExportWarn": {
+    "message": "Waarschuwing: CSV/JSON is NIET versleuteld! Verwijder het bestand na importeren."
+  },
+  "exportCsvBtn": {
+    "message": "CSV exporteren"
+  },
+  "exportJsonBtn": {
+    "message": "JSON exporteren"
+  },
+  "exportConfirmPassPlaceholder": {
+    "message": "Bevestig hoofdwachtwoord om te exporteren"
+  },
+  "toastPlainExported": {
+    "message": "Geëxporteerd ({format})"
+  },
+  "saveBarCreateTitle": {
+    "message": "Login opslaan in SovKey?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Wachtwoord bijwerken in SovKey?"
+  },
+  "saveBarSaveBtn": {
+    "message": "Opslaan"
+  },
+  "saveBarUpdateBtn": {
+    "message": "Bijwerken"
+  },
+  "saveBarSaveNewBtn": {
+    "message": "Als nieuw"
+  },
+  "saveBarDismissBtn": {
+    "message": "Niet nu"
+  },
+  "saveBarSavedMsg": {
+    "message": "Opgeslagen in SovKey!"
+  },
+  "pageToastLocked": {
+    "message": "SovKey is vergrendeld. Klik op het pictogram in de werkbalk."
+  },
+  "pageToastNoMatch": {
+    "message": "Geen opgeslagen item voor deze site."
+  },
+  "pageToastFilled": {
+    "message": "Ingevuld door SovKey"
+  },
+  "urlMatchLabel": {
+    "message": "URL-overeenkomst"
+  },
+  "matchBase": {
+    "message": "Basisdomein (standaard)"
+  },
+  "matchHost": {
+    "message": "Exacte host"
+  },
+  "matchOrigin": {
+    "message": "Exacte host + poort"
+  },
+  "matchNever": {
+    "message": "Nooit automatisch invullen"
+  },
+  "passHistoryTitle": {
+    "message": "Wachtwoordgeschiedenis ({count})"
+  },
+  "passHistoryEmpty": {
+    "message": "Geen eerdere wachtwoorden"
+  },
+  "toastOldPassCopied": {
+    "message": "Vorig wachtwoord gekopieerd"
+  },
+  "toastOldPassRestored": {
+    "message": "Vorig wachtwoord hersteld"
+  },
+  "customFieldsTitle": {
+    "message": "Aangepaste velden"
+  },
+  "addCustomFieldBtn": {
+    "message": "+ Veld toevoegen"
+  },
+  "customFieldNamePh": {
+    "message": "Naam (bijv. PIN, UID)"
+  },
+  "customFieldValPh": {
+    "message": "Waarde"
+  },
+  "customFieldHiddenTip": {
+    "message": "Waarde maskeren"
+  },
+  "toastFieldCopied": {
+    "message": "{name} gekopieerd"
+  },
+  "ctxFill": {
+    "message": "SovKey: Login / 2FA invullen"
+  },
+  "ctxGenPass": {
+    "message": "SovKey: Wachtwoord genereren & invoegen"
+  },
+  "pageToastPassGen": {
+    "message": "Sterk wachtwoord ingevoegd & gekopieerd"
+  },
+  "hibpCheckBtn": {
+    "message": "Datalekken controleren (HIBP)"
+  },
+  "hibpChecking": {
+    "message": "Veilig controleren (k-Anonymity)..."
+  },
+  "hibpHint": {
+    "message": "Alleen de eerste 5 tekens van de SHA-1-hash worden verzonden — wachtwoorden blijven lokaal."
+  },
+  "hibpAllClean": {
+    "message": "Geen gelekte wachtwoorden gevonden!"
+  },
+  "hibpFoundCount": {
+    "message": "Gelekte wachtwoorden gevonden: {count}"
+  },
+  "hibpError": {
+    "message": "Kan HIBP niet bereiken"
+  },
+  "healthBreachedTag": {
+    "message": "Gelekt"
+  },
+  "aliasCardTitle": {
+    "message": "E-mailaliassen (Optioneel)"
+  },
+  "aliasCardDesc": {
+    "message": "Genereer gemaskeerde e-mails in 1 klik met uw eigen SimpleLogin- of Addy.io-API-sleutel (versleuteld in kluis)."
+  },
+  "aliasProviderLabel": {
+    "message": "Aanbieder"
+  },
+  "aliasOff": {
+    "message": "Uit"
+  },
+  "aliasApiKeyLabel": {
+    "message": "API-sleutel"
+  },
+  "aliasApiKeyPh": {
+    "message": "Plak uw API-sleutel"
+  },
+  "aliasSaveBtn": {
+    "message": "Aliasinstellingen opslaan"
+  },
+  "aliasGenBtn": {
+    "message": "+ Alias"
+  },
+  "toastAliasSaved": {
+    "message": "Aliasinstellingen opgeslagen"
+  },
+  "toastAliasCreated": {
+    "message": "E-mailalias aangemaakt"
+  },
+  "toastAliasErr": {
+    "message": "Aliasfout: {msg}"
+  },
+  "settingsTabGeneral": {
+    "message": "Algemeen"
+  },
+  "settingsTabSecurity": {
+    "message": "Beveiliging"
+  },
+  "settingsTabData": {
+    "message": "Gegevens"
+  },
+  "optWideLayout": {
+    "message": "Breed 2-koloms venster (zoals Proton Pass)"
+  },
+  "optShowFavicons": {
+    "message": "Website-iconen laden (stuurt domein naar DuckDuckGo)"
+  },
+  "duplicateBtn": {
+    "message": "Dupliceren"
+  },
+  "toastDuplicated": {
+    "message": "Item gedupliceerd"
+  },
+  "copySuffix": {
+    "message": "(Kopie)"
+  },
+  "detailSelectPrompt": {
+    "message": "Selecteer links een item om details te zien"
+  },
+  "openUrlTip": {
+    "message": "Website openen"
+  },
+  "updatedLabel": {
+    "message": "Bijgewerkt:"
+  },
+  "passkeysLabel": {
+    "message": "Passkeys"
+  },
+  "fillBtn": {
+    "message": "Invullen"
+  },
+  "copyBtn": {
+    "message": "Kopiëren"
+  },
+  "copiedShort": {
+    "message": "Gekopieerd"
+  },
+  "cmdLockDesc": {
+    "message": "SovKey direct vergrendelen"
+  },
+  "optLockOnSystemLock": {
+    "message": "Kluis vergrendelen bij Windows- / schermvergrendeling"
+  },
+  "hotkeyHintV17": {
+    "message": "Sneltoetsen: Ctrl+Shift+L invullen • Ctrl+Shift+K vergrendelen."
+  },
+  "unlockCooldownMsg": {
+    "message": "Te veel pogingen. Wacht {sec}s..."
+  },
+  "backupReminderText": {
+    "message": "Back-up aanbevolen: u heeft al een tijdje geen back-up gemaakt."
+  },
+  "emergencySheetBtn": {
+    "message": "Noodherstelblad (Print/PDF)"
+  },
+  "emergencySheetTitle": {
+    "message": "SovKey — Noodherstelblad"
+  },
+  "emergencySheetSubtitle": {
+    "message": "Print dit blad, vul het met de hand in en bewaar het veilig."
+  },
+  "emergencyPrintBtn": {
+    "message": "Afdrukken / Opslaan als PDF"
+  },
+  "emergencyFieldMaster": {
+    "message": "Hoofdwachtwoord (of hint):"
+  },
+  "emergencyFieldBackup": {
+    "message": "Locatie van versleutelde back-ups (.skdb / .vkdb / .json):"
+  },
+  "emergencyFieldWebdav": {
+    "message": "WebDAV-URL & gebruiker (indien gebruikt):"
+  },
+  "emergencyFieldDate": {
+    "message": "Datum:"
+  },
+  "emergencyChecklistTitle": {
+    "message": "Herstellen op een nieuw apparaat:"
+  },
+  "emergencyStep1": {
+    "message": "1. Installeer SovKey in Brave, Chrome of Firefox (PC/Android)."
+  },
+  "emergencyStep2": {
+    "message": "2. Kies 'Herstellen vanuit back-up' of koppel WebDAV."
+  },
+  "emergencyStep3": {
+    "message": "3. Ontgrendel met het bovenstaande hoofdwachtwoord."
+  },
+  "syncTabTitle": {
+    "message": "Sync"
+  },
+  "syncCardTitle": {
+    "message": "Cloud-synchronisatie"
+  },
+  "syncCardDesc": {
+    "message": "Synchroniseert één AES-256-GCM-versleuteld bestand (sovkey-vault.skdb) via gratis geheime GitHub Gist of uw eigen WebDAV-server."
+  },
+  "syncPresetLabel": {
+    "message": "Cloudservice"
+  },
+  "syncPresetOff": {
+    "message": "Uit"
+  },
+  "syncPresetCustom": {
+    "message": "Eigen WebDAV-URL"
+  },
+  "syncUrlLabel": {
+    "message": "WebDAV-bestands-URL"
+  },
+  "syncUserLabel": {
+    "message": "Gebruikersnaam"
+  },
+  "syncPassLabel": {
+    "message": "App-wachtwoord"
+  },
+  "syncAutoLabel": {
+    "message": "Automatisch synchroniseren na wijzigingen"
+  },
+  "syncSaveBtn": {
+    "message": "Sync-instellingen opslaan"
+  },
+  "syncNowBtn": {
+    "message": "Nu synchroniseren"
+  },
+  "syncRemotePassPh": {
+    "message": "Extern hoofdwachtwoord (bij andere salt)"
+  },
+  "syncStatusNever": {
+    "message": "Nog niet gesynchroniseerd"
+  },
+  "syncStatusOk": {
+    "message": "Laatste sync: {time} (+{added} / ↻{updated})"
+  },
+  "syncStatusRunning": {
+    "message": "Synchroniseren..."
+  },
+  "syncNeedMasterPass": {
+    "message": "Voer hoofdwachtwoord in voor eerste samenvoeging met cloud (eenmalig)."
+  },
+  "toastSyncSaved": {
+    "message": "Sync-instellingen opgeslagen"
+  },
+  "toastSyncSuccess": {
+    "message": "Gesynchroniseerd! +{added} nieuw, {updated} bijgewerkt."
+  },
+  "toastSyncErr": {
+    "message": "Sync-fout: {msg}"
+  },
+  "p2pCardTitle": {
+    "message": "Directe overdracht (Geen cloud / Android)"
+  },
+  "p2pCardDesc": {
+    "message": "Verzend en voeg uw versleutelde kluis samen via QR-code of bestand — zonder cloud."
+  },
+  "p2pSendBtn": {
+    "message": "Verzenden via QR / Code"
+  },
+  "p2pReceiveBtn": {
+    "message": "Ontvangen & Samenvoegen"
+  },
+  "mergeFileBtn": {
+    "message": "Slim samenvoegen uit bestand (.skdb/.vkdb)"
+  },
+  "p2pSendTitle": {
+    "message": "Versleutelde kluis verzenden"
+  },
+  "p2pSendHint": {
+    "message": "Scan QR-codes op uw telefoon (Firefox Android) of kopieer de code."
+  },
+  "p2pFrameLabel": {
+    "message": "Deel {cur} van {total}"
+  },
+  "p2pPauseBtn": {
+    "message": "Pauze"
+  },
+  "p2pPlayBtn": {
+    "message": "Start"
+  },
+  "p2pCopyCodeBtn": {
+    "message": "Overdrachtscode kopiëren"
+  },
+  "toastTransferCodeCopied": {
+    "message": "Overdrachtscode gekopieerd"
+  },
+  "p2pReceiveTitle": {
+    "message": "Kluis ontvangen & samenvoegen"
+  },
+  "p2pCameraBtn": {
+    "message": "Scannen met camera"
+  },
+  "p2pStopCameraBtn": {
+    "message": "Camera stoppen"
+  },
+  "p2pScanTabBtn": {
+    "message": "Scannen van tabblad"
+  },
+  "p2pProgress": {
+    "message": "{got} van {total} delen ontvangen"
+  },
+  "p2pPastePh": {
+    "message": "Of plak VK1:... code hier"
+  },
+  "p2pMasterPassPh": {
+    "message": "Inkomend hoofdwachtwoord (indien nodig)"
+  },
+  "p2pApplyBtn": {
+    "message": "Samenvoegen in kluis"
+  },
+  "toastMergeDone": {
+    "message": "Samengevoegd! +{added} nieuw, {updated} bijgewerkt."
+  },
+  "toastCameraErr": {
+    "message": "Camera niet beschikbaar of geweigerd"
+  },
+  "toastInvalidTransfer": {
+    "message": "Ongeldige of onvolledige overdrachtsgegevens"
+  },
+  "ssoProviderLabel": {
+    "message": "Inlogmethode"
+  },
+  "ssoNone": {
+    "message": "Wachtwoord / Standaard"
+  },
+  "ssoWallet": {
+    "message": "Web3-wallet"
+  },
+  "ssoSignInWith": {
+    "message": "Inloggen met {provider}"
+  },
+  "ssoReminderTitle": {
+    "message": "Inloggen met {provider}"
+  },
+  "ssoReminderHint": {
+    "message": "Gebruik de knop {provider} op deze pagina"
+  },
+  "ssoSaveBarTitle": {
+    "message": "Inloggen met {provider} onthouden?"
+  },
+  "ssoHighlightBtn": {
+    "message": "Knop tonen"
+  },
+  "healthSharedWith": {
+    "message": "Zelfde wachtwoord als: {names}"
+  },
+  "tagsFieldLabel": {
+    "message": "Tags (kommagescheiden)"
+  },
+  "tagsFieldPlaceholder": {
+    "message": "Crypto, Mail, Bank..."
+  },
+  "emptyTagFilter": {
+    "message": "Geen items met deze tag."
+  },
+  "optHideTotp": {
+    "message": "Verberg 2FA-codes met stippen tot klik (Privacymodus)"
+  },
+  "tipRevealTotp": {
+    "message": "Klik om 2FA-code te tonen"
+  },
+  "detailTotpTapReveal": {
+    "message": "2FA • Klik om te tonen"
+  },
+  "toastTotpCopiedHidden": {
+    "message": "2FA-code gekopieerd (verborgen)"
+  },
+  "syncPresetGithub": {
+    "message": "GitHub Gist (Gratis & Aanbevolen)"
+  },
+  "syncGistIdLabel": {
+    "message": "Gist-ID (optioneel — automatisch aangemaakt)"
+  },
+  "syncGistIdPlaceholder": {
+    "message": "Leeg laten om automatisch te zoeken of aan te maken"
+  },
+  "syncGistTokenLabel": {
+    "message": "GitHub-token (alleen gist-scope)"
+  },
+  "syncGistCreateTokenBtn": {
+    "message": "GitHub-token aanmaken (gist) ↗"
+  },
+  "syncGistHint": {
+    "message": "100% gratis & versleuteld (AES-256-GCM). Maak een klassiek token aan met alleen 'gist' en plak het hieronder."
+  },
+  "optCompactCards": {
+    "message": "Compacte lijstkaarten"
+  },
+  "shortcutsCardTitle": {
+    "message": "Sneltoetsen"
+  },
+  "shortcutsCardDesc": {
+    "message": "Werken in elke toetsenbordindeling in het pop-upvenster en de detailweergave."
+  },
+  "kbdSearchDesc": {
+    "message": "Zoekbalk focussen"
+  },
+  "kbdNavDesc": {
+    "message": "Item selecteren"
+  },
+  "kbdOpenDesc": {
+    "message": "Selectie openen of invullen"
+  },
+  "kbdCopyLoginDesc": {
+    "message": "Gebruikersnaam kopiëren"
+  },
+  "kbdCopyPassDesc": {
+    "message": "Wachtwoord kopiëren"
+  },
+  "kbdCopyTotpDesc": {
+    "message": "2FA-code kopiëren"
+  },
+  "kbdNewEntryDesc": {
+    "message": "Nieuw item toevoegen"
+  },
+  "kbdGlobalFillDesc": {
+    "message": "Actieve pagina invullen (globaal)"
+  },
+  "kbdGlobalLockDesc": {
+    "message": "Kluis vergrendelen (globaal)"
+  },
+  "setupGistBtn": {
+    "message": "Inloggen via GitHub Gist"
+  },
+  "setupGistTitle": {
+    "message": "Bestaande GitHub Gist verbinden"
+  },
+  "setupGistTokenPh": {
+    "message": "GitHub-token (ghp_...) of SKGH:...-koppelingscode"
+  },
+  "setupGistConnectBtn": {
+    "message": "Downloaden & Ontgrendelen"
+  },
+  "setupGistCancelBtn": {
+    "message": "Terug"
+  },
+  "setupGistLoading": {
+    "message": "Versleutelde kluis downloaden van GitHub..."
+  },
+  "pairDeviceBtn": {
+    "message": "2e apparaat koppelen (QR / Code)"
+  },
+  "pairDeviceTitle": {
+    "message": "2e apparaat koppelen via GitHub Gist"
+  },
+  "pairDeviceHint": {
+    "message": "Scan deze QR of kopieer de code naar uw telefoon of andere browser. Bevat alleen het gist-token."
+  },
+  "pairCopyCodeBtn": {
+    "message": "Koppelingscode kopiëren"
+  },
+  "pairCloseBtn": {
+    "message": "Sluiten"
+  },
+  "toastPairCodeCopied": {
+    "message": "Koppelingscode gekopieerd (houd geheim!)"
+  },
+  "toastPairCodeApplied": {
+    "message": "Code toegepast! Voer hoofdwachtwoord in of synchroniseer."
+  },
+  "toastSaltAligned": {
+    "message": "Sync-sleutels gelijkgesteld — geen wachtwoordmeldingen meer!"
+  },
+  "toastSaltAlignedBio": {
+    "message": "Sleutels gelijkgesteld! Koppel vingerafdruk opnieuw in Beveiliging."
+  },
+  "healthAuditBtnTitle": {
+    "message": "Wachtwoordstatus"
+  },
+  "sortBtnTitle": {
+    "message": "Sorteervolgorde"
+  },
+  "sortRecent": {
+    "message": "Recent"
+  },
+  "sortName": {
+    "message": "A–Z"
+  },
+  "sortUpdated": {
+    "message": "Bewerkt"
+  },
+  "optFavoritesStrip": {
+    "message": "Favorietenbalk onder zoeken"
+  },
+  "kdfLabel": {
+    "message": "Versleuteling (KDF)"
+  },
+  "kdfUpgradeBtn": {
+    "message": "Upgraden naar Argon2id (v2)"
+  },
+  "kdfUpgradeDesc": {
+    "message": "Versleutelt de kluis opnieuw met Argon2id (64 MB, 3 iteraties) voor sterkere GPU-bescherming."
+  },
+  "kdfUpgradeConfirmBtn": {
+    "message": "Nu upgraden"
+  },
+  "toastKdfUpgraded": {
+    "message": "Kluis geüpgraded naar Argon2id (v2)!"
+  },
+  "toastKdfUpgradedBio": {
+    "message": "Geüpgraded naar Argon2id (v2)! Koppel biometrie opnieuw."
+  },
+  "tabCards": {
+    "message": "Kaarten"
+  },
+  "typeCard": {
+    "message": "Kaart"
+  },
+  "cardTag": {
+    "message": "KAART"
+  },
+  "otpTypeLabel": {
+    "message": "2FA-type"
+  },
+  "hotpCounterLabel": {
+    "message": "Teller"
+  },
+  "hotpNextBtn": {
+    "message": "Volgende ↻"
+  },
+  "toastHotpNext": {
+    "message": "HOTP-teller verhoogd (#{counter})"
+  },
+  "cardHolderLabel": {
+    "message": "Kaarthouder"
+  },
+  "cardNumberLabel": {
+    "message": "Kaartnummer"
+  },
+  "cardExpiryLabel": {
+    "message": "Vervaldatum"
+  },
+  "cardExpMonthLabel": {
+    "message": "Maand (MM)"
+  },
+  "cardExpYearLabel": {
+    "message": "Jaar (JJ)"
+  },
+  "cardCvvLabel": {
+    "message": "CVV / CVC"
+  },
+  "cardPinLabel": {
+    "message": "PIN (optioneel)"
+  },
+  "fillCardBtn": {
+    "message": "Kaart op site invullen"
+  },
+  "toastCardFilled": {
+    "message": "Kaartgegevens op pagina ingevuld"
+  },
+  "toastNoCardFields": {
+    "message": "Geen betaalkaartvelden gevonden op deze pagina"
+  },
+  "toastCardNumCopied": {
+    "message": "Kaartnummer gekopieerd"
+  },
+  "toastCardHolderCopied": {
+    "message": "Kaarthouder gekopieerd"
+  },
+  "toastCardExpCopied": {
+    "message": "Vervaldatum gekopieerd"
+  },
+  "toastCardCvvCopied": {
+    "message": "CVV gekopieerd"
+  },
+  "toastCardPinCopied": {
+    "message": "PIN gekopieerd"
+  },
+  "attachmentsTitle": {
+    "message": "Versleutelde bijlagen (max. 1 MB)"
+  },
+  "attachFileBtn": {
+    "message": "+ Bestand bijvoegen"
+  },
+  "attachmentSingleLabel": {
+    "message": "Bestand"
+  },
+  "downloadAttachmentBtn": {
+    "message": "Ontsleuteld bestand downloaden"
+  },
+  "storageCardTitle": {
+    "message": "Opslag van bijlagen"
+  },
+  "storageUsageSummary": {
+    "message": "{count} bestanden · {used} / {max}"
+  },
+  "toastAttachmentAdded": {
+    "message": "Bijgevoegd: {name}"
+  },
+  "toastAttachmentDownloaded": {
+    "message": "Bestand ontsleuteld en gedownload"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "Bestand overschrijdt de limiet van 1 MB"
+  },
+  "toastAttachmentQuotaExceeded": {
+    "message": "Kluislimiet voor bijlagen (5 MB) overschreden"
+  },
+  "toastP2pSkippedAttachments": {
+    "message": "Bijlagen ({count}) overgeslagen in QR — synchroniseer via Gist/WebDAV of back-up"
+  },
+  "tabIdentity": {
+    "message": "Identiteit"
+  },
+  "typeIdentity": {
+    "message": "Identiteit"
+  },
+  "identityTag": {
+    "message": "ID"
+  },
+  "idFullNameLabel": {
+    "message": "Volledige naam"
+  },
+  "idEmailLabel": {
+    "message": "E-mail"
+  },
+  "idPhoneLabel": {
+    "message": "Telefoon"
+  },
+  "idCompanyLabel": {
+    "message": "Bedrijf"
+  },
+  "idAddressLabel": {
+    "message": "Adres"
+  },
+  "idCityLabel": {
+    "message": "Stad"
+  },
+  "idPostalLabel": {
+    "message": "Postcode"
+  },
+  "idCountryLabel": {
+    "message": "Land"
+  },
+  "idNumberLabel": {
+    "message": "ID- / Paspoortnummer"
+  },
+  "fillIdentityBtn": {
+    "message": "Identiteit op site invullen"
+  },
+  "toastIdentityFilled": {
+    "message": "Identiteitsgegevens ingevuld op pagina"
+  },
+  "toastNoIdentityFields": {
+    "message": "Geen identiteits- of adresvelden gevonden op deze pagina"
+  },
+  "toastIdFieldCopied": {
+    "message": "{label} gekopieerd"
+  },
+  "verifyBackupBtn": {
+    "message": "Back-up verifiëren"
+  },
+  "verifyBackupTitle": {
+    "message": "Back-upverificatie (alleen-lezen)"
+  },
+  "verifyBackupDesc": {
+    "message": "Test het ontsleutelen van een .skdb/.vkdb-bestand in het geheugen zonder uw kluis te wijzigen."
+  },
+  "verifyBackupRunBtn": {
+    "message": "Back-up controleren"
+  },
+  "verifyBackupOk": {
+    "message": "Back-up geldig · {kdf} · {total} items ({logins} logins, {cards} kaarten, {identities} ID's, {notes} notities) · {attachments} bestanden"
+  },
+  "verifyBackupBadPass": {
+    "message": "Onjuist hoofdwachtwoord voor dit back-upbestand"
+  },
+  "verifyBackupInvalidFile": {
+    "message": "Bestand is geen geldige SovKey-back-up (.skdb / .vkdb)"
+  }
+}
