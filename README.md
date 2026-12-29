@@ -1,8 +1,16 @@
-# SovKey — Sovereign Open-Source Password, 2FA & Passkey Manager (`v2.3.0`)
+# SovKey — Sovereign Open-Source Password, 2FA & Passkey Manager
 
 **SovKey** (*Sovereign Key*) is a zero-knowledge, local-first password manager, 2FA authenticator (TOTP + HOTP), Passkey provider, payment card & identity wallet, and encrypted file vault for **Brave / Chrome**, **Firefox**, and **Android** — completely free, without proprietary servers or paywalled security features.
 
 ---
+
+## Download & Install
+
+* **Android (API 26–36):** Download `sovkey-android-v2.3.1.apk` from the [Latest GitHub Release](https://github.com/cryptorecluse/sovkey/releases/latest) (SHA-256 checksums included).
+  * **Auto-updates via Obtainium:** Add `https://github.com/cryptorecluse/sovkey` in [Obtainium](https://obtainium.imranr.dev/) to receive updates directly from GitHub Releases.
+  * **F-Droid:** Official packaging request submitted (pending review).
+* **Firefox:** Download `sovkey-firefox-v2.3.0.zip` from [Release v2.3.0](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.0) *(official Firefox Add-ons listing pending Mozilla review)*.
+* **Brave / Chrome:** Download `sovkey-chrome-v2.3.0.zip` from [Release v2.3.0](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.0), extract it, open `brave://extensions` or `chrome://extensions`, enable **Developer Mode**, and click **Load unpacked**.
 
 ## Core Features
 
