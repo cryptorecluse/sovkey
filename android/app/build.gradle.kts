@@ -23,8 +23,8 @@ android {
         applicationId = "dev.sovkey.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 29
-        versionName = "2.3.0"
+        versionCode = 30
+        versionName = "2.3.1"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -49,10 +49,8 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = if (hasReleaseKeystore) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
             }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -78,6 +76,11 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     packaging {

@@ -146,7 +146,7 @@ try {
 if ($Aab) {
     $BuiltAab = Join-Path $ProjectDir "app\build\outputs\bundle\release\app-release.aab"
     if (-not (Test-Path $BuiltAab)) { throw "AAB not found at $BuiltAab" }
-    $OutAab = Join-Path $ParentDir "sovkey-android-v2.3.0.aab"
+    $OutAab = Join-Path $ParentDir "sovkey-android-v2.3.1.aab"
     Copy-Item -Path $BuiltAab -Destination $OutAab -Force
     $SizeMb = [Math]::Round((Get-Item $OutAab).Length / 1MB, 2)
     Write-Host ""
@@ -161,7 +161,7 @@ $BuiltApk = if ($Debug) {
 }
 if (-not (Test-Path $BuiltApk)) { throw "APK not found at $BuiltApk" }
 
-$OutApk = Join-Path $ParentDir "sovkey-android-v2.3.0.apk"
+$OutApk = Join-Path $ParentDir "sovkey-android-v2.3.1.apk"
 Copy-Item -Path $BuiltApk -Destination $OutApk -Force
 $SizeMb = [Math]::Round((Get-Item $OutApk).Length / 1MB, 2)
 Write-Host ""
