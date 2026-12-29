@@ -12,6 +12,19 @@
 * **Firefox:** Download `sovkey-firefox-v2.3.0.zip` from [Release v2.3.0](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.0) *(official Firefox Add-ons listing pending Mozilla review)*.
 * **Brave / Chrome:** Download `sovkey-chrome-v2.3.0.zip` from [Release v2.3.0](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.0), extract it, open `brave://extensions` or `chrome://extensions`, enable **Developer Mode**, and click **Load unpacked**.
 
+## Screenshots
+
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="230" alt="SovKey Android screenshot 1" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="230" alt="SovKey Android screenshot 2" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="230" alt="SovKey Android screenshot 3" />
+</p>
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="230" alt="SovKey Android screenshot 4" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="230" alt="SovKey Android screenshot 5" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="230" alt="SovKey Android screenshot 6" />
+</p>
+
 ## Core Features
 
 | Category | Capabilities |
