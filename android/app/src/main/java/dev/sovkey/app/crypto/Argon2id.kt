@@ -224,6 +224,11 @@ object Argon2id {
         return ((startPos.toLong() + relPos) % laneLength.toLong()).toInt()
     }
 
+    const val MAX_MEMORY_KIB = 524_288
+    const val MAX_ITERATIONS = 20
+    const val MAX_PARALLELISM = 16
+    const val MAX_OUTPUT_LENGTH = 1024
+
     fun hash(
         password: ByteArray,
         salt: ByteArray,
@@ -234,118 +239,134 @@ object Argon2id {
         secret: ByteArray = ByteArray(0),
         associatedData: ByteArray = ByteArray(0)
     ): ByteArray {
-        val tCost = iterations.coerceAtLeast(1)
-        val lanes = parallelism.coerceAtLeast(1)
-        val mCost = memoryKiB.coerceAtLeast(8 * lanes)
-        val outLen = outputLength.coerceAtLeast(4)
+        require(iterations in 1..MAX_ITERATIONS) { "Unsupported Argon2id iterations: $iterations" }
+        require(parallelism in 1..MAX_PARALLELISM) { "Unsupported Argon2id parallelism: $parallelism" }
+        val minMem = 8 * parallelism
+        require(memoryKiB in minMem..MAX_MEMORY_KIB) { "Unsupported Argon2id memoryKiB: $memoryKiB" }
+        require(outputLength in 4..MAX_OUTPUT_LENGTH) { "Unsupported Argon2id outputLength: $outputLength" }
+
+        val tCost = iterations
+        val lanes = parallelism
+        val mCost = memoryKiB
+        val outLen = outputLength
 
         val h0Len = 40 + password.size + salt.size + secret.size + associatedData.size
         val h0In = ByteArray(h0Len)
-        var off = 0
-        storeLE32(h0In, off, lanes); off += 4
-        storeLE32(h0In, off, outLen); off += 4
-        storeLE32(h0In, off, mCost); off += 4
-        storeLE32(h0In, off, tCost); off += 4
-        storeLE32(h0In, off, 0x13); off += 4
-        storeLE32(h0In, off, 2); off += 4
-        storeLE32(h0In, off, password.size); off += 4
-        if (password.isNotEmpty()) { System.arraycopy(password, 0, h0In, off, password.size); off += password.size }
-        storeLE32(h0In, off, salt.size); off += 4
-        if (salt.isNotEmpty()) { System.arraycopy(salt, 0, h0In, off, salt.size); off += salt.size }
-        storeLE32(h0In, off, secret.size); off += 4
-        if (secret.isNotEmpty()) { System.arraycopy(secret, 0, h0In, off, secret.size); off += secret.size }
-        storeLE32(h0In, off, associatedData.size); off += 4
-        if (associatedData.isNotEmpty()) { System.arraycopy(associatedData, 0, h0In, off, associatedData.size) }
-
-        val h0 = blake2b(h0In, 64)
-        h0In.fill(0)
-
+        var h0 = ByteArray(0)
         val segmentLength = mCost / (lanes * 4)
         val laneLength = segmentLength * 4
-        val memBlocks = laneLength * lanes
-
+        val memBlocksLong = laneLength.toLong() * lanes.toLong()
+        require(memBlocksLong > 0L && memBlocksLong * 128L <= Int.MAX_VALUE.toLong()) {
+            "Argon2id memory allocation overflow"
+        }
+        val memBlocks = memBlocksLong.toInt()
         val mem = LongArray(memBlocks * 128)
         val seed = ByteArray(72)
-        System.arraycopy(h0, 0, seed, 0, 64)
-
-        for (l in 0 until lanes) {
-            for (idx in 0 until 2) {
-                storeLE32(seed, 64, idx)
-                storeLE32(seed, 68, l)
-                val blkBytes = blake2bLong(seed, 1024)
-                val base = (l * laneLength + idx) * 128
-                for (w in 0 until 128) mem[base + w] = loadLE64(blkBytes, w shl 3)
-            }
-        }
-
         val zero = LongArray(128)
         val inp = LongArray(128)
         val addr = LongArray(128)
         val rBuf = LongArray(128)
         val zBuf = LongArray(128)
+        val finalBlk = LongArray(128)
+        val finalBytes = ByteArray(1024)
 
-        for (pass in 0 until tCost) {
-            for (slice in 0 until 4) {
-                val dataInd = pass == 0 && slice < 2
-                for (lane in 0 until lanes) {
-                    if (dataInd) {
-                        inp.fill(0L)
-                        inp[0] = pass.toLong()
-                        inp[1] = lane.toLong()
-                        inp[2] = slice.toLong()
-                        inp[3] = memBlocks.toLong()
-                        inp[4] = tCost.toLong()
-                        inp[5] = 2L
-                    }
-                    val startIdx = if (pass == 0 && slice == 0) 2 else 0
-                    for (idx in startIdx until segmentLength) {
-                        val curOff = slice * segmentLength + idx
-                        val prevOff = if (curOff == 0) laneLength - 1 else curOff - 1
-                        val pr: Long
+        try {
+            var off = 0
+            storeLE32(h0In, off, lanes); off += 4
+            storeLE32(h0In, off, outLen); off += 4
+            storeLE32(h0In, off, mCost); off += 4
+            storeLE32(h0In, off, tCost); off += 4
+            storeLE32(h0In, off, 0x13); off += 4
+            storeLE32(h0In, off, 2); off += 4
+            storeLE32(h0In, off, password.size); off += 4
+            if (password.isNotEmpty()) { System.arraycopy(password, 0, h0In, off, password.size); off += password.size }
+            storeLE32(h0In, off, salt.size); off += 4
+            if (salt.isNotEmpty()) { System.arraycopy(salt, 0, h0In, off, salt.size); off += salt.size }
+            storeLE32(h0In, off, secret.size); off += 4
+            if (secret.isNotEmpty()) { System.arraycopy(secret, 0, h0In, off, secret.size); off += secret.size }
+            storeLE32(h0In, off, associatedData.size); off += 4
+            if (associatedData.isNotEmpty()) { System.arraycopy(associatedData, 0, h0In, off, associatedData.size) }
+
+            h0 = blake2b(h0In, 64)
+            h0In.fill(0)
+            System.arraycopy(h0, 0, seed, 0, 64)
+
+            for (l in 0 until lanes) {
+                for (idx in 0 until 2) {
+                    storeLE32(seed, 64, idx)
+                    storeLE32(seed, 68, l)
+                    val blkBytes = blake2bLong(seed, 1024)
+                    val base = (l * laneLength + idx) * 128
+                    for (w in 0 until 128) mem[base + w] = loadLE64(blkBytes, w shl 3)
+                    blkBytes.fill(0)
+                }
+            }
+
+            for (pass in 0 until tCost) {
+                for (slice in 0 until 4) {
+                    val dataInd = pass == 0 && slice < 2
+                    for (lane in 0 until lanes) {
                         if (dataInd) {
-                            val ai = idx and 127
-                            if (ai == 0 || (pass == 0 && slice == 0 && idx == 2)) {
-                                inp[6] = inp[6] + 1L
-                                fillBlock(zero, 0, inp, 0, addr, 0, rBuf, zBuf, false)
-                                fillBlock(zero, 0, addr, 0, addr, 0, rBuf, zBuf, false)
-                            }
-                            pr = addr[ai]
-                        } else {
-                            pr = mem[(lane * laneLength + prevOff) * 128]
+                            inp.fill(0L)
+                            inp[0] = pass.toLong()
+                            inp[1] = lane.toLong()
+                            inp[2] = slice.toLong()
+                            inp[3] = memBlocks.toLong()
+                            inp[4] = tCost.toLong()
+                            inp[5] = 2L
                         }
-                        val j1 = pr and 0xFFFFFFFFL
-                        val j2 = pr ushr 32
-                        val refLane = if (pass == 0 && slice == 0) lane else (j2 % lanes.toLong()).toInt()
-                        val refIdx = indexAlpha(pass, slice, idx, laneLength, segmentLength, j1, refLane == lane)
-                        fillBlock(
-                            mem, (lane * laneLength + prevOff) * 128,
-                            mem, (refLane * laneLength + refIdx) * 128,
-                            mem, (lane * laneLength + curOff) * 128,
-                            rBuf, zBuf, pass != 0
-                        )
+                        val startIdx = if (pass == 0 && slice == 0) 2 else 0
+                        for (idx in startIdx until segmentLength) {
+                            val curOff = slice * segmentLength + idx
+                            val prevOff = if (curOff == 0) laneLength - 1 else curOff - 1
+                            val pr: Long
+                            if (dataInd) {
+                                val ai = idx and 127
+                                if (ai == 0 || (pass == 0 && slice == 0 && idx == 2)) {
+                                    inp[6] = inp[6] + 1L
+                                    fillBlock(zero, 0, inp, 0, addr, 0, rBuf, zBuf, false)
+                                    fillBlock(zero, 0, addr, 0, addr, 0, rBuf, zBuf, false)
+                                }
+                                pr = addr[ai]
+                            } else {
+                                pr = mem[(lane * laneLength + prevOff) * 128]
+                            }
+                            val j1 = pr and 0xFFFFFFFFL
+                            val j2 = pr ushr 32
+                            val refLane = if (pass == 0 && slice == 0) lane else (j2 % lanes.toLong()).toInt()
+                            val refIdx = indexAlpha(pass, slice, idx, laneLength, segmentLength, j1, refLane == lane)
+                            fillBlock(
+                                mem, (lane * laneLength + prevOff) * 128,
+                                mem, (refLane * laneLength + refIdx) * 128,
+                                mem, (lane * laneLength + curOff) * 128,
+                                rBuf, zBuf, pass != 0
+                            )
+                        }
                     }
                 }
             }
+
+            val firstEnd = (laneLength - 1) * 128
+            System.arraycopy(mem, firstEnd, finalBlk, 0, 128)
+            for (l in 1 until lanes) {
+                val lEnd = (l * laneLength + laneLength - 1) * 128
+                for (i in 0 until 128) finalBlk[i] = finalBlk[i] xor mem[lEnd + i]
+            }
+
+            for (w in 0 until 128) storeLE64(finalBytes, w shl 3, finalBlk[w])
+            return blake2bLong(finalBytes, outLen)
+        } finally {
+            h0In.fill(0)
+            h0.fill(0)
+            seed.fill(0)
+            mem.fill(0L)
+            zero.fill(0L)
+            inp.fill(0L)
+            addr.fill(0L)
+            rBuf.fill(0L)
+            zBuf.fill(0L)
+            finalBlk.fill(0L)
+            finalBytes.fill(0)
         }
-
-        val finalBlk = LongArray(128)
-        val firstEnd = (laneLength - 1) * 128
-        System.arraycopy(mem, firstEnd, finalBlk, 0, 128)
-        for (l in 1 until lanes) {
-            val lEnd = (l * laneLength + laneLength - 1) * 128
-            for (i in 0 until 128) finalBlk[i] = finalBlk[i] xor mem[lEnd + i]
-        }
-
-        val finalBytes = ByteArray(1024)
-        for (w in 0 until 128) storeLE64(finalBytes, w shl 3, finalBlk[w])
-
-        mem.fill(0L)
-        finalBlk.fill(0L)
-        rBuf.fill(0L)
-        zBuf.fill(0L)
-
-        val result = blake2bLong(finalBytes, outLen)
-        finalBytes.fill(0)
-        return result
     }
 }

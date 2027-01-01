@@ -640,6 +640,8 @@ if (typeof importScripts === "function") {
     }
 
     webdavSyncInFlight = true;
+    const preSyncAesKey = ctx.aesKey;
+    const preSyncBundleIv = (await ext.storage.local.get(STORAGE_VAULT))[STORAGE_VAULT]?.iv || "";
     try {
       if (ext.alarms) {
         ext.alarms.clear(ALARM_WEBDAV_SYNC).catch(() => {});
@@ -684,12 +686,26 @@ if (typeof importScripts === "function") {
             }
           } catch (_) {}
         }
+
+        // Re-read current local storage in case edits landed while network sync was in-flight
+        let finalVault = res.vault;
+        let localMutatedDuringSync = false;
+        const latestRawBundle = (await ext.storage.local.get(STORAGE_VAULT))[STORAGE_VAULT];
+        if (latestRawBundle && (latestRawBundle.iv || "") !== preSyncBundleIv) {
+          try {
+            const latestLocalVault = await globalThis.VaultCrypto.decryptVault(latestRawBundle, preSyncAesKey);
+            finalVault = globalThis.VaultSync.mergeVaults(latestLocalVault, res.vault).vault;
+            localMutatedDuringSync = true;
+            webdavPendingResync = true;
+          } catch (_) {}
+        }
+
         const cfgChanged =
           Boolean(overrideConfig) ||
           Boolean(res.saltAdopted) ||
           finalCfg.url !== (ctx.vault?.meta?.webdav?.url || "");
-        if (res.changedLocal !== false || cfgChanged) {
-          ctx.vault = res.vault;
+        if (res.changedLocal !== false || cfgChanged || localMutatedDuringSync) {
+          ctx.vault = finalVault;
           if (!ctx.vault.meta || typeof ctx.vault.meta !== "object") ctx.vault.meta = {};
           ctx.vault.meta.webdav = finalCfg;
           await saveUnlockedContext(ctx, false);

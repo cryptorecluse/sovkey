@@ -950,7 +950,9 @@
       btnEnable.disabled = false;
       btnDisable.classList.add("hidden");
     } else {
-      statusEl.textContent = t("bioUnavailableDesc");
+      statusEl.textContent = window.VaultBiometric.isFirefoxUnsupported?.()
+        ? t("bioErrFirefox")
+        : t("bioUnavailableDesc");
       btnEnable.textContent = t("bioUnavailableBtn");
       btnEnable.disabled = true;
       btnDisable.classList.add("hidden");

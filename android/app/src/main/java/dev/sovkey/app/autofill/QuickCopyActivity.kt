@@ -294,8 +294,9 @@ class QuickCopyActivity : FragmentActivity() {
                                                     }
                                                 }
                                                 if (totpRes != null) {
+                                                    val displayCode = if (settings.hideTotpCodes) "••• •••" else totpRes.formatted
                                                     Text(
-                                                        if (totpRes.isHotp) "${totpRes.formatted} (#${totpRes.counter})" else "${totpRes.formatted} (${totpRes.remaining}${s.secSuffix})",
+                                                        if (totpRes.isHotp) "$displayCode (#${totpRes.counter})" else "$displayCode (${totpRes.remaining}${s.secSuffix})",
                                                         fontFamily = FontFamily.Monospace,
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 13.sp,
@@ -369,7 +370,10 @@ class QuickCopyActivity : FragmentActivity() {
                                                     }
                                                     if (totpRes != null) {
                                                         Button(
-                                                            onClick = { copyAndReturn(totpRes.code, "2FA (${totpRes.formatted})", true) },
+                                                            onClick = {
+                                                                val lbl = if (settings.hideTotpCodes) "2FA" else "2FA (${totpRes.formatted})"
+                                                                copyAndReturn(totpRes.code, lbl, true)
+                                                            },
                                                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                                                             modifier = Modifier.weight(1f)
                                                         ) { Text("2FA", fontSize = 12.sp, maxLines = 1) }

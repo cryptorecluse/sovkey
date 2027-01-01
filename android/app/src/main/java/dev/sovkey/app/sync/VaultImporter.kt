@@ -204,7 +204,11 @@ object VaultImporter {
     }
 
     private fun parseJsonImport(text: String): ImportResult {
-        val obj = JSONObject(text)
+        val obj = if (text.startsWith("[")) {
+            JSONObject().put("items", JSONArray(text))
+        } else {
+            JSONObject(text)
+        }
         val fmt = obj.optString("format")
         if (fmt == "sovkey-encrypted" || fmt == "vaultkey-encrypted") {
             throw IllegalArgumentException("Use Smart Merge (.skdb / .vkdb) for encrypted SovKey backups")
@@ -633,27 +637,61 @@ object VaultImporter {
         var updated = 0
         val now = System.currentTimeMillis()
 
+        fun normType(item: VaultItem): String = when {
+            item.isCard -> "card"
+            item.isIdentity -> "identity"
+            item.isNote -> "note"
+            else -> "login"
+        }
+        fun normExpMonth(raw: String?): String =
+            raw.orEmpty().filter { it.isDigit() }.trimStart('0').ifEmpty {
+                if (raw.orEmpty().any { it.isDigit() }) "0" else ""
+            }
+        fun normExpYear(raw: String?): String =
+            raw.orEmpty().filter { it.isDigit() }.takeLast(2)
+
         for (imp in imported) {
+            val impType = normType(imp)
             val impName = imp.name.trim().lowercase()
             val impUser = imp.username.trim().lowercase()
             val impSecret = imp.totp?.secret.orEmpty()
 
-            // Skip exact duplicate
+            // Skip exact duplicate (type-aware)
             val exactDup = current.any { ex ->
-                ex.isActive &&
-                    ex.name.trim().lowercase() == impName &&
-                    ex.username.trim().lowercase() == impUser &&
-                    (imp.password.isEmpty() || ex.password == imp.password) &&
-                    (impSecret.isEmpty() || ex.totp?.secret == impSecret)
+                if (!ex.isActive || normType(ex) != impType) return@any false
+                when (impType) {
+                    "card" -> {
+                        CardUtils.cleanNumber(ex.card?.number) == CardUtils.cleanNumber(imp.card?.number) &&
+                            normExpMonth(ex.card?.expMonth) == normExpMonth(imp.card?.expMonth) &&
+                            normExpYear(ex.card?.expYear) == normExpYear(imp.card?.expYear)
+                    }
+                    "identity" -> {
+                        ex.name.trim().lowercase() == impName &&
+                            ex.identity?.fullName.orEmpty().trim().equals(imp.identity?.fullName.orEmpty().trim(), ignoreCase = true) &&
+                            ex.identity?.email.orEmpty().trim().equals(imp.identity?.email.orEmpty().trim(), ignoreCase = true) &&
+                            ex.identity?.idNumber.orEmpty().trim() == imp.identity?.idNumber.orEmpty().trim()
+                    }
+                    "note" -> {
+                        ex.name.trim().lowercase() == impName && ex.notes == imp.notes
+                    }
+                    else -> {
+                        ex.name.trim().lowercase() == impName &&
+                            ex.username.trim().lowercase() == impUser &&
+                            (imp.password.isEmpty() || ex.password == imp.password) &&
+                            (impSecret.isEmpty() || ex.totp?.secret == impSecret)
+                    }
+                }
             }
             if (exactDup) continue
 
             // If importing pure 2FA (no password), try attaching to existing login with same name/user without 2FA
-            if (imp.totp != null && imp.password.isEmpty()) {
+            if (impType == "login" && imp.totp != null && imp.password.isEmpty()) {
                 val matchIdx = current.indexOfFirst { ex ->
-                    ex.isActive && !ex.isNote && ex.totp == null &&
-                        (ex.name.trim().lowercase().contains(impName) || impName.contains(ex.name.trim().lowercase())) &&
-                        (impUser.isEmpty() || ex.username.trim().lowercase() == impUser)
+                    if (!ex.isActive || ex.isNote || ex.isCard || ex.isIdentity || ex.totp != null) return@indexOfFirst false
+                    val exName = ex.name.trim().lowercase()
+                    val nameMatches = exName == impName ||
+                        (impName.length >= 3 && exName.length >= 3 && (exName.contains(impName) || impName.contains(exName)))
+                    nameMatches && (impUser.isEmpty() || ex.username.trim().lowercase() == impUser)
                 }
                 if (matchIdx >= 0) {
                     current[matchIdx] = current[matchIdx].copy(totp = imp.totp, updatedAt = now)

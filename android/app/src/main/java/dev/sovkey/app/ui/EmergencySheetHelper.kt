@@ -1,8 +1,11 @@
 package dev.sovkey.app.ui
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.print.PrintAttributes
 import android.print.PrintManager
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -14,6 +17,23 @@ object EmergencySheetHelper {
 
     // Retain temporary WebView reference until print job starts so Android doesn't GC it mid-load
     private var activeWebView: WebView? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var timeoutRunnable: Runnable? = null
+
+    private fun releaseWebView(target: WebView?, destroy: Boolean) {
+        timeoutRunnable?.let { mainHandler.removeCallbacks(it) }
+        timeoutRunnable = null
+        if (target == null || activeWebView === target) {
+            val prev = activeWebView
+            activeWebView = null
+            if (destroy && prev != null) {
+                try {
+                    prev.stopLoading()
+                    prev.destroy()
+                } catch (_: Exception) {}
+            }
+        }
+    }
 
     fun printSheet(
         context: Context,
@@ -113,6 +133,7 @@ object EmergencySheetHelper {
             """.trimIndent()
         }
 
+        releaseWebView(null, destroy = true)
         val wv = WebView(context).apply {
             settings.javaScriptEnabled = false
             settings.allowFileAccess = false
@@ -120,13 +141,28 @@ object EmergencySheetHelper {
             settings.domStorageEnabled = false
         }
         activeWebView = wv
+        val timeout = Runnable { releaseWebView(wv, destroy = true) }
+        timeoutRunnable = timeout
+        mainHandler.postDelayed(timeout, 15_000L)
+
         wv.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = true
+            override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                releaseWebView(wv, destroy = true)
+            }
             override fun onPageFinished(view: WebView?, url: String?) {
-                val pm = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return
-                val adapter = wv.createPrintDocumentAdapter("SovKey-Emergency-Sheet")
-                pm.print("SovKey Emergency Sheet", adapter, PrintAttributes.Builder().build())
-                activeWebView = null
+                val pm = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager
+                if (pm == null) {
+                    releaseWebView(wv, destroy = true)
+                    return
+                }
+                try {
+                    val adapter = wv.createPrintDocumentAdapter("SovKey-Emergency-Sheet")
+                    pm.print("SovKey Emergency Sheet", adapter, PrintAttributes.Builder().build())
+                    releaseWebView(wv, destroy = false)
+                } catch (_: Exception) {
+                    releaseWebView(wv, destroy = true)
+                }
             }
         }
         wv.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)

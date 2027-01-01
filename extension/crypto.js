@@ -1,5 +1,10 @@
 globalThis.VaultCrypto = (() => {
   const PBKDF2_ITERATIONS = 600000;
+  const MAX_PBKDF2_ITERATIONS = 5000000;
+  const MAX_ARGON2_MEMORY_KIB = 524288;
+  const MAX_ARGON2_ITERATIONS = 20;
+  const MAX_ARGON2_PARALLELISM = 16;
+  const MAX_ARGON2_OUTLEN = 1024;
   const SALT_LENGTH = 16;
   const IV_LENGTH = 12;
 
@@ -322,125 +327,171 @@ globalThis.VaultCrypto = (() => {
     return (startPos + relPos) % laneLength;
   }
 
+  function validateKdfParams(params) {
+    if (!params || typeof params !== "object") {
+      throw new Error("Missing KDF parameters");
+    }
+    if (String(params.kdf || "").toLowerCase() === "argon2id") {
+      const m = Number(params.memoryKiB);
+      const t = Number(params.iterations);
+      const p = Number(params.parallelism);
+      if (!Number.isInteger(t) || t < 1 || t > MAX_ARGON2_ITERATIONS) {
+        throw new Error(`Invalid Argon2id iterations: ${params.iterations}`);
+      }
+      if (!Number.isInteger(p) || p < 1 || p > MAX_ARGON2_PARALLELISM) {
+        throw new Error(`Invalid Argon2id parallelism: ${params.parallelism}`);
+      }
+      if (!Number.isInteger(m) || m < 8 * p || m > MAX_ARGON2_MEMORY_KIB) {
+        throw new Error(`Invalid Argon2id memoryKiB: ${params.memoryKiB}`);
+      }
+      return;
+    }
+    const iters = Number(params.iterations);
+    if (!Number.isInteger(iters) || iters < 1 || iters > MAX_PBKDF2_ITERATIONS) {
+      throw new Error(`Invalid PBKDF2 iterations: ${params.iterations}`);
+    }
+  }
+
   function argon2idRaw(passwordBytes, saltBytes, opts = {}) {
-    const tCost = Math.max(1, Number(opts.iterations ?? opts.tCost ?? ARGON2ID_DEFAULTS.iterations));
-    const mCost = Math.max(8, Number(opts.memoryKiB ?? opts.mCost ?? ARGON2ID_DEFAULTS.memoryKiB));
-    const lanes = Math.max(1, Number(opts.parallelism ?? opts.lanes ?? ARGON2ID_DEFAULTS.parallelism));
-    const outLen = Math.max(4, Number(opts.outLen ?? 32));
+    const tCost = Number(opts.iterations ?? opts.tCost ?? ARGON2ID_DEFAULTS.iterations);
+    const mCost = Number(opts.memoryKiB ?? opts.mCost ?? ARGON2ID_DEFAULTS.memoryKiB);
+    const lanes = Number(opts.parallelism ?? opts.lanes ?? ARGON2ID_DEFAULTS.parallelism);
+    const outLen = Number(opts.outLen ?? 32);
+    if (!Number.isInteger(tCost) || tCost < 1 || tCost > MAX_ARGON2_ITERATIONS) {
+      throw new Error(`Invalid Argon2id iterations: ${tCost}`);
+    }
+    if (!Number.isInteger(lanes) || lanes < 1 || lanes > MAX_ARGON2_PARALLELISM) {
+      throw new Error(`Invalid Argon2id parallelism: ${lanes}`);
+    }
+    if (!Number.isInteger(mCost) || mCost < 8 * lanes || mCost > MAX_ARGON2_MEMORY_KIB) {
+      throw new Error(`Invalid Argon2id memoryKiB: ${mCost}`);
+    }
+    if (!Number.isInteger(outLen) || outLen < 4 || outLen > MAX_ARGON2_OUTLEN) {
+      throw new Error(`Invalid Argon2id outLen: ${outLen}`);
+    }
+
     const secret = opts.secret || new Uint8Array(0);
     const ad = opts.ad || new Uint8Array(0);
 
     const h0In = new Uint8Array(40 + passwordBytes.length + saltBytes.length + secret.length + ad.length);
-    let off = 0;
-    writeLE32(h0In, off, lanes); off += 4;
-    writeLE32(h0In, off, outLen); off += 4;
-    writeLE32(h0In, off, mCost); off += 4;
-    writeLE32(h0In, off, tCost); off += 4;
-    writeLE32(h0In, off, 0x13); off += 4; // Argon2 v1.3
-    writeLE32(h0In, off, 2); off += 4;    // Argon2id = 2
-    writeLE32(h0In, off, passwordBytes.length); off += 4;
-    if (passwordBytes.length) { h0In.set(passwordBytes, off); off += passwordBytes.length; }
-    writeLE32(h0In, off, saltBytes.length); off += 4;
-    if (saltBytes.length) { h0In.set(saltBytes, off); off += saltBytes.length; }
-    writeLE32(h0In, off, secret.length); off += 4;
-    if (secret.length) { h0In.set(secret, off); off += secret.length; }
-    writeLE32(h0In, off, ad.length); off += 4;
-    if (ad.length) { h0In.set(ad, off); off += ad.length; }
-
-    const H0 = blake2b(h0In, 64);
-
-    let memBlocks = mCost < 8 * lanes ? 8 * lanes : mCost;
-    const segmentLength = Math.floor(memBlocks / (lanes * 4));
+    let H0 = null;
+    const segmentLength = Math.floor(mCost / (lanes * 4));
     const laneLength = segmentLength * 4;
-    memBlocks = laneLength * lanes;
-
+    const memBlocks = laneLength * lanes;
     const mem = new Uint32Array(memBlocks * 256);
     const seed = new Uint8Array(72);
-    seed.set(H0, 0);
-
-    for (let l = 0; l < lanes; l++) {
-      for (let idx = 0; idx < 2; idx++) {
-        writeLE32(seed, 64, idx);
-        writeLE32(seed, 68, l);
-        const blk = blake2bLong(seed, 1024);
-        const base = (l * laneLength + idx) * 256;
-        for (let w = 0; w < 256; w++) {
-          const j = w << 2;
-          mem[base + w] = (blk[j] | (blk[j + 1] << 8) | (blk[j + 2] << 16) | (blk[j + 3] << 24)) >>> 0;
-        }
-      }
-    }
-
     const zeroBlock = new Uint32Array(256);
     const inputBlock = new Uint32Array(256);
     const addrBlock = new Uint32Array(256);
     const R = new Uint32Array(256);
     const Z = new Uint32Array(256);
+    const finalBlock = new Uint32Array(256);
+    const finalBytes = new Uint8Array(1024);
 
-    for (let pass = 0; pass < tCost; pass++) {
-      for (let slice = 0; slice < 4; slice++) {
-        const dataIndependent = pass === 0 && slice < 2;
-        for (let lane = 0; lane < lanes; lane++) {
-          if (dataIndependent) {
-            inputBlock.fill(0);
-            inputBlock[0] = pass;
-            inputBlock[2] = lane;
-            inputBlock[4] = slice;
-            inputBlock[6] = memBlocks;
-            inputBlock[8] = tCost;
-            inputBlock[10] = 2; // Argon2id
+    try {
+      let off = 0;
+      writeLE32(h0In, off, lanes); off += 4;
+      writeLE32(h0In, off, outLen); off += 4;
+      writeLE32(h0In, off, mCost); off += 4;
+      writeLE32(h0In, off, tCost); off += 4;
+      writeLE32(h0In, off, 0x13); off += 4; // Argon2 v1.3
+      writeLE32(h0In, off, 2); off += 4;    // Argon2id = 2
+      writeLE32(h0In, off, passwordBytes.length); off += 4;
+      if (passwordBytes.length) { h0In.set(passwordBytes, off); off += passwordBytes.length; }
+      writeLE32(h0In, off, saltBytes.length); off += 4;
+      if (saltBytes.length) { h0In.set(saltBytes, off); off += saltBytes.length; }
+      writeLE32(h0In, off, secret.length); off += 4;
+      if (secret.length) { h0In.set(secret, off); off += secret.length; }
+      writeLE32(h0In, off, ad.length); off += 4;
+      if (ad.length) { h0In.set(ad, off); off += ad.length; }
+
+      H0 = blake2b(h0In, 64);
+      h0In.fill(0);
+      seed.set(H0, 0);
+
+      for (let l = 0; l < lanes; l++) {
+        for (let idx = 0; idx < 2; idx++) {
+          writeLE32(seed, 64, idx);
+          writeLE32(seed, 68, l);
+          const blk = blake2bLong(seed, 1024);
+          const base = (l * laneLength + idx) * 256;
+          for (let w = 0; w < 256; w++) {
+            const j = w << 2;
+            mem[base + w] = (blk[j] | (blk[j + 1] << 8) | (blk[j + 2] << 16) | (blk[j + 3] << 24)) >>> 0;
           }
-          const startIdx = pass === 0 && slice === 0 ? 2 : 0;
-          for (let idx = startIdx; idx < segmentLength; idx++) {
-            const curOffset = slice * segmentLength + idx;
-            const prevOffset = curOffset === 0 ? laneLength - 1 : curOffset - 1;
-            let J1, J2;
+          blk.fill(0);
+        }
+      }
+
+      for (let pass = 0; pass < tCost; pass++) {
+        for (let slice = 0; slice < 4; slice++) {
+          const dataIndependent = pass === 0 && slice < 2;
+          for (let lane = 0; lane < lanes; lane++) {
             if (dataIndependent) {
-              const addrIdx = idx & 127;
-              if (addrIdx === 0 || (pass === 0 && slice === 0 && idx === 2)) {
-                inputBlock[12] = (inputBlock[12] + 1) >>> 0;
-                if (inputBlock[12] === 0) inputBlock[13] = (inputBlock[13] + 1) >>> 0;
-                argonFillBlock(zeroBlock, 0, inputBlock, 0, addrBlock, 0, R, Z, false);
-                argonFillBlock(zeroBlock, 0, addrBlock, 0, addrBlock, 0, R, Z, false);
-              }
-              J1 = addrBlock[addrIdx << 1];
-              J2 = addrBlock[(addrIdx << 1) + 1];
-            } else {
-              const prevBase = (lane * laneLength + prevOffset) * 256;
-              J1 = mem[prevBase];
-              J2 = mem[prevBase + 1];
+              inputBlock.fill(0);
+              inputBlock[0] = pass;
+              inputBlock[2] = lane;
+              inputBlock[4] = slice;
+              inputBlock[6] = memBlocks;
+              inputBlock[8] = tCost;
+              inputBlock[10] = 2; // Argon2id
             }
-            const refLane = pass === 0 && slice === 0 ? lane : (J2 % lanes);
-            const refIdx = argonIndexAlpha(pass, slice, idx, laneLength, segmentLength, J1, refLane === lane);
-            argonFillBlock(
-              mem, (lane * laneLength + prevOffset) * 256,
-              mem, (refLane * laneLength + refIdx) * 256,
-              mem, (lane * laneLength + curOffset) * 256,
-              R, Z, pass !== 0
-            );
+            const startIdx = pass === 0 && slice === 0 ? 2 : 0;
+            for (let idx = startIdx; idx < segmentLength; idx++) {
+              const curOffset = slice * segmentLength + idx;
+              const prevOffset = curOffset === 0 ? laneLength - 1 : curOffset - 1;
+              let J1, J2;
+              if (dataIndependent) {
+                const addrIdx = idx & 127;
+                if (addrIdx === 0 || (pass === 0 && slice === 0 && idx === 2)) {
+                  inputBlock[12] = (inputBlock[12] + 1) >>> 0;
+                  if (inputBlock[12] === 0) inputBlock[13] = (inputBlock[13] + 1) >>> 0;
+                  argonFillBlock(zeroBlock, 0, inputBlock, 0, addrBlock, 0, R, Z, false);
+                  argonFillBlock(zeroBlock, 0, addrBlock, 0, addrBlock, 0, R, Z, false);
+                }
+                J1 = addrBlock[addrIdx << 1];
+                J2 = addrBlock[(addrIdx << 1) + 1];
+              } else {
+                const prevBase = (lane * laneLength + prevOffset) * 256;
+                J1 = mem[prevBase];
+                J2 = mem[prevBase + 1];
+              }
+              const refLane = pass === 0 && slice === 0 ? lane : (J2 % lanes);
+              const refIdx = argonIndexAlpha(pass, slice, idx, laneLength, segmentLength, J1, refLane === lane);
+              argonFillBlock(
+                mem, (lane * laneLength + prevOffset) * 256,
+                mem, (refLane * laneLength + refIdx) * 256,
+                mem, (lane * laneLength + curOffset) * 256,
+                R, Z, pass !== 0
+              );
+            }
           }
         }
       }
+
+      const firstEnd = (laneLength - 1) * 256;
+      for (let i = 0; i < 256; i++) finalBlock[i] = mem[firstEnd + i];
+      for (let l = 1; l < lanes; l++) {
+        const lEnd = (l * laneLength + laneLength - 1) * 256;
+        for (let i = 0; i < 256; i++) finalBlock[i] = (finalBlock[i] ^ mem[lEnd + i]) >>> 0;
+      }
+
+      for (let w = 0; w < 256; w++) writeLE32(finalBytes, w << 2, finalBlock[w]);
+      return blake2bLong(finalBytes, outLen);
+    } finally {
+      // Wipe working memory best-effort
+      h0In.fill(0);
+      if (H0) H0.fill(0);
+      seed.fill(0);
+      mem.fill(0);
+      zeroBlock.fill(0);
+      inputBlock.fill(0);
+      addrBlock.fill(0);
+      finalBlock.fill(0);
+      finalBytes.fill(0);
+      R.fill(0);
+      Z.fill(0);
     }
-
-    const finalBlock = new Uint32Array(256);
-    const firstEnd = (laneLength - 1) * 256;
-    for (let i = 0; i < 256; i++) finalBlock[i] = mem[firstEnd + i];
-    for (let l = 1; l < lanes; l++) {
-      const lEnd = (l * laneLength + laneLength - 1) * 256;
-      for (let i = 0; i < 256; i++) finalBlock[i] = (finalBlock[i] ^ mem[lEnd + i]) >>> 0;
-    }
-
-    const finalBytes = new Uint8Array(1024);
-    for (let w = 0; w < 256; w++) writeLE32(finalBytes, w << 2, finalBlock[w]);
-
-    // Wipe working memory best-effort
-    mem.fill(0);
-    finalBlock.fill(0);
-    R.fill(0);
-    Z.fill(0);
-
-    return blake2bLong(finalBytes, outLen);
   }
 
   function randomBytes(length) {
@@ -491,60 +542,76 @@ globalThis.VaultCrypto = (() => {
   }
 
   function kdfParamsFromBundle(bundle) {
+    let params;
     if (bundle && String(bundle.kdf || "").toLowerCase() === "argon2id") {
-      return {
+      params = {
         kdf: "Argon2id",
         version: Number(bundle.version) >= 2 ? Number(bundle.version) : 2,
-        memoryKiB: Number(bundle.memoryKiB) || ARGON2ID_DEFAULTS.memoryKiB,
-        iterations: Number(bundle.iterations) || ARGON2ID_DEFAULTS.iterations,
-        parallelism: Number(bundle.parallelism) || ARGON2ID_DEFAULTS.parallelism
+        memoryKiB: bundle.memoryKiB !== undefined && bundle.memoryKiB !== null ? Number(bundle.memoryKiB) : ARGON2ID_DEFAULTS.memoryKiB,
+        iterations: bundle.iterations !== undefined && bundle.iterations !== null ? Number(bundle.iterations) : ARGON2ID_DEFAULTS.iterations,
+        parallelism: bundle.parallelism !== undefined && bundle.parallelism !== null ? Number(bundle.parallelism) : ARGON2ID_DEFAULTS.parallelism
+      };
+    } else {
+      params = {
+        kdf: "PBKDF2-SHA256",
+        version: 1,
+        iterations: bundle?.iterations !== undefined && bundle?.iterations !== null ? Number(bundle.iterations) : PBKDF2_ITERATIONS
       };
     }
-    return {
-      kdf: "PBKDF2-SHA256",
-      version: 1,
-      iterations: Number(bundle?.iterations) || PBKDF2_ITERATIONS
-    };
+    validateKdfParams(params);
+    return params;
   }
 
   function normalizeKdfParams(kdfParams) {
+    let params;
     if (!kdfParams || String(kdfParams.kdf || "").toLowerCase() === "argon2id") {
-      return {
+      params = {
         kdf: "Argon2id",
         version: 2,
-        memoryKiB: Number(kdfParams?.memoryKiB) || ARGON2ID_DEFAULTS.memoryKiB,
-        iterations: Number(kdfParams?.iterations) || ARGON2ID_DEFAULTS.iterations,
-        parallelism: Number(kdfParams?.parallelism) || ARGON2ID_DEFAULTS.parallelism
+        memoryKiB: kdfParams?.memoryKiB !== undefined && kdfParams?.memoryKiB !== null ? Number(kdfParams.memoryKiB) : ARGON2ID_DEFAULTS.memoryKiB,
+        iterations: kdfParams?.iterations !== undefined && kdfParams?.iterations !== null ? Number(kdfParams.iterations) : ARGON2ID_DEFAULTS.iterations,
+        parallelism: kdfParams?.parallelism !== undefined && kdfParams?.parallelism !== null ? Number(kdfParams.parallelism) : ARGON2ID_DEFAULTS.parallelism
+      };
+    } else {
+      params = {
+        kdf: "PBKDF2-SHA256",
+        version: 1,
+        iterations: kdfParams.iterations !== undefined && kdfParams.iterations !== null ? Number(kdfParams.iterations) : PBKDF2_ITERATIONS
       };
     }
-    return {
-      kdf: "PBKDF2-SHA256",
-      version: 1,
-      iterations: Number(kdfParams.iterations) || PBKDF2_ITERATIONS
-    };
+    validateKdfParams(params);
+    return params;
   }
 
   async function deriveKeyPbkdf2(password, saltBytes, iterations = PBKDF2_ITERATIONS) {
+    if (!Number.isInteger(iterations) || iterations < 1 || iterations > MAX_PBKDF2_ITERATIONS) {
+      throw new Error(`Invalid PBKDF2 iterations: ${iterations}`);
+    }
     const enc = new TextEncoder();
-    const keyMaterial = await crypto.subtle.importKey(
-      "raw",
-      enc.encode(password),
-      { name: "PBKDF2" },
-      false,
-      ["deriveKey"]
-    );
-    return crypto.subtle.deriveKey(
-      {
-        name: "PBKDF2",
-        salt: saltBytes,
-        iterations,
-        hash: "SHA-256"
-      },
-      keyMaterial,
-      { name: "AES-GCM", length: 256 },
-      true,
-      ["encrypt", "decrypt"]
-    );
+    const pwdBytes = enc.encode(password);
+    try {
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        pwdBytes,
+        { name: "PBKDF2" },
+        false,
+        ["deriveKey"]
+      );
+      return await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: saltBytes,
+          iterations,
+          hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["encrypt", "decrypt"]
+      );
+    } finally {
+      pwdBytes.fill(0);
+    }
   }
 
   function argon2idOffThread(pwdBytes, saltBytes, normParams) {
@@ -595,13 +662,15 @@ globalThis.VaultCrypto = (() => {
   }
 
   async function deriveKeyArgon2id(password, saltBytes, params = ARGON2ID_DEFAULTS) {
-    const pwdBytes = new TextEncoder().encode(password);
     const normParams = {
-      memoryKiB: Number(params?.memoryKiB) || ARGON2ID_DEFAULTS.memoryKiB,
-      iterations: Number(params?.iterations) || ARGON2ID_DEFAULTS.iterations,
-      parallelism: Number(params?.parallelism) || ARGON2ID_DEFAULTS.parallelism,
+      kdf: "Argon2id",
+      memoryKiB: params?.memoryKiB !== undefined && params?.memoryKiB !== null ? Number(params.memoryKiB) : ARGON2ID_DEFAULTS.memoryKiB,
+      iterations: params?.iterations !== undefined && params?.iterations !== null ? Number(params.iterations) : ARGON2ID_DEFAULTS.iterations,
+      parallelism: params?.parallelism !== undefined && params?.parallelism !== null ? Number(params.parallelism) : ARGON2ID_DEFAULTS.parallelism,
       outLen: 32
     };
+    validateKdfParams(normParams);
+    const pwdBytes = new TextEncoder().encode(password);
     let raw;
     try {
       raw = await argon2idOffThread(pwdBytes, saltBytes, normParams);
@@ -610,15 +679,17 @@ globalThis.VaultCrypto = (() => {
     } finally {
       pwdBytes.fill(0);
     }
-    const key = await crypto.subtle.importKey(
-      "raw",
-      raw,
-      { name: "AES-GCM", length: 256 },
-      true,
-      ["encrypt", "decrypt"]
-    );
-    raw.fill(0);
-    return key;
+    try {
+      return await crypto.subtle.importKey(
+        "raw",
+        raw,
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["encrypt", "decrypt"]
+      );
+    } finally {
+      raw.fill(0);
+    }
   }
 
   async function deriveKey(password, saltBytes, kdfParams = ARGON2ID_DEFAULTS) {
@@ -680,11 +751,16 @@ globalThis.VaultCrypto = (() => {
   async function encryptVault(vaultObj, aesKey, saltBytes, kdfParams = ARGON2ID_DEFAULTS) {
     const iv = randomBytes(IV_LENGTH);
     const plaintext = new TextEncoder().encode(JSON.stringify(vaultObj));
-    const ciphertext = await crypto.subtle.encrypt(
-      { name: "AES-GCM", iv },
-      aesKey,
-      plaintext
-    );
+    let ciphertext;
+    try {
+      ciphertext = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        aesKey,
+        plaintext
+      );
+    } finally {
+      plaintext.fill(0);
+    }
 
     const norm = normalizeKdfParams(kdfParams);
     const out = {
@@ -711,8 +787,13 @@ globalThis.VaultCrypto = (() => {
       aesKey,
       ciphertext
     );
-    const jsonText = new TextDecoder().decode(decrypted);
-    return JSON.parse(jsonText);
+    const decBytes = new Uint8Array(decrypted);
+    try {
+      const jsonText = new TextDecoder().decode(decBytes);
+      return JSON.parse(jsonText);
+    } finally {
+      decBytes.fill(0);
+    }
   }
 
   function generatePassphrase(opts = {}) {

@@ -6,11 +6,11 @@
 
 ## Download & Install
 
-* **Android (API 26–36):** Download `sovkey-android-v2.3.1.apk` from the [Latest GitHub Release](https://github.com/cryptorecluse/sovkey/releases/latest) (SHA-256 checksums included).
+* **Android (API 26–36):** Download `sovkey-android-v2.3.2.apk` from the [Latest GitHub Release](https://github.com/cryptorecluse/sovkey/releases/latest) (SHA-256 checksums included).
   * **Auto-updates via Obtainium:** Add `https://github.com/cryptorecluse/sovkey` in [Obtainium](https://obtainium.imranr.dev/) to receive updates directly from GitHub Releases.
   * **F-Droid:** Official packaging request submitted (pending review).
-* **Firefox:** Download `sovkey-firefox-v2.3.0.zip` from [Release v2.3.0](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.0) *(official Firefox Add-ons listing pending Mozilla review)*.
-* **Brave / Chrome:** Download `sovkey-chrome-v2.3.0.zip` from [Release v2.3.0](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.0), extract it, open `brave://extensions` or `chrome://extensions`, enable **Developer Mode**, and click **Load unpacked**.
+* **Firefox:** Download `sovkey-firefox-v2.3.2.zip` from [Release v2.3.2](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.2) *(official Firefox Add-ons listing pending Mozilla review)*.
+* **Brave / Chrome:** Download `sovkey-chrome-v2.3.2.zip` from [Release v2.3.2](https://github.com/cryptorecluse/sovkey/releases/tag/v2.3.2), extract it, open `brave://extensions` or `chrome://extensions`, enable **Developer Mode**, and click **Load unpacked**.
 
 ## Screenshots
 
@@ -36,7 +36,7 @@
 | **Encrypted Attachments** | Attach recovery codes, SSH/PGP keys, certificates, or scans to any entry (up to **1 MB per file / 5 MB per vault**) with local gzip compression inside AES-256-GCM. |
 | **Zero-Server Sync** | Free encrypted sync via your own **Private GitHub Gist** (`sovkey-vault.skdb`), custom **WebDAV**, or offline **P2P QR transfer**, with 10-second QR pairing (`SKGH:`). |
 | **Backup Verification & Import** | **Read-only Backup Verification** tests `.skdb` / `.vkdb` decryption in memory without touching your active vault. Built-in import for **Bitwarden JSON/CSV**, **Proton Pass JSON/CSV**, **Chrome/Brave CSV**, **Firefox CSV**, **KeePassXC CSV**, **1Password CSV**, **Aegis**, **2FAS**, and **Google Authenticator**. |
-| **Security & Hygiene** | Offline password strength audit, reused password detector, opt-in **HIBP (k-Anonymity)** breach checks, password history, 30-day Trash, biometric unlock (Windows Hello / Android Keystore), Emergency Recovery Sheet, and email aliases (SimpleLogin / Addy.io). |
+| **Security & Hygiene** | Offline password strength audit, reused password detector, opt-in **HIBP (k-Anonymity)** breach checks, password history, 30-day Trash, biometric unlock (Windows Hello / WebAuthn PRF in Chrome & Brave; Android Keystore on Android), Emergency Recovery Sheet, and email aliases (SimpleLogin / Addy.io). |
 | **Localization** | **24 languages (100% translated)** with full RTL support. |
 
 ---
@@ -64,11 +64,11 @@ sovkey/
    ```powershell
    powershell -ExecutionPolicy Bypass -File ".\extension\setup-sovkey.ps1"
    ```
-   This verifies icons, bundles `lib/jsQR.js`, and creates two clean store-ready archives:
-   - `sovkey-chrome-v2.3.0.zip` (Chrome Web Store / Brave — `service_worker` only)
-   - `sovkey-firefox-v2.3.0.zip` (Firefox AMO — `scripts` + `gecko` settings)
+   This verifies icons, checks the SHA-256 of official unminified `lib/jsQR.js`, and creates two clean store-ready archives:
+   - `sovkey-chrome-v2.3.2.zip` (Chrome Web Store / Brave — `service_worker` only)
+   - `sovkey-firefox-v2.3.2.zip` (Firefox AMO — `scripts` + `gecko` settings)
 2. **Brave / Chrome:** Open `brave://extensions` or `chrome://extensions` → enable **Developer Mode** → **Load unpacked** → select `extension/`.
-3. **Firefox:** Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** (or install signed `sovkey-firefox-v2.3.0.zip`).
+3. **Firefox:** Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** (or install signed `sovkey-firefox-v2.3.2.zip`).
 4. **Verify Cryptography:** Open `extension/tests/self-test.html` in your browser to run all **14 built-in unit tests** (RFC 9106 Argon2id, RFC 6238 TOTP, RFC 4226 HOTP, Passkey ECDSA P-256, Luhn, attachments, extended importers, and read-only backup verification).
 
 ### Android Application (`android/`, Android 8–16 / `targetSdk 36`)

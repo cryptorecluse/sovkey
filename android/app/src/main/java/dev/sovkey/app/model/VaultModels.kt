@@ -391,8 +391,23 @@ object AttachmentUtils {
     fun decodeFile(att: VaultAttachment): ByteArray {
         val raw = Base64.decode(att.data, Base64.DEFAULT)
         return if (att.gz) {
-            GZIPInputStream(ByteArrayInputStream(raw)).use { it.readBytes() }
+            GZIPInputStream(ByteArrayInputStream(raw)).use { gz ->
+                val out = ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0L
+                while (true) {
+                    val n = gz.read(buf)
+                    if (n <= 0) break
+                    total += n
+                    if (total > MAX_FILE_BYTES) {
+                        throw IllegalArgumentException("Decompressed attachment exceeds 1 MB limit")
+                    }
+                    out.write(buf, 0, n)
+                }
+                out.toByteArray()
+            }
         } else {
+            require(raw.size.toLong() <= MAX_FILE_BYTES) { "Attachment exceeds 1 MB limit" }
             raw
         }
     }

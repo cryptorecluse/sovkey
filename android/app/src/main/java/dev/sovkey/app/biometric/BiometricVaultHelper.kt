@@ -81,9 +81,11 @@ object BiometricVaultHelper {
             val executor = ContextCompat.getMainExecutor(activity)
             val prompt = BiometricPrompt(activity, executor, object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    var keyBytes: ByteArray? = null
                     try {
                         val c = result.cryptoObject?.cipher ?: throw IllegalStateException("Cipher missing")
-                        val wrapped = c.doFinal(vaultAesKey.encoded)
+                        keyBytes = vaultAesKey.encoded ?: throw IllegalStateException("Key bytes unavailable")
+                        val wrapped = c.doFinal(keyBytes)
                         val prefs = activity.getSharedPreferences("vk_android_prefs", Context.MODE_PRIVATE)
                         prefs.edit()
                             .putString("bio_data", VaultCrypto.toBase64(wrapped))
@@ -93,6 +95,8 @@ object BiometricVaultHelper {
                         onSuccess()
                     } catch (e: Exception) {
                         onError(e.message ?: "Biometric wrap error")
+                    } finally {
+                        keyBytes?.fill(0)
                     }
                 }
 
@@ -133,14 +137,17 @@ object BiometricVaultHelper {
             val executor = ContextCompat.getMainExecutor(activity)
             val prompt = BiometricPrompt(activity, executor, object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    var rawKey: ByteArray? = null
                     try {
                         val c = result.cryptoObject?.cipher ?: throw IllegalStateException("Cipher missing")
-                        val rawKey = c.doFinal(VaultCrypto.fromBase64(dataB64))
+                        rawKey = c.doFinal(VaultCrypto.fromBase64(dataB64))
                         val aesKey = VaultCrypto.importRawKey(rawKey)
                         val salt = VaultCrypto.fromBase64(saltB64)
                         onSuccess(aesKey, salt)
                     } catch (e: Exception) {
                         onError(e.message ?: "Decryption failed")
+                    } finally {
+                        rawKey?.fill(0)
                     }
                 }
 

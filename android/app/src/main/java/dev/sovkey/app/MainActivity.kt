@@ -101,6 +101,24 @@ private enum class Screen {
     SETUP, UNLOCK, LIST, DETAIL, EDITOR, GENERATOR, SMART_QR, SETTINGS, HEALTH, IMPORT, P2P_SEND, P2P_RECV, TRASH
 }
 
+private const val MAX_VAULT_IMPORT_BYTES = 32L * 1024L * 1024L
+
+private fun readStreamBounded(input: java.io.InputStream, maxBytes: Long): ByteArray {
+    val out = java.io.ByteArrayOutputStream()
+    val buf = ByteArray(16 * 1024)
+    var total = 0L
+    while (true) {
+        val n = input.read(buf)
+        if (n <= 0) break
+        total += n
+        if (total > maxBytes) {
+            throw IllegalArgumentException("File exceeds maximum allowed size (${(maxBytes / (1024L * 1024L)).coerceAtLeast(1L)} MB)")
+        }
+        out.write(buf, 0, n)
+    }
+    return out.toByteArray()
+}
+
 class MainActivity : FragmentActivity() {
 
     private val pendingShortcutState = mutableStateOf<String?>(null)
@@ -279,8 +297,9 @@ class MainActivity : FragmentActivity() {
                 scope.launch {
                     syncing = true
                     if (!silent) syncStatusText = s.syncRunning
+                    val syncStartVault = vault
                     val outcome = withContext(Dispatchers.IO) {
-                        VaultSync.webdavSync(cfg, vault, key, salt, remotePass, VaultSessionHolder.kdfParams)
+                        VaultSync.webdavSync(cfg, syncStartVault, key, salt, remotePass, VaultSessionHolder.kdfParams)
                     }
                     syncing = false
                     when (outcome) {
@@ -314,10 +333,20 @@ class MainActivity : FragmentActivity() {
                             val activeKdf = adoptedKdf ?: VaultSessionHolder.kdfParams
                             val saltAdopted = adoptedKey != null && adoptedSalt != null
                             val finalCfg = if (outcome.updatedUrl.isNotBlank()) cfg.copy(url = outcome.updatedUrl) else cfg
-                            val cfgChanged = finalCfg != vault.getWebdavConfig()
+                            val latestLocal = VaultSessionHolder.vault ?: vault
+                            val localMutatedDuringSync = latestLocal != syncStartVault
+                            val mergedResultVault = if (localMutatedDuringSync) {
+                                VaultSync.mergeVaults(latestLocal, outcome.vault).vault
+                            } else {
+                                outcome.vault
+                            }
+                            if (localMutatedDuringSync) {
+                                pendingAutoSync = true
+                            }
+                            val cfgChanged = finalCfg != latestLocal.getWebdavConfig()
                             var bioCleared = false
-                            if (outcome.changedLocal || cfgChanged || saltAdopted) {
-                                vault = outcome.vault.withWebdavConfig(finalCfg)
+                            if (outcome.changedLocal || cfgChanged || saltAdopted || localMutatedDuringSync) {
+                                vault = mergedResultVault.withWebdavConfig(finalCfg)
                                 if (saltAdopted) {
                                     VaultSessionHolder.setUnlocked(activeKey, activeSalt, vault, settings.autoLockMinutes, activeKdf)
                                     currentKdf = activeKdf
@@ -475,8 +504,9 @@ class MainActivity : FragmentActivity() {
                                 }
                             }
                             val mime = contentResolver.getType(uri) ?: "application/octet-stream"
-                            val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                                ?: return@withContext Pair<VaultAttachment?, String>(null, "Cannot read file")
+                            val bytes = contentResolver.openInputStream(uri)?.use {
+                                readStreamBounded(it, AttachmentUtils.MAX_FILE_BYTES + 1L)
+                            } ?: return@withContext Pair<VaultAttachment?, String>(null, "Cannot read file")
                             if (bytes.size.toLong() > AttachmentUtils.MAX_FILE_BYTES) {
                                 return@withContext Pair<VaultAttachment?, String>(null, s.attachmentTooLargeToast)
                             }
@@ -541,8 +571,9 @@ class MainActivity : FragmentActivity() {
                                     if (idx >= 0) c.getString(idx)?.takeIf { it.isNotBlank() }?.let { nm = it }
                                 }
                             }
-                            val text = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                                ?: return@withContext null
+                            val text = contentResolver.openInputStream(uri)?.use {
+                                String(readStreamBounded(it, MAX_VAULT_IMPORT_BYTES), Charsets.UTF_8)
+                            } ?: return@withContext null
                             val b = EncryptedBundle.fromJson(JSONObject(text)) ?: return@withContext null
                             Pair(b, nm)
                         } catch (_: Exception) {
@@ -568,7 +599,9 @@ class MainActivity : FragmentActivity() {
                 scope.launch {
                     val ok = withContext(Dispatchers.IO) {
                         try {
-                            val text = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: return@withContext false
+                            val text = contentResolver.openInputStream(uri)?.use {
+                                String(readStreamBounded(it, MAX_VAULT_IMPORT_BYTES), Charsets.UTF_8)
+                            } ?: return@withContext false
                             val bundle = EncryptedBundle.fromJson(JSONObject(text)) ?: return@withContext false
                             repo.writeEncryptedBundle(bundle)
                             true
@@ -679,7 +712,9 @@ class MainActivity : FragmentActivity() {
                 scope.launch {
                     try {
                         val text = withContext(Dispatchers.IO) {
-                            contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                            contentResolver.openInputStream(uri)?.use {
+                                String(readStreamBounded(it, MAX_VAULT_IMPORT_BYTES), Charsets.UTF_8)
+                            }
                         } ?: throw IllegalStateException("Cannot read file")
                         val parsed = withContext(Dispatchers.Default) { VaultImporter.parseImportFile(text) }
                         val (mergedVault, counts) = VaultImporter.mergeImportedIntoVault(vault, parsed.items)
@@ -701,7 +736,9 @@ class MainActivity : FragmentActivity() {
                 scope.launch {
                     val bundle = withContext(Dispatchers.IO) {
                         try {
-                            val text = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: return@withContext null
+                            val text = contentResolver.openInputStream(uri)?.use {
+                                String(readStreamBounded(it, MAX_VAULT_IMPORT_BYTES), Charsets.UTF_8)
+                            } ?: return@withContext null
                             EncryptedBundle.fromJson(JSONObject(text))
                         } catch (_: Exception) {
                             null

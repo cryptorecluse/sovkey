@@ -53,6 +53,7 @@ import dev.sovkey.app.totp.TotpEngine
 import dev.sovkey.app.ui.AppStrings
 import dev.sovkey.app.ui.VaultKeyTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -292,6 +293,7 @@ class AutofillUnlockActivity : FragmentActivity() {
                         var bindAppToSelected by remember(alreadyHasMatch) {
                             mutableStateOf(isBindableNativeApp && !alreadyHasMatch)
                         }
+                        var savingSelection by remember { mutableStateOf(false) }
 
                         Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
                             Text(
@@ -364,52 +366,55 @@ class AutofillUnlockActivity : FragmentActivity() {
                                         shape = RoundedCornerShape(12.dp),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                if (isBindableNativeApp && bindAppToSelected && !pkgName.isNullOrBlank()) {
-                                                    val key = VaultSessionHolder.aesKey
-                                                    val salt = VaultSessionHolder.salt
-                                                    val curVault = VaultSessionHolder.vault
-                                                    if (key != null && salt != null && curVault != null &&
-                                                        !DomainMatcher.matchesWebOrPackage(item, null, pkgName)
-                                                    ) {
-                                                        val appUri = "androidapp://$pkgName"
-                                                        val urls = DomainMatcher.splitUrls(item.url).toMutableList()
-                                                        if (urls.none { it.equals(appUri, ignoreCase = true) }) {
-                                                            urls.add(appUri)
-                                                            val updated = item.copy(
-                                                                url = urls.joinToString("\n"),
-                                                                updatedAt = System.currentTimeMillis()
-                                                            )
-                                                            val nextVault = curVault.copy(
-                                                                items = curVault.items.map { if (it.id == item.id) updated else it }
-                                                            )
-                                                            VaultSessionHolder.vault = nextVault
-                                                            scope.launch(Dispatchers.IO) {
-                                                                try { repo.saveVault(nextVault, key, salt) } catch (_: Exception) {}
+                                            .clickable(enabled = !savingSelection) {
+                                                savingSelection = true
+                                                scope.launch {
+                                                    if (isBindableNativeApp && bindAppToSelected && !pkgName.isNullOrBlank()) {
+                                                        val key = VaultSessionHolder.aesKey
+                                                        val salt = VaultSessionHolder.salt
+                                                        val curVault = VaultSessionHolder.vault
+                                                        if (key != null && salt != null && curVault != null &&
+                                                            !DomainMatcher.matchesWebOrPackage(item, null, pkgName)
+                                                        ) {
+                                                            val appUri = "androidapp://$pkgName"
+                                                            val urls = DomainMatcher.splitUrls(item.url).toMutableList()
+                                                            if (urls.none { it.equals(appUri, ignoreCase = true) }) {
+                                                                urls.add(appUri)
+                                                                val updated = item.copy(
+                                                                    url = urls.joinToString("\n"),
+                                                                    updatedAt = System.currentTimeMillis()
+                                                                )
+                                                                val nextVault = curVault.copy(
+                                                                    items = curVault.items.map { if (it.id == item.id) updated else it }
+                                                                )
+                                                                VaultSessionHolder.vault = nextVault
+                                                                withContext(Dispatchers.IO + NonCancellable) {
+                                                                    try { repo.saveVault(nextVault, key, salt) } catch (_: Exception) {}
+                                                                }
                                                             }
                                                         }
                                                     }
+                                                    if (pickerMode == "login") {
+                                                        VaultSessionHolder.noteLoginFill(pkgName, webDomain)
+                                                    }
+                                                    returnCredential(
+                                                        item = item,
+                                                        userId = userId,
+                                                        passId = passId,
+                                                        otpSingleId = otpSingleId,
+                                                        otpSplitIds = otpSplitIds,
+                                                        cardNumberId = cardNumberId,
+                                                        cardHolderId = cardHolderId,
+                                                        cardExpId = cardExpId,
+                                                        cardExpMonthId = cardExpMonthId,
+                                                        cardExpYearId = cardExpYearId,
+                                                        cardCvvId = cardCvvId,
+                                                        focusedId = focusedId,
+                                                        isOtpMode = pickerMode == "otp",
+                                                        settings = settings,
+                                                        strings = s
+                                                    )
                                                 }
-                                                if (pickerMode == "login") {
-                                                    VaultSessionHolder.noteLoginFill(pkgName, webDomain)
-                                                }
-                                                returnCredential(
-                                                    item = item,
-                                                    userId = userId,
-                                                    passId = passId,
-                                                    otpSingleId = otpSingleId,
-                                                    otpSplitIds = otpSplitIds,
-                                                    cardNumberId = cardNumberId,
-                                                    cardHolderId = cardHolderId,
-                                                    cardExpId = cardExpId,
-                                                    cardExpMonthId = cardExpMonthId,
-                                                    cardExpYearId = cardExpYearId,
-                                                    cardCvvId = cardCvvId,
-                                                    focusedId = focusedId,
-                                                    isOtpMode = pickerMode == "otp",
-                                                    settings = settings,
-                                                    strings = s
-                                                )
                                             }
                                     ) {
                                         Row(
@@ -443,7 +448,7 @@ class AutofillUnlockActivity : FragmentActivity() {
                                                 Spacer(Modifier.width(10.dp))
                                                 Column(horizontalAlignment = Alignment.End) {
                                                     Text(
-                                                        text = totpRes.formatted,
+                                                        text = if (settings.hideTotpCodes) "••• •••" else totpRes.formatted,
                                                         fontFamily = FontFamily.Monospace,
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 15.sp,
@@ -573,7 +578,7 @@ class AutofillUnlockActivity : FragmentActivity() {
                     )
                     Toast.makeText(
                         applicationContext,
-                        "${strings.totpCopiedToast} ${freshTotp.formatted}",
+                        if (settings.hideTotpCodes) strings.totpCopiedToast else "${strings.totpCopiedToast} ${freshTotp.formatted}",
                         Toast.LENGTH_SHORT
                     ).show()
                 }

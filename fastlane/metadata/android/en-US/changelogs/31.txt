@@ -1,0 +1,6 @@
+SovKey v2.3.2 (Security & Reliability Update):
+• Hardened Passkey rpId isolation & verified browser origin checks (no insecure fallback)
+• Verified browser APK signatures, HTTPS webScheme & cross-origin checks in Autofill; explicit androidapp:// matching
+• Added confirmation prompt for Smart QR GitHub pairing
+• Atomic fsync vault saves (.skdb.bak), sync re-merge, bounded GZIP/file/KDF limits
+• Disabled D2D backup, hashed favicon cache, cleartext TLS policy, masked 2FA in Toasts

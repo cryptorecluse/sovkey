@@ -456,7 +456,7 @@
     "message": "Fingerprint sign-in was cancelled or timed out"
   },
   "bioErrFirefox": {
-    "message": "Firefox blocked WebAuthn: update Firefox to 150+ and enable site permissions in about:addons → SovKey"
+    "message": "Biometric unlock (WebAuthn PRF) is not supported in Firefox extensions (available in Chrome / Brave)."
   },
   "bioErrSecurity": {
     "message": "Browser blocked WebAuthn on the extension page"

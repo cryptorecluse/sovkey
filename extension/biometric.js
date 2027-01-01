@@ -1,18 +1,14 @@
 window.VaultBiometric = (() => {
   const ext = globalThis.browser ?? globalThis.chrome;
   const STORAGE_BIO = "vk_bio";
-  const FIREFOX_RP_ID = "sovkey.invalid";
   const t = (k, fallback) => (globalThis.VaultI18n ? globalThis.VaultI18n.t(k) : fallback);
 
   function isFirefoxExtension() {
     return location.protocol === "moz-extension:";
   }
 
-  function getRpId() {
-    return isFirefoxExtension() ? FIREFOX_RP_ID : undefined;
-  }
-
   async function isPlatformAvailable() {
+    if (isFirefoxExtension()) return false;
     if (!window.PublicKeyCredential || !navigator.credentials) return false;
     try {
       return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
@@ -76,17 +72,19 @@ window.VaultBiometric = (() => {
   }
 
   async function register(aesKey, saltBytes) {
+    if (isFirefoxExtension()) {
+      throw new Error(t("bioErrFirefox", "Biometric unlock (WebAuthn PRF) is not supported in Firefox extensions"));
+    }
     const available = await isPlatformAvailable();
     if (!available) {
       throw new Error(t("bioErrUnavailable", "Windows Hello unavailable"));
     }
 
-    const rpId = getRpId();
     const challenge = window.VaultCrypto.randomBytes(32);
     const userId = window.VaultCrypto.randomBytes(16);
     const prfSalt = window.VaultCrypto.randomBytes(32);
 
-    const rpConfig = rpId ? { name: "SovKey", id: rpId } : { name: "SovKey" };
+    const rpConfig = { name: "SovKey" };
 
     let credential;
     try {
@@ -143,7 +141,6 @@ window.VaultBiometric = (() => {
             }
           }
         };
-        if (rpId) getPublicKey.rpId = rpId;
 
         const assertion = await navigator.credentials.get({ publicKey: getPublicKey });
         prfOutput = assertion?.getClientExtensionResults?.()?.prf?.results?.first || null;
@@ -170,7 +167,7 @@ window.VaultBiometric = (() => {
 
     const record = {
       version: 1,
-      rpId: rpId || null,
+      rpId: null,
       credentialIdB64: window.VaultCrypto.bytesToBase64(new Uint8Array(credential.rawId)),
       prfSaltB64: window.VaultCrypto.bytesToBase64(prfSalt),
       ivB64: window.VaultCrypto.bytesToBase64(iv),
@@ -237,6 +234,7 @@ window.VaultBiometric = (() => {
 
   return {
     isPlatformAvailable,
+    isFirefoxUnsupported: isFirefoxExtension,
     isEnabled,
     register,
     unlock,

@@ -16,6 +16,8 @@ import dev.sovkey.app.model.VaultData
 import dev.sovkey.app.ui.FaviconCache
 import org.json.JSONObject
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import javax.crypto.SecretKey
 
 /**
@@ -105,40 +107,67 @@ object VaultSessionHolder {
 }
 
 class VaultRepository(private val context: Context) {
+    companion object {
+        private val fileLock = Any()
+    }
+
     private val prefs = context.getSharedPreferences("vk_android_prefs", Context.MODE_PRIVATE)
     private val vaultFile: File get() = File(context.filesDir, "sovkey-vault.skdb")
+    private val backupVaultFile: File get() = File(context.filesDir, "sovkey-vault.skdb.bak")
     private val legacyVaultFile: File get() = File(context.filesDir, "vaultkey-vault.vkdb")
 
-    fun hasVault(): Boolean = (vaultFile.exists() && vaultFile.length() > 10) || (legacyVaultFile.exists() && legacyVaultFile.length() > 10)
+    fun hasVault(): Boolean = synchronized(fileLock) {
+        (vaultFile.exists() && vaultFile.length() > 10) ||
+            (backupVaultFile.exists() && backupVaultFile.length() > 10) ||
+            (legacyVaultFile.exists() && legacyVaultFile.length() > 10)
+    }
 
-    fun readEncryptedBundle(): EncryptedBundle? {
-        val target = when {
-            vaultFile.exists() -> vaultFile
-            legacyVaultFile.exists() -> legacyVaultFile
-            else -> return null
-        }
+    private fun tryReadBundle(file: File): EncryptedBundle? {
+        if (!file.exists() || file.length() <= 10) return null
         return try {
-            EncryptedBundle.fromJson(JSONObject(target.readText(Charsets.UTF_8)))
+            EncryptedBundle.fromJson(JSONObject(file.readText(Charsets.UTF_8)))
         } catch (_: Exception) {
             null
         }
     }
 
-    fun writeEncryptedBundle(bundle: EncryptedBundle) {
-        val tmp = File(context.filesDir, "sovkey-vault.skdb.tmp")
-        tmp.writeText(bundle.toJson().toString(2), Charsets.UTF_8)
-        if (!tmp.renameTo(vaultFile)) {
-            vaultFile.writeText(bundle.toJson().toString(2), Charsets.UTF_8)
-            tmp.delete()
-        }
+    fun readEncryptedBundle(): EncryptedBundle? = synchronized(fileLock) {
+        tryReadBundle(vaultFile)
+            ?: tryReadBundle(backupVaultFile)
+            ?: tryReadBundle(legacyVaultFile)
     }
 
-    fun saveVault(vault: VaultData, key: SecretKey, salt: ByteArray, kdfParams: KdfParams = VaultSessionHolder.kdfParams): EncryptedBundle {
+    private fun writeFileAtomically(target: File, tmpName: String, payload: ByteArray): Boolean {
+        val tmp = File(context.filesDir, tmpName)
+        FileOutputStream(tmp).use { fos ->
+            fos.write(payload)
+            fos.flush()
+            try { fos.fd.sync() } catch (_: Exception) {}
+        }
+        if (!tmp.renameTo(target)) {
+            tmp.delete()
+            return false
+        }
+        return true
+    }
+
+    fun writeEncryptedBundle(bundle: EncryptedBundle) = synchronized(fileLock) {
+        val payload = bundle.toJson().toString(2).toByteArray(Charsets.UTF_8)
+        if (!writeFileAtomically(vaultFile, "sovkey-vault.skdb.tmp", payload)) {
+            throw IOException("Failed to atomically replace sovkey-vault.skdb")
+        }
+        // Keep a rolling backup copy of the last known-good encrypted vault
+        try {
+            writeFileAtomically(backupVaultFile, "sovkey-vault.skdb.bak.tmp", payload)
+        } catch (_: Exception) {}
+    }
+
+    fun saveVault(vault: VaultData, key: SecretKey, salt: ByteArray, kdfParams: KdfParams = VaultSessionHolder.kdfParams): EncryptedBundle = synchronized(fileLock) {
         val cleaned = purgeExpiredTrash(vault)
         val bundle = VaultCrypto.encryptJson(cleaned.toJson(), key, salt, kdfParams)
         writeEncryptedBundle(bundle)
         VaultSessionHolder.vault = cleaned
-        return bundle
+        bundle
     }
 
     fun purgeExpiredTrash(vault: VaultData): VaultData {
@@ -147,10 +176,13 @@ class VaultRepository(private val context: Context) {
         return if (kept.size != vault.items.size) vault.copy(items = kept) else vault
     }
 
-    fun deleteVault() {
+    fun deleteVault() = synchronized(fileLock) {
         VaultSessionHolder.lock()
         if (vaultFile.exists()) vaultFile.delete()
+        if (backupVaultFile.exists()) backupVaultFile.delete()
         if (legacyVaultFile.exists()) legacyVaultFile.delete()
+        File(context.filesDir, "sovkey-vault.skdb.tmp").delete()
+        File(context.filesDir, "sovkey-vault.skdb.bak.tmp").delete()
         FaviconCache.clear(context)
         prefs.edit().remove("bio_iv").remove("bio_data").remove("bio_salt").apply()
     }

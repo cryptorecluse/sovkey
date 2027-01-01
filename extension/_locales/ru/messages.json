@@ -456,7 +456,7 @@
     "message": "Вход по отпечатку отменён или истекло время ожидания"
   },
   "bioErrFirefox": {
-    "message": "Firefox заблокировал WebAuthn: обновите Firefox до 150+ и включите разрешения в about:addons → SovKey"
+    "message": "Биометрический вход (WebAuthn PRF) не поддерживается Firefox внутри расширений (доступно в Chrome / Brave)."
   },
   "bioErrSecurity": {
     "message": "Браузер заблокировал WebAuthn на странице расширения"

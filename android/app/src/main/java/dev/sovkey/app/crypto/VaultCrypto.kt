@@ -35,23 +35,25 @@ data class EncryptedBundle(
     val data: String
 ) {
     fun kdfParams(): KdfParams {
-        return if (kdf.equals("Argon2id", ignoreCase = true)) {
+        val params = if (kdf.equals("Argon2id", ignoreCase = true)) {
             KdfParams(
                 kdf = "Argon2id",
                 version = if (version >= 2) version else 2,
-                iterations = if (iterations > 0) iterations else VaultCrypto.ARGON2ID_DEFAULTS.iterations,
-                memoryKiB = memoryKiB?.takeIf { it > 0 } ?: VaultCrypto.ARGON2ID_DEFAULTS.memoryKiB,
-                parallelism = parallelism?.takeIf { it > 0 } ?: VaultCrypto.ARGON2ID_DEFAULTS.parallelism
+                iterations = iterations,
+                memoryKiB = memoryKiB ?: VaultCrypto.ARGON2ID_DEFAULTS.memoryKiB,
+                parallelism = parallelism ?: VaultCrypto.ARGON2ID_DEFAULTS.parallelism
             )
         } else {
             KdfParams(
                 kdf = "PBKDF2-SHA256",
                 version = 1,
-                iterations = if (iterations > 0) iterations else VaultCrypto.PBKDF2_ITERATIONS,
+                iterations = iterations,
                 memoryKiB = 0,
                 parallelism = 1
             )
         }
+        VaultCrypto.validateKdfParams(params)
+        return params
     }
 
     fun toJson(): JSONObject = JSONObject().apply {
@@ -78,17 +80,37 @@ data class EncryptedBundle(
             if (salt.isEmpty() || iv.isEmpty() || data.isEmpty()) return null
             val kdfName = obj.optString("kdf", "PBKDF2-SHA256")
             val isArgon = kdfName.equals("Argon2id", ignoreCase = true)
-            return EncryptedBundle(
+            val parsedIterations = if (obj.has("iterations") && !obj.isNull("iterations")) {
+                obj.optInt("iterations", -1)
+            } else {
+                if (isArgon) VaultCrypto.ARGON2ID_DEFAULTS.iterations else VaultCrypto.PBKDF2_ITERATIONS
+            }
+            val parsedMemory = if (isArgon) {
+                if (obj.has("memoryKiB") && !obj.isNull("memoryKiB")) obj.optInt("memoryKiB", -1)
+                else VaultCrypto.ARGON2ID_DEFAULTS.memoryKiB
+            } else null
+            val parsedParallelism = if (isArgon) {
+                if (obj.has("parallelism") && !obj.isNull("parallelism")) obj.optInt("parallelism", -1)
+                else VaultCrypto.ARGON2ID_DEFAULTS.parallelism
+            } else null
+
+            val candidate = EncryptedBundle(
                 format = fmt,
                 version = obj.optInt("version", if (isArgon) 2 else 1),
                 kdf = if (isArgon) "Argon2id" else "PBKDF2-SHA256",
-                iterations = obj.optInt("iterations", if (isArgon) 3 else VaultCrypto.PBKDF2_ITERATIONS),
-                memoryKiB = if (isArgon) obj.optInt("memoryKiB", 65536) else null,
-                parallelism = if (isArgon) obj.optInt("parallelism", 1) else null,
+                iterations = parsedIterations,
+                memoryKiB = parsedMemory,
+                parallelism = parsedParallelism,
                 salt = salt,
                 iv = iv,
                 data = data
             )
+            return try {
+                candidate.kdfParams()
+                candidate
+            } catch (_: IllegalArgumentException) {
+                null
+            }
         }
     }
 }
@@ -105,9 +127,32 @@ data class PasswordStrength(val score: Int, val level: String, val isWeak: Boole
 
 object VaultCrypto {
     const val PBKDF2_ITERATIONS = 600000
+    const val MAX_PBKDF2_ITERATIONS = 5_000_000
+    const val MAX_ARGON2_MEMORY_KIB = Argon2id.MAX_MEMORY_KIB
+    const val MAX_ARGON2_ITERATIONS = Argon2id.MAX_ITERATIONS
+    const val MAX_ARGON2_PARALLELISM = Argon2id.MAX_PARALLELISM
     const val SALT_LENGTH = 16
     const val IV_LENGTH = 12
     private const val GCM_TAG_BITS = 128
+
+    fun validateKdfParams(params: KdfParams) {
+        if (params.isArgon2id) {
+            require(params.iterations in 1..MAX_ARGON2_ITERATIONS) {
+                "Invalid Argon2id iterations: ${params.iterations}"
+            }
+            require(params.parallelism in 1..MAX_ARGON2_PARALLELISM) {
+                "Invalid Argon2id parallelism: ${params.parallelism}"
+            }
+            val minMem = 8 * params.parallelism
+            require(params.memoryKiB in minMem..MAX_ARGON2_MEMORY_KIB) {
+                "Invalid Argon2id memoryKiB: ${params.memoryKiB}"
+            }
+        } else {
+            require(params.iterations in 1..MAX_PBKDF2_ITERATIONS) {
+                "Invalid PBKDF2 iterations: ${params.iterations}"
+            }
+        }
+    }
 
     val ARGON2ID_DEFAULTS = KdfParams(
         kdf = "Argon2id",
@@ -170,20 +215,25 @@ object VaultCrypto {
     fun fromBase64(b64: String): ByteArray = Base64.decode(b64, Base64.DEFAULT)
 
     fun deriveKeyPbkdf2(password: String, salt: ByteArray, iterations: Int = PBKDF2_ITERATIONS): SecretKey {
+        require(iterations in 1..MAX_PBKDF2_ITERATIONS) { "Invalid PBKDF2 iterations: $iterations" }
         val spec = PBEKeySpec(password.toCharArray(), salt, iterations, 256)
+        var raw: ByteArray? = null
         return try {
             val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
-            val raw = factory.generateSecret(spec).encoded
+            raw = factory.generateSecret(spec).encoded
             SecretKeySpec(raw, "AES")
         } finally {
             spec.clearPassword()
+            raw?.fill(0)
         }
     }
 
     fun deriveKeyArgon2id(password: String, salt: ByteArray, params: KdfParams = ARGON2ID_DEFAULTS): SecretKey {
+        validateKdfParams(params)
         val pwdBytes = password.toByteArray(Charsets.UTF_8)
+        var raw: ByteArray? = null
         return try {
-            val raw = Argon2id.hash(
+            raw = Argon2id.hash(
                 password = pwdBytes,
                 salt = salt,
                 iterations = params.iterations,
@@ -191,11 +241,10 @@ object VaultCrypto {
                 parallelism = params.parallelism,
                 outputLength = 32
             )
-            val key = SecretKeySpec(raw, "AES")
-            raw.fill(0)
-            key
+            SecretKeySpec(raw, "AES")
         } finally {
             pwdBytes.fill(0)
+            raw?.fill(0)
         }
     }
 
@@ -246,7 +295,11 @@ object VaultCrypto {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(GCM_TAG_BITS, iv))
         val plaintext = vaultJson.toString().toByteArray(Charsets.UTF_8)
-        val ciphertext = cipher.doFinal(plaintext)
+        val ciphertext = try {
+            cipher.doFinal(plaintext)
+        } finally {
+            plaintext.fill(0)
+        }
         return if (kdfParams.isArgon2id) {
             EncryptedBundle(
                 format = "sovkey-encrypted",
@@ -280,7 +333,11 @@ object VaultCrypto {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(GCM_TAG_BITS, iv))
         val plaintext = cipher.doFinal(ciphertext)
-        return JSONObject(String(plaintext, Charsets.UTF_8))
+        return try {
+            JSONObject(String(plaintext, Charsets.UTF_8))
+        } finally {
+            plaintext.fill(0)
+        }
     }
 
     fun generatePassword(

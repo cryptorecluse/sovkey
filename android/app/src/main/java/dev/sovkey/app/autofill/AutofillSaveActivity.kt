@@ -37,6 +37,7 @@ import dev.sovkey.app.model.VaultItem
 import dev.sovkey.app.storage.LocalBackupHelper
 import dev.sovkey.app.storage.VaultRepository
 import dev.sovkey.app.storage.VaultSessionHolder
+import dev.sovkey.app.sync.SyncOutcome
 import dev.sovkey.app.sync.VaultSync
 import dev.sovkey.app.ui.AppStrings
 import dev.sovkey.app.ui.VaultKeyTheme
@@ -393,7 +394,36 @@ class AutofillSaveActivity : FragmentActivity() {
                                                 }
                                                 val wd = nextVault.getWebdavConfig()
                                                 if (wd.autoSync && wd.isConfigured()) {
-                                                    VaultSync.webdavSync(wd, nextVault, key, salt, "", VaultSessionHolder.kdfParams)
+                                                    val syncOutcome = VaultSync.webdavSync(wd, nextVault, key, salt, "", VaultSessionHolder.kdfParams)
+                                                    if (syncOutcome is SyncOutcome.Success) {
+                                                        val activeKey = syncOutcome.adoptedKey ?: key
+                                                        val activeSalt = syncOutcome.adoptedSalt ?: salt
+                                                        val activeKdf = syncOutcome.adoptedKdf ?: VaultSessionHolder.kdfParams
+                                                        val finalCfg = if (syncOutcome.updatedUrl.isNotBlank()) wd.copy(url = syncOutcome.updatedUrl) else wd
+                                                        val latestLocal = VaultSessionHolder.vault ?: nextVault
+                                                        val merged = if (latestLocal != nextVault) {
+                                                            VaultSync.mergeVaults(latestLocal, syncOutcome.vault).vault.withWebdavConfig(finalCfg)
+                                                        } else {
+                                                            syncOutcome.vault.withWebdavConfig(finalCfg)
+                                                        }
+                                                        if (syncOutcome.changedLocal || finalCfg != nextVault.getWebdavConfig() || syncOutcome.adoptedKey != null || latestLocal != nextVault) {
+                                                            val syncedBundle = repo.saveVault(merged, activeKey, activeSalt, activeKdf)
+                                                            if (syncOutcome.adoptedKey != null && syncOutcome.adoptedSalt != null) {
+                                                                VaultSessionHolder.setUnlocked(activeKey, activeSalt, merged, settings.autoLockMinutes, activeKdf)
+                                                            } else {
+                                                                VaultSessionHolder.vault = merged
+                                                            }
+                                                            if (settings.autoBackupTreeUri.isNotBlank()) {
+                                                                LocalBackupHelper.writeBackupToTree(applicationContext, settings.autoBackupTreeUri, syncedBundle)
+                                                            }
+                                                        }
+                                                        val updatedSettings = repo.loadSettings().copy(
+                                                            lastSyncAt = syncOutcome.syncedAt,
+                                                            lastSyncAdded = syncOutcome.stats.added,
+                                                            lastSyncUpdated = syncOutcome.stats.updated
+                                                        )
+                                                        repo.saveSettings(updatedSettings)
+                                                    }
                                                 }
                                             }
                                             Toast.makeText(applicationContext, s.autofillSavedToast, Toast.LENGTH_SHORT).show()

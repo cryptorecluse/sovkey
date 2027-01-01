@@ -7,9 +7,9 @@ self.onmessage = (ev) => {
     const pwd = passwordBytes instanceof Uint8Array ? passwordBytes : new Uint8Array(passwordBytes || []);
     const salt = saltBytes instanceof Uint8Array ? saltBytes : new Uint8Array(saltBytes || []);
     const raw = globalThis.VaultCrypto.argon2idRaw(pwd, salt, {
-      memoryKiB: Number(params?.memoryKiB) || 65536,
-      iterations: Number(params?.iterations) || 3,
-      parallelism: Number(params?.parallelism) || 1,
+      memoryKiB: params?.memoryKiB ?? 65536,
+      iterations: params?.iterations ?? 3,
+      parallelism: params?.parallelism ?? 1,
       outLen: 32
     });
     const outBuf = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);

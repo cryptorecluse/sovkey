@@ -1515,7 +1515,10 @@ fun P2pReceiveScreen(
                     shape = RoundedCornerShape(11.dp),
                     onClick = {
                         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                        val clipText = cm?.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+                        val clip = cm?.primaryClip
+                        val clipText = if (clip != null && clip.itemCount > 0) {
+                            clip.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+                        } else ""
                         if (clipText.isNotBlank()) {
                             parsingClip = true
                             scope.launch {

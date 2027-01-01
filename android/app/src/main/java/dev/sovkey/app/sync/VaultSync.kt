@@ -81,7 +81,26 @@ object VaultSync {
         .writeTimeout(25, TimeUnit.SECONDS)
         .build()
 
-    private val CHUNK_REGEX = Regex("^(VK[12][GR]):([0-9a-f]{4}):(\\d+)/(\\d+):([A-Za-z0-9_-]+)$")
+    private const val MAX_TRANSFER_DECOMPRESSED_BYTES = 32L * 1024L * 1024L
+    private val CHUNK_REGEX = Regex("^([SV]K[12][GR]):([0-9a-f]{4}):(\\d+)/(\\d+):([A-Za-z0-9_-]+)$")
+
+    private fun gunzipBounded(compressed: ByteArray, maxBytes: Long = MAX_TRANSFER_DECOMPRESSED_BYTES): ByteArray {
+        return GZIPInputStream(ByteArrayInputStream(compressed)).use { gz ->
+            val out = ByteArrayOutputStream()
+            val buf = ByteArray(16 * 1024)
+            var total = 0L
+            while (true) {
+                val n = gz.read(buf)
+                if (n <= 0) break
+                total += n
+                if (total > maxBytes) {
+                    throw IllegalArgumentException("Transfer payload exceeds maximum allowed decompressed size (32 MB)")
+                }
+                out.write(buf, 0, n)
+            }
+            out.toByteArray()
+        }
+    }
 
     private fun itemTimestamp(item: VaultItem): Long =
         maxOf(item.updatedAt, item.deletedAt ?: 0L)
@@ -198,6 +217,11 @@ object VaultSync {
         while (lKeys.hasNext()) {
             val k = lKeys.next()
             mergedMeta.put(k, lMeta.get(k))
+        }
+        if (rMeta.optJSONObject("alias")?.optString("apiKey").orEmpty().isNotEmpty() &&
+            lMeta.optJSONObject("alias")?.optString("apiKey").orEmpty().isEmpty()
+        ) {
+            mergedMeta.put("alias", rMeta.optJSONObject("alias"))
         }
         if (rMeta.optJSONObject("webdav")?.optString("url").orEmpty().isNotEmpty() &&
             lMeta.optJSONObject("webdav")?.optString("url").orEmpty().isEmpty()
@@ -833,7 +857,7 @@ object VaultSync {
         if (index < 1 || total < 1 || index > total) return null
         val tag = m.groupValues[1]
         return TransferChunk(
-            version = if (tag.startsWith("VK2")) 2 else 1,
+            version = if (tag.length >= 3 && tag[2] == '2') 2 else 1,
             gz = tag.endsWith("G"),
             sid = m.groupValues[2],
             index = index,
@@ -879,8 +903,13 @@ object VaultSync {
                 cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, ivBytes))
                 val decBytes = cipher.doFinal(ctBytes)
                 val plainBytes = if (gz) {
-                    GZIPInputStream(ByteArrayInputStream(decBytes)).use { it.readBytes() }
-                } else decBytes
+                    gunzipBounded(decBytes)
+                } else {
+                    if (decBytes.size.toLong() > MAX_TRANSFER_DECOMPRESSED_BYTES) {
+                        throw IllegalArgumentException("Transfer payload exceeds 32 MB limit")
+                    }
+                    decBytes
+                }
                 return VaultData.fromJson(JSONObject(String(plainBytes, Charsets.UTF_8)))
             }
 
@@ -908,8 +937,13 @@ object VaultSync {
         // Legacy VK1G / VK1R format
         return try {
             val plainBytes = if (gz) {
-                GZIPInputStream(ByteArrayInputStream(decoded)).use { it.readBytes() }
-            } else decoded
+                gunzipBounded(decoded)
+            } else {
+                if (decoded.size.toLong() > MAX_TRANSFER_DECOMPRESSED_BYTES) {
+                    throw IllegalArgumentException("Transfer payload exceeds 32 MB limit")
+                }
+                decoded
+            }
             val bundle = EncryptedBundle.fromJson(JSONObject(String(plainBytes, Charsets.UTF_8)))
                 ?: return DecryptOutcome.Error("Invalid SovKey transfer JSON")
             decryptIncomingBundle(bundle, localKey, localSalt, masterPassword)

@@ -593,7 +593,7 @@ fun VaultListScreen(
                 val sub = when {
                     item.isCard -> {
                         val c = item.card
-                        val last4 = if (!c?.number.isNullOrBlank()) "•••• ${c!!.number.takeLast(4)}" else s.typeCard
+                        val last4 = c?.number?.takeIf { it.isNotBlank() }?.let { "•••• ${it.takeLast(4)}" } ?: s.typeCard
                         val exp = c?.formattedExpiry.orEmpty()
                         if (exp.isNotEmpty()) "$last4 · $exp" else last4
                     }

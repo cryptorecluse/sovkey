@@ -58,6 +58,7 @@ import dev.sovkey.app.storage.VaultSessionHolder
 import dev.sovkey.app.sync.VaultSync
 import dev.sovkey.app.ui.AppStrings
 import dev.sovkey.app.ui.VaultKeyTheme
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -632,7 +633,7 @@ class PasskeyActivity : FragmentActivity() {
                 clientDataHash = opt.clientDataHash
             )
 
-            // Update lastUsedAt in memory/disk
+            // Update lastUsedAt in memory immediately and persist asynchronously off the UI thread
             val key = VaultSessionHolder.aesKey
             val salt = VaultSessionHolder.salt
             if (key != null && salt != null) {
@@ -640,7 +641,14 @@ class PasskeyActivity : FragmentActivity() {
                 val updated = vault.copy(items = vault.items.map {
                     if (it.id == found.item.id) it.copy(lastUsedAt = now) else it
                 })
-                repo.saveVault(updated, key, salt)
+                VaultSessionHolder.vault = updated
+                val appCtx = applicationContext
+                val kdfSnap = VaultSessionHolder.kdfParams
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        VaultRepository(appCtx).saveVault(updated, key, salt, kdfSnap)
+                    } catch (_: Exception) {}
+                }
             }
 
             val resIntent = Intent()
@@ -676,7 +684,13 @@ class PasskeyActivity : FragmentActivity() {
                     if (it.id == item.id) it.copy(lastUsedAt = now) else it
                 })
                 VaultSessionHolder.vault = updated
-                repo.saveVault(updated, key, salt)
+                val appCtx = applicationContext
+                val kdfSnap = VaultSessionHolder.kdfParams
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        VaultRepository(appCtx).saveVault(updated, key, salt, kdfSnap)
+                    } catch (_: Exception) {}
+                }
             }
 
             val resIntent = Intent()
