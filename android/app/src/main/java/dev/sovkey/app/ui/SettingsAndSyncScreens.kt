@@ -40,6 +40,7 @@ import dev.sovkey.app.model.VaultItem
 import dev.sovkey.app.model.AttachmentUtils
 import dev.sovkey.app.model.WebdavConfig
 import dev.sovkey.app.sync.TransferPackage
+import dev.sovkey.app.storage.ClipboardHelper
 import dev.sovkey.app.storage.LocalBackupHelper
 import dev.sovkey.app.sync.VaultSync
 import kotlinx.coroutines.Dispatchers
@@ -373,8 +374,13 @@ fun SettingsScreen(
             },
             confirmButton = {
                 TextButton(onClick = {
-                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                    cm?.setPrimaryClip(android.content.ClipData.newPlainText("SovKey Pair", pairCode))
+                    ClipboardHelper.copy(
+                        context = context,
+                        label = "SovKey Pair",
+                        text = pairCode,
+                        sensitive = true,
+                        clearAfterSeconds = settings.clipboardClearSeconds
+                    )
                     android.widget.Toast.makeText(context, s.pairCodeCopiedToast, android.widget.Toast.LENGTH_SHORT).show()
                 }) { Text(s.pairCopyCodeBtn) }
             },

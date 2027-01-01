@@ -1,12 +1,17 @@
 package dev.sovkey.app.model
 
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.util.Base64
 import androidx.compose.runtime.Immutable
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.URI
-import android.util.Base64
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.net.URI
+import java.security.MessageDigest
+import java.util.Locale
 import java.util.UUID
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
@@ -592,7 +597,74 @@ data class AppSettings(
     val lastSyncUpdated: Int = 0
 )
 
+object TrustedBrowsers {
+    val TRUSTED_BROWSER_SIGNATURES: Map<String, Set<String>> = mapOf(
+        "com.android.chrome" to setOf("F0:FD:6C:5B:41:0F:25:CB:25:C3:B5:33:46:C8:97:2F:AE:30:F8:EE:74:11:DF:91:04:80:AD:6B:2D:60:DB:83"),
+        "com.brave.browser" to setOf("9C:2D:B7:05:13:51:5F:DB:BB:FC:58:5B:3E:DF:3D:74:24:D4:DC:08:80:94:57:D4:19:53:40:2F:8E:63:86:20"),
+        "org.mozilla.firefox" to setOf("A7:8B:62:A5:16:5B:44:94:B2:FE:AD:9E:76:A2:80:D2:2D:93:7F:EE:62:51:AE:CE:59:94:46:B2:EA:31:9B:04"),
+        "com.sec.android.app.sbrowser" to setOf("34:DF:0E:7A:9F:1C:F1:89:2E:45:C0:56:B4:97:3C:D8:1C:CF:14:8A:40:50:D1:1A:EA:4A:C5:A6:5F:94:0A:42"),
+        "com.microsoft.emmx" to setOf("BF:2C:74:86:A2:F9:C1:8D:53:72:0B:9B:F1:B5:86:EA:68:CD:A0:4E:0A:51:C2:50:19:BA:9B:02:E0:9C:AB:2F")
+    )
+
+    val privilegedAllowListJson: String by lazy {
+        val apps = JSONArray()
+        for ((pkg, fps) in TRUSTED_BROWSER_SIGNATURES) {
+            val sigArr = JSONArray()
+            for (fp in fps) {
+                sigArr.put(
+                    JSONObject()
+                        .put("build", "release")
+                        .put("cert_fingerprint_sha256", fp)
+                )
+            }
+            apps.put(
+                JSONObject()
+                    .put("type", "android")
+                    .put(
+                        "info",
+                        JSONObject()
+                            .put("package_name", pkg)
+                            .put("signatures", sigArr)
+                    )
+            )
+        }
+        JSONObject().put("apps", apps).toString()
+    }
+
+    fun certSha256Fingerprint(certBytes: ByteArray): String {
+        val digest = MessageDigest.getInstance("SHA-256").digest(certBytes)
+        return digest.joinToString(":") { b ->
+            String.format(Locale.US, "%02X", b.toInt() and 0xff)
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    fun isTrustedBrowserSignature(context: Context, packageName: String?): Boolean {
+        val rawPkg = packageName?.trim()?.takeIf { it.isNotEmpty() } ?: return false
+        val expected = TRUSTED_BROWSER_SIGNATURES[rawPkg.lowercase(Locale.US)] ?: return false
+        return try {
+            val pm = context.packageManager
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                val pkgInfo = pm.getPackageInfo(rawPkg, PackageManager.GET_SIGNING_CERTIFICATES)
+                val si = pkgInfo.signingInfo ?: return false
+                val signers = si.apkContentsSigners
+                if (signers == null || signers.isEmpty()) return false
+                signers.all { sig -> expected.contains(certSha256Fingerprint(sig.toByteArray())) }
+            } else {
+                val pkgInfo = pm.getPackageInfo(rawPkg, PackageManager.GET_SIGNATURES)
+                val sigs = pkgInfo.signatures
+                if (sigs == null || sigs.isEmpty()) return false
+                sigs.all { sig -> expected.contains(certSha256Fingerprint(sig.toByteArray())) }
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+}
+
 object DomainMatcher {
+    private val IPV4_REGEX = Regex("^\\d+(\\.\\d+){3}$")
+
     private val EQUIVALENT_GROUPS = listOf(
         listOf("proton.me", "protonmail.com", "protonmail.ch", "pm.me", "proton.ch"),
         listOf("binance.com", "binance.me", "binance.info", "binance.us"),
@@ -615,64 +687,74 @@ object DomainMatcher {
         listOf("steampowered.com", "steamcommunity.com")
     )
 
-    // Well-known Android package -> domain hints for seamless native app autofill
-    private val PACKAGE_DOMAIN_HINTS = mapOf(
-        // Proton suite
-        "ch.protonmail.android" to "proton.me",
-        "me.proton.android.mail" to "proton.me",
-        "me.proton.android.drive" to "proton.me",
-        "me.proton.android.calendar" to "proton.me",
-        "ch.protonvpn.android" to "proton.me",
-        "proton.android.pass" to "proton.me",
-        // Crypto exchanges (global & regional variants)
-        "com.bybit.app" to "bybit.com",
-        "com.bybit.global" to "bybit.com",
-        "com.bybit.eu" to "bybit.com",
-        "com.bybit.tr" to "bybit.com",
-        "com.bybit.kz" to "bybit.com",
-        "com.bybit.nl" to "bybit.com",
-        "com.bybit.lite" to "bybit.com",
-        "com.redotpay.app" to "redotpay.com",
-        "com.redotpay.android" to "redotpay.com",
-        "com.redotpay" to "redotpay.com",
-        "com.redotpay.wallet" to "redotpay.com",
-        "com.redotpay.card" to "redotpay.com",
-        "com.binance.dev" to "binance.com",
-        "com.binance.us" to "binance.com",
-        "com.okinc.okex" to "okx.com",
-        "com.okinc.okex.gp" to "okx.com",
-        "com.okx.wallet" to "okx.com",
-        "com.okx.app" to "okx.com",
-        "com.kubi.kucoin" to "kucoin.com",
-        "com.gateio.gateio" to "gate.io",
-        "com.mexcpro.client" to "mexc.com",
-        "com.bitget.exchange" to "bitget.com",
-        "com.bingx.app" to "bingx.com",
-        "com.coinbase.android" to "coinbase.com",
-        "com.coingecko.coingeckoapp" to "coingecko.com",
-        "com.coinmarketcap.android" to "coinmarketcap.com",
-        // Social, Dev & Everyday apps
-        "com.discord" to "discord.com",
-        "com.discord.beta" to "discord.com",
-        "com.discord.canary" to "discord.com",
-        "com.ubisoft.ubisoftconnect" to "ubisoft.com",
-        "com.ubisoft.uplay" to "ubisoft.com",
-        "com.github.android" to "github.com",
-        "com.twitter.android" to "x.com",
-        "com.instagram.android" to "instagram.com",
-        "com.reddit.frontpage" to "reddit.com",
-        "org.telegram.messenger" to "telegram.org",
-        "org.telegram.messenger.web" to "telegram.org",
-        "ru.yandex.mail" to "yandex.ru",
-        "ru.yandex.disk" to "yandex.ru",
-        "ru.yandex.searchplugin" to "yandex.ru",
-        "com.vkontakte.android" to "vk.com",
-        "ru.vk.store" to "rustore.ru",
-        "com.vk.im" to "vk.com",
-        "com.vk.vkvideo" to "vk.com",
-        "ru.mail.mailapp" to "mail.ru",
-        "com.valvesoftware.android.steam.community" to "steampowered.com",
-        "ru.rostel" to "gosuslugi.ru"
+    private val SHARED_ROOT_DOMAINS = setOf(
+        "github.io", "gitlab.io", "pages.dev", "netlify.app", "vercel.app",
+        "herokuapp.com", "appspot.com", "firebaseapp.com", "web.app",
+        "blogspot.com", "wordpress.com", "amazonaws.com", "azurewebsites.net", "workers.dev",
+        "cloudfront.net", "fly.dev", "onrender.com", "railway.app", "supabase.co",
+        "r2.dev", "surge.sh", "replit.app", "repl.co", "glitch.me",
+        "pythonanywhere.com", "myshopify.com", "wixsite.com", "webflow.io", "notion.site",
+        "bitbucket.io", "sourceforge.io", "codeberg.page", "deno.dev", "hf.space",
+        "ngrok.io", "ngrok-free.app", "trycloudflare.com", "ddns.net", "duckdns.org"
+    )
+
+    private val MULTI_PART_TLDS = setOf(
+        // UK / AU / NZ
+        "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk", "ltd.uk", "plc.uk", "net.uk", "nhs.uk", "sch.uk",
+        "com.au", "net.au", "org.au", "gov.au", "edu.au", "asn.au", "id.au",
+        "co.nz", "net.nz", "org.nz", "govt.nz", "ac.nz", "geek.nz", "gen.nz", "school.nz",
+        // East / South / SE Asia
+        "co.jp", "or.jp", "ne.jp", "go.jp", "ac.jp", "ed.jp", "gr.jp", "lg.jp", "ad.jp",
+        "co.kr", "or.kr", "ne.kr", "go.kr", "ac.kr", "re.kr", "pe.kr", "kg.kr",
+        "com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn", "ac.cn",
+        "com.hk", "org.hk", "net.hk", "gov.hk", "edu.hk",
+        "com.tw", "org.tw", "net.tw", "gov.tw", "edu.tw", "idv.tw",
+        "com.sg", "org.sg", "net.sg", "gov.sg", "edu.sg", "com.mo",
+        "co.in", "net.in", "org.in", "gov.in", "ac.in", "edu.in", "res.in", "nic.in", "gen.in", "firm.in", "ind.in",
+        "co.id", "or.id", "ac.id", "go.id", "web.id", "my.id", "biz.id", "sch.id",
+        "co.th", "or.th", "ac.th", "go.th", "in.th", "mi.th",
+        "com.my", "net.my", "org.my", "gov.my", "edu.my",
+        "com.ph", "net.ph", "org.ph", "gov.ph", "edu.ph",
+        "com.vn", "net.vn", "org.vn", "gov.vn", "edu.vn", "biz.vn", "info.vn",
+        "com.pk", "org.pk", "net.pk", "gov.pk", "edu.pk",
+        "com.bd", "org.bd", "gov.bd", "edu.bd", "com.lk", "gov.lk", "com.np",
+        // Africa / Middle East
+        "co.za", "org.za", "net.za", "gov.za", "ac.za", "edu.za", "web.za",
+        "co.il", "org.il", "net.il", "gov.il", "ac.il", "muni.il",
+        "com.sa", "org.sa", "net.sa", "gov.sa", "edu.sa",
+        "co.ae", "net.ae", "org.ae", "gov.ae", "ac.ae",
+        "com.eg", "org.eg", "gov.eg", "edu.eg",
+        "com.ng", "org.ng", "gov.ng", "edu.ng",
+        "co.ke", "or.ke", "go.ke", "ac.ke", "co.tz", "co.ug", "co.ma", "com.gh",
+        "co.ir", "ac.ir", "gov.ir", "com.bh", "com.kw", "com.om", "com.qa", "com.jo", "com.lb",
+        // Americas
+        "com.br", "net.br", "org.br", "gov.br", "edu.br", "adv.br", "eng.br", "ind.br", "inf.br",
+        "com.mx", "org.mx", "net.mx", "gob.mx", "edu.mx",
+        "com.ar", "org.ar", "net.ar", "gob.ar", "gov.ar", "edu.ar",
+        "com.co", "org.co", "net.co", "gov.co", "edu.co",
+        "com.pe", "org.pe", "gob.pe", "edu.pe",
+        "com.ve", "com.uy", "com.ec", "com.py", "com.bo", "com.do", "com.gt",
+        "com.pa", "com.sv", "com.hn", "com.ni", "co.cr", "com.pr", "com.jm", "co.tt",
+        // Europe / CIS
+        "com.ru", "net.ru", "org.ru", "spb.ru", "msk.ru", "pp.ru",
+        "com.ua", "net.ua", "org.ua", "gov.ua", "edu.ua", "in.ua", "kiev.ua", "kyiv.ua",
+        "com.pl", "net.pl", "org.pl", "gov.pl", "edu.pl", "info.pl", "biz.pl", "waw.pl",
+        "com.tr", "org.tr", "net.tr", "gov.tr", "edu.tr", "gen.tr", "biz.tr", "web.tr",
+        "com.es", "nom.es", "org.es", "gob.es", "edu.es",
+        "co.at", "or.at", "gv.at", "ac.at",
+        "com.pt", "org.pt", "edu.pt", "gov.pt",
+        "com.gr", "org.gr", "net.gr", "gov.gr", "edu.gr",
+        "com.ro", "org.ro", "tm.ro", "nt.ro",
+        "com.hr", "co.rs", "org.rs", "gov.rs", "edu.rs",
+        "com.cy", "com.mt", "com.lv", "com.ee", "com.by",
+        "com.kz", "org.kz", "gov.kz", "edu.kz", "co.uz", "com.ge", "com.az", "com.am",
+        "com.al", "com.ba", "com.mk", "eu.org",
+        // 3-label public & multi-tenant cloud suffixes
+        "blogspot.co.uk", "blogspot.com.au", "blogspot.co.jp", "blogspot.com.br",
+        "blogspot.co.nz", "blogspot.co.za", "blogspot.co.id", "blogspot.co.il",
+        "blogspot.com.tr", "blogspot.com.ar", "blogspot.com.co", "blogspot.com.mx",
+        "blogspot.com.es", "blogspot.co.in",
+        "s3.amazonaws.com", "compute.amazonaws.com", "elb.amazonaws.com", "execute-api.amazonaws.com"
     )
 
     fun splitUrls(urlField: String): List<String> =
@@ -694,10 +776,45 @@ object DomainMatcher {
     }
 
     fun getBaseDomain(host: String): String {
-        val clean = host.removePrefix("www.").lowercase()
-        if (!clean.contains(".")) return clean
+        val clean = host.trim().removePrefix("www.").lowercase()
+        if (clean.isEmpty() || !clean.contains(".") || clean.contains(":") || IPV4_REGEX.matches(clean)) {
+            return clean
+        }
         val parts = clean.split(".")
-        return if (parts.size <= 2) clean else parts.takeLast(2).joinToString(".")
+        if (parts.size <= 2) return clean
+        val last2 = parts.takeLast(2).joinToString(".")
+        val last3 = if (parts.size >= 3) parts.takeLast(3).joinToString(".") else ""
+        if (SHARED_ROOT_DOMAINS.contains(last2) || (last3.isNotEmpty() && SHARED_ROOT_DOMAINS.contains(last3))) {
+            return clean
+        }
+        if (last3.isNotEmpty() && MULTI_PART_TLDS.contains(last3)) {
+            return if (parts.size >= 4) parts.takeLast(4).joinToString(".") else clean
+        }
+        if (MULTI_PART_TLDS.contains(last2)) {
+            return if (parts.size >= 3) parts.takeLast(3).joinToString(".") else clean
+        }
+        return last2
+    }
+
+    fun isLocalHttpHost(rawHost: String): Boolean {
+        val h = rawHost.trim().lowercase()
+        return h == "localhost" || h == "127.0.0.1" || h == "::1" || h == "[::1]" || h.endsWith(".localhost")
+    }
+
+    fun isValidRpIdForHost(rpId: String, rawHostname: String): Boolean {
+        val cleanRp = rpId.trim().lowercase()
+        val cleanHost = rawHostname.trim().lowercase()
+        if (cleanRp.isEmpty() || cleanHost.isEmpty()) return false
+        if (cleanRp == cleanHost) return true
+        if (IPV4_REGEX.matches(cleanHost) || cleanHost.contains(":")) return false
+        if (!cleanRp.contains(".")) return false
+        if (SHARED_ROOT_DOMAINS.contains(cleanRp) || MULTI_PART_TLDS.contains(cleanRp)) return false
+        val rpParts = cleanRp.split(".")
+        val rpLast2 = rpParts.takeLast(2).joinToString(".")
+        val rpLast3 = if (rpParts.size >= 3) rpParts.takeLast(3).joinToString(".") else ""
+        if (SHARED_ROOT_DOMAINS.contains(rpLast2) && rpParts.size <= 2) return false
+        if (rpLast3.isNotEmpty() && (SHARED_ROOT_DOMAINS.contains(rpLast3) || MULTI_PART_TLDS.contains(rpLast3)) && rpParts.size <= 3) return false
+        return cleanHost.endsWith(".$cleanRp")
     }
 
     fun domainsMatch(hostA: String, hostB: String): Boolean {
@@ -705,6 +822,7 @@ object DomainMatcher {
         val a = hostA.removePrefix("www.").lowercase()
         val b = hostB.removePrefix("www.").lowercase()
         if (a == b) return true
+        if (!a.contains(".") || !b.contains(".")) return false
         val baseA = getBaseDomain(a)
         val baseB = getBaseDomain(b)
         if (baseA == baseB) return true
@@ -731,43 +849,14 @@ object DomainMatcher {
             val cleanTarget = webDomain.trim().lowercase().removePrefix("www.")
             return when (item.urlMatchMode.lowercase()) {
                 "never" -> false
-                "host", "exact" -> urls.any { extractHost(it).equals(cleanTarget, ignoreCase = true) }
+                "host", "exact", "origin" -> urls.any { extractHost(it).equals(cleanTarget, ignoreCase = true) }
                 else -> urls.any { domainsMatch(extractHost(it), cleanTarget) }
             }
         }
 
         if (!packageName.isNullOrBlank() && !isBrowserPackage(packageName)) {
-            val pkg = packageName.lowercase()
-            if (urls.any { it.lowercase().contains(pkg) }) return true
-
-            val mappedDomain = PACKAGE_DOMAIN_HINTS[pkg]
-            if (mappedDomain != null && urls.any { domainsMatch(extractHost(it), mappedDomain) }) {
-                return true
-            }
-
-            // Smart reverse-DNS token matching (e.g. ch.protonmail.android -> proton.me, com.bybit.global -> bybit.com)
-            val generic = setOf(
-                "com", "org", "net", "io", "ch", "me", "ru", "de", "co", "uk", "eu", "us", "tr", "kz",
-                "app", "android", "client", "mobile", "dev", "pro", "global", "lite", "official", "mail", "auth"
-            )
-            val tokens = pkg.split(".").filter { it.length >= 3 && !generic.contains(it) }
-            val nameLower = item.name.lowercase().trim()
-            val baseLabels = urls.map { getBaseDomain(extractHost(it)).substringBefore(".") }.filter { it.isNotEmpty() }
-
-            for (tok in tokens) {
-                for (base in baseLabels) {
-                    if (base == tok) return true
-                    if (base.length >= 4 && tok.length >= 4 && (tok.startsWith(base) || base.startsWith(tok))) {
-                        return true
-                    }
-                }
-                if (nameLower.isNotEmpty()) {
-                    if (nameLower == tok) return true
-                    if (nameLower.length >= 4 && tok.length >= 4 && (tok.contains(nameLower) || nameLower.contains(tok))) {
-                        return true
-                    }
-                }
-            }
+            val exactAppUri = "androidapp://${packageName.trim().lowercase()}"
+            return urls.any { it.trim().equals(exactAppUri, ignoreCase = true) }
         }
         return false
     }

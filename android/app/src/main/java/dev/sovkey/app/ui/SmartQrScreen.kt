@@ -11,6 +11,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import dev.sovkey.app.model.DomainMatcher
 import dev.sovkey.app.model.TotpConfig
 import dev.sovkey.app.model.VaultItem
+import dev.sovkey.app.model.WebdavConfig
 import dev.sovkey.app.sync.ImportResult
 import dev.sovkey.app.sync.VaultImporter
 import dev.sovkey.app.sync.VaultSync
@@ -32,9 +34,10 @@ import dev.sovkey.app.totp.TotpEngine
 fun SmartQrScreen(
     s: AppStrings,
     activeItems: List<VaultItem>,
+    currentSyncConfig: WebdavConfig = WebdavConfig(),
     onBack: () -> Unit,
     onDetectedP2pChunk: (String) -> Unit,
-    onDetectedGithubPair: (gistId: String, token: String) -> Unit = { _, _ -> },
+    onConfirmGithubPair: (gistId: String, token: String) -> Unit = { _, _ -> },
     onAttachTotpToItem: (VaultItem, TotpConfig) -> Unit,
     onCreateNewTotpEntry: (String, String, TotpConfig) -> Unit,
     onImportMigrationItems: (ImportResult) -> Unit
@@ -42,6 +45,7 @@ fun SmartQrScreen(
     var scanning by remember { mutableStateOf(true) }
     var detectedOtp by remember { mutableStateOf<ParsedOtpUri?>(null) }
     var detectedMigration by remember { mutableStateOf<ImportResult?>(null) }
+    var detectedGithubPair by remember { mutableStateOf<Pair<String, String>?>(null) }
     var errorMsg by remember { mutableStateOf("") }
 
     // Rank matching login items for attaching an otpauth:// 2FA code
@@ -130,11 +134,12 @@ fun SmartQrScreen(
                         QrScannerBox(
                             onQrDetected = { raw ->
                                 val trimmed = raw.trim()
-                                // 0. VaultKey GitHub Gist Pairing QR (VKGH:gistId:token)
+                                // 0. SovKey GitHub Gist Pairing QR (SKGH/VKGH:gistId:token) — requires explicit user confirmation!
                                 val ghPair = VaultSync.parseGithubPairCode(trimmed)
                                 if (ghPair != null) {
                                     scanning = false
-                                    onDetectedGithubPair(ghPair.first, ghPair.second)
+                                    errorMsg = ""
+                                    detectedGithubPair = ghPair
                                     return@QrScannerBox
                                 }
                                 // 1. VaultKey P2P sync QR (VK1/VK2)
@@ -173,6 +178,85 @@ fun SmartQrScreen(
                         )
                         if (errorMsg.isNotEmpty()) {
                             Text(errorMsg, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+
+            // Detected GitHub Gist Pairing QR — explicit confirmation before replacing cloud sync settings
+            val ghPair = detectedGithubPair
+            if (ghPair != null) {
+                val (gistId, token) = ghPair
+                val maskedToken = if (token.length >= 10) {
+                    "${token.take(6)}••••${token.takeLast(4)}"
+                } else {
+                    "••••••"
+                }
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VaultColors.Amber.copy(alpha = 0.65f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Filled.Warning, contentDescription = null, tint = VaultColors.Amber)
+                            Text(s.smartQrGithubConfirmTitle, fontWeight = FontWeight.Bold)
+                        }
+                        Text(
+                            text = s.smartQrGithubConfirmWarn,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = VaultColors.Amber
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "${s.syncGistIdLabel}: ${gistId.ifBlank { s.smartQrGithubNewGist }}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = "${s.syncGistTokenLabel}: $maskedToken",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                if (currentSyncConfig.isConfigured()) {
+                                    Text(
+                                        text = "${s.syncSection}: ${currentSyncConfig.preset}${currentSyncConfig.url.takeIf { it.isNotBlank() }?.let { " ($it)" } ?: ""}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
+                        Button(
+                            shape = RoundedCornerShape(11.dp),
+                            onClick = {
+                                detectedGithubPair = null
+                                onConfirmGithubPair(gistId, token)
+                            },
+                            modifier = Modifier.fillMaxWidth().height(46.dp)
+                        ) {
+                            Text(s.smartQrGithubConfirmBtn, fontWeight = FontWeight.SemiBold)
+                        }
+                        OutlinedButton(
+                            shape = RoundedCornerShape(11.dp),
+                            onClick = {
+                                detectedGithubPair = null
+                                errorMsg = ""
+                                scanning = true
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Filled.QrCodeScanner, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(s.smartQrRescan)
                         }
                     }
                 }

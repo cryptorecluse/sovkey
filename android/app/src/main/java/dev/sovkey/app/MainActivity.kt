@@ -1339,13 +1339,14 @@ class MainActivity : FragmentActivity() {
                             Screen.SMART_QR -> SmartQrScreen(
                                 s = s,
                                 activeItems = vault.items.filter { it.isActive },
+                                currentSyncConfig = vault.getWebdavConfig(),
                                 onBack = { screen = Screen.LIST },
                                 onDetectedP2pChunk = { rawChunk ->
                                     pendingP2pChunk = rawChunk
                                     p2pStatus = ""
                                     screen = Screen.P2P_RECV
                                 },
-                                onDetectedGithubPair = { gistId, token ->
+                                onConfirmGithubPair = { gistId, token ->
                                     val cfg = WebdavConfig(
                                         preset = "github_gist",
                                         url = gistId,
@@ -1512,6 +1513,12 @@ class MainActivity : FragmentActivity() {
                                 onToggleFavicons = { enabled ->
                                     settings = settings.copy(showFavicons = enabled)
                                     repo.saveSettings(settings)
+                                    if (!enabled) {
+                                        FaviconCache.clearMemory()
+                                        scope.launch(Dispatchers.IO) {
+                                            FaviconCache.clear(applicationContext)
+                                        }
+                                    }
                                 },
                                 onChangeAutoLock = { mins ->
                                     settings = settings.copy(autoLockMinutes = mins)

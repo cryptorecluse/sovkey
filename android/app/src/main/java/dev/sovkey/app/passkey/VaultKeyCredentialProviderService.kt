@@ -30,10 +30,12 @@ import androidx.credentials.provider.ProviderClearCredentialStateRequest
 import androidx.credentials.provider.PublicKeyCredentialEntry
 import dev.sovkey.app.R
 import dev.sovkey.app.model.DomainMatcher
+import dev.sovkey.app.model.TrustedBrowsers
 import dev.sovkey.app.storage.VaultRepository
 import dev.sovkey.app.storage.VaultSessionHolder
 import dev.sovkey.app.ui.AppStrings
 import org.json.JSONObject
+import java.net.URI
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -107,11 +109,12 @@ class VaultKeyCredentialProviderService : CredentialProviderService() {
         cancellationSignal: CancellationSignal,
         callback: OutcomeReceiver<BeginGetCredentialResponse, GetCredentialException>
     ) {
-        val callingPkg = request.callingAppInfo?.packageName ?: "unknown"
+        val callerInfo = request.callingAppInfo
+        val callingPkg = callerInfo?.packageName
         val pkOptions = request.beginGetCredentialOptions.filterIsInstance<BeginGetPublicKeyCredentialOption>()
         val pwdOptions = request.beginGetCredentialOptions.filterIsInstance<BeginGetPasswordOption>()
 
-        if (BuildConfig.DEBUG) Log.d(TAG, "onBeginGet pkg=$callingPkg pkOpts=${pkOptions.size} pwdOpts=${pwdOptions.size} unlocked=${VaultSessionHolder.isUnlocked()}")
+        if (BuildConfig.DEBUG) Log.d(TAG, "onBeginGet pkg=${callingPkg ?: "unknown"} pkOpts=${pkOptions.size} pwdOpts=${pwdOptions.size} unlocked=${VaultSessionHolder.isUnlocked()}")
 
         val repo = VaultRepository(this)
         if (!repo.hasVault()) {
@@ -159,6 +162,18 @@ class VaultKeyCredentialProviderService : CredentialProviderService() {
             val reqObj = try { JSONObject(opt.requestJson) } catch (_: Exception) { continue }
             val rpId = reqObj.optString("rpId", "").trim().lowercase()
             if (rpId.isEmpty()) continue
+            if (callerInfo != null && callerInfo.isOriginPopulated()) {
+                val webOrigin = try {
+                    callerInfo.getOrigin(TrustedBrowsers.privilegedAllowListJson)?.trim()?.takeIf { it.isNotEmpty() }
+                } catch (_: Exception) {
+                    null
+                } ?: continue
+                val uri = try { URI(webOrigin) } catch (_: Exception) { null } ?: continue
+                val scheme = uri.scheme?.lowercase().orEmpty()
+                val originHost = uri.host?.lowercase().orEmpty()
+                val isSecure = scheme == "https" || (scheme == "http" && originHost == "localhost")
+                if (!isSecure || !DomainMatcher.isValidRpIdForHost(rpId, originHost)) continue
+            }
 
             val allowIds = mutableSetOf<String>()
             val allowArr = reqObj.optJSONArray("allowCredentials")
@@ -200,7 +215,9 @@ class VaultKeyCredentialProviderService : CredentialProviderService() {
         }
 
         // 2. Matching Passwords via Android Credential Manager (BeginGetPasswordOption)
-        if (pwdOptions.isNotEmpty() && !DomainMatcher.isBrowserPackage(callingPkg)) {
+        if (pwdOptions.isNotEmpty() && !callingPkg.isNullOrBlank() &&
+            callerInfo?.isOriginPopulated() != true && !DomainMatcher.isBrowserPackage(callingPkg)
+        ) {
             val pwdMatches = vault.items.filter { item ->
                 item.isActive && !item.isNote &&
                     item.username.isNotBlank() && item.password.isNotBlank() &&

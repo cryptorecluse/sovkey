@@ -35,6 +35,7 @@ import androidx.credentials.GetPublicKeyCredentialOption
 import androidx.credentials.PasswordCredential
 import androidx.credentials.PublicKeyCredential
 import androidx.credentials.exceptions.CreateCredentialCancellationException
+import androidx.credentials.exceptions.CreateCredentialUnknownException
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialUnknownException
 import androidx.credentials.provider.BeginGetCredentialResponse
@@ -50,6 +51,7 @@ import dev.sovkey.app.R
 import dev.sovkey.app.biometric.BiometricVaultHelper
 import dev.sovkey.app.crypto.VaultCrypto
 import dev.sovkey.app.model.DomainMatcher
+import dev.sovkey.app.model.TrustedBrowsers
 import dev.sovkey.app.model.VaultData
 import dev.sovkey.app.storage.VaultRepository
 import dev.sovkey.app.storage.VaultSessionHolder
@@ -60,6 +62,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.net.URI
 import java.util.concurrent.atomic.AtomicInteger
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -75,30 +78,35 @@ class PasskeyActivity : FragmentActivity() {
         private val reqIdGen = AtomicInteger(8000)
     }
 
-    private fun resolveOrigin(callingAppInfo: CallingAppInfo, fallbackRpId: String): Pair<String, String?> {
+    private fun resolveOrigin(callingAppInfo: CallingAppInfo, requestedRpId: String): Pair<String, String?> {
         if (callingAppInfo.isOriginPopulated()) {
-            // Try privileged browser origin resolution via callingAppInfo.getOrigin, fallback to https://rpId
             val webOrigin = try {
-                val allowList = """{"apps":[
-                    {"type":"android","info":{"package_name":"com.android.chrome","signatures":[{"build":"release","cert_fingerprint_sha256":"F0:FD:6C:5B:41:0F:25:CB:25:C3:B5:33:46:C8:97:2F:AE:30:F8:EE:74:11:DF:91:04:80:AD:6B:2D:60:DB:83"}]}},
-                    {"type":"android","info":{"package_name":"com.brave.browser","signatures":[{"build":"release","cert_fingerprint_sha256":"9C:2D:B7:05:13:51:5F:DB:BB:FC:58:5B:3E:DF:3D:74:24:D4:DC:08:80:94:57:D4:19:53:40:2F:8E:63:86:20"}]}},
-                    {"type":"android","info":{"package_name":"org.mozilla.firefox","signatures":[{"build":"release","cert_fingerprint_sha256":"A7:8B:62:A5:16:5B:44:94:B2:FE:AD:9E:76:A2:80:D2:2D:93:7F:EE:62:51:AE:CE:59:94:46:B2:EA:31:9B:04"}]}},
-                    {"type":"android","info":{"package_name":"com.sec.android.app.sbrowser","signatures":[{"build":"release","cert_fingerprint_sha256":"34:DF:0E:7A:9F:1C:F1:89:2E:45:C0:56:B4:97:3C:D8:1C:CF:14:8A:40:50:D1:1A:EA:4A:C5:A6:5F:94:0A:42"}]}},
-                    {"type":"android","info":{"package_name":"com.microsoft.emmx","signatures":[{"build":"release","cert_fingerprint_sha256":"BF:2C:74:86:A2:F9:C1:8D:53:72:0B:9B:F1:B5:86:EA:68:CD:A0:4E:0A:51:C2:50:19:BA:9B:02:E0:9C:AB:2F"}]}}
-                ]}"""
-                callingAppInfo.getOrigin(allowList)?.takeIf { it.isNotBlank() }
+                callingAppInfo.getOrigin(TrustedBrowsers.privilegedAllowListJson)?.trim()?.takeIf { it.isNotEmpty() }
             } catch (_: Exception) {
                 null
+            } ?: throw SecurityException("Unable to verify privileged browser origin")
+
+            val uri = try { URI(webOrigin) } catch (_: Exception) { null }
+                ?: throw SecurityException("Invalid browser origin")
+            val scheme = uri.scheme?.lowercase().orEmpty()
+            val originHost = uri.host?.lowercase().orEmpty()
+            if (originHost.isEmpty()) throw SecurityException("Missing origin host")
+            val isSecureWebOrigin = scheme == "https" || (scheme == "http" && originHost == "localhost")
+            if (!isSecureWebOrigin) {
+                throw SecurityException("WebAuthn requires HTTPS or localhost origin")
             }
-            return (webOrigin ?: "https://$fallbackRpId") to null
+
+            val effectiveRpId = requestedRpId.trim().lowercase().ifEmpty { originHost }
+            if (!DomainMatcher.isValidRpIdForHost(effectiveRpId, originHost)) {
+                throw SecurityException("Requested rpId is not valid for origin")
+            }
+            return webOrigin to null
         }
+
         val certBytes = callingAppInfo.signingInfo.apkContentsSigners?.firstOrNull()?.toByteArray()
             ?: callingAppInfo.signingInfo.signingCertificateHistory?.lastOrNull()?.toByteArray()
-        return if (certBytes != null) {
-            PasskeyEngine.apkOriginFromCert(certBytes) to callingAppInfo.packageName
-        } else {
-            "https://$fallbackRpId" to callingAppInfo.packageName
-        }
+            ?: throw SecurityException("Unable to verify calling app signing certificate")
+        return PasskeyEngine.apkOriginFromCert(certBytes) to callingAppInfo.packageName
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -154,6 +162,21 @@ class PasskeyActivity : FragmentActivity() {
             )
         } catch (_: Exception) {
             Triple("", "", "")
+        }
+
+        if (action == ACTION_CREATE_PASSKEY && createReq != null && createPkReq != null) {
+            try {
+                resolveOrigin(createReq.callingAppInfo, createMeta.first)
+            } catch (e: SecurityException) {
+                val resIntent = Intent()
+                PendingIntentHandler.setCreateCredentialException(
+                    resIntent,
+                    CreateCredentialUnknownException(e.message ?: "Origin verification failed")
+                )
+                setResult(Activity.RESULT_OK, resIntent)
+                finish()
+                return
+            }
         }
 
         setContent {
@@ -440,6 +463,15 @@ class PasskeyActivity : FragmentActivity() {
                                             if (BuildConfig.DEBUG) Log.d("SovKeyPK", "CreatePasskey SUCCESS rp=${createMeta.first} target=$selectedTargetId")
                                             setResult(Activity.RESULT_OK, resIntent)
                                             finish()
+                                        } catch (e: SecurityException) {
+                                            if (BuildConfig.DEBUG) Log.e("SovKeyPK", "CreatePasskey SECURITY ERROR: ${e.message}")
+                                            val resIntent = Intent()
+                                            PendingIntentHandler.setCreateCredentialException(
+                                                resIntent,
+                                                CreateCredentialUnknownException(e.message ?: "Origin verification failed")
+                                            )
+                                            setResult(Activity.RESULT_OK, resIntent)
+                                            finish()
                                         } catch (e: Exception) {
                                             if (BuildConfig.DEBUG) Log.e("SovKeyPK", "CreatePasskey ERROR: ${e.message}")
                                             busy = false
@@ -471,10 +503,18 @@ class PasskeyActivity : FragmentActivity() {
         val entries = mutableListOf<CredentialEntry>()
 
         if (vault != null) {
+            val callerInfo = beginGetReq.callingAppInfo
             for (opt in pkOptions) {
                 val reqObj = try { JSONObject(opt.requestJson) } catch (_: Exception) { continue }
                 val rpId = reqObj.optString("rpId", "").trim().lowercase()
                 if (rpId.isEmpty()) continue
+                if (callerInfo != null && callerInfo.isOriginPopulated()) {
+                    try {
+                        resolveOrigin(callerInfo, rpId)
+                    } catch (_: SecurityException) {
+                        continue
+                    }
+                }
 
                 val allowIds = mutableSetOf<String>()
                 val allowArr = reqObj.optJSONArray("allowCredentials")
@@ -516,7 +556,9 @@ class PasskeyActivity : FragmentActivity() {
         }
 
         val callingPkg = beginGetReq.callingAppInfo?.packageName
-        if (vault != null && pwdOptions.isNotEmpty() && !callingPkg.isNullOrBlank() && !DomainMatcher.isBrowserPackage(callingPkg)) {
+        if (vault != null && pwdOptions.isNotEmpty() && !callingPkg.isNullOrBlank() &&
+            beginGetReq.callingAppInfo?.isOriginPopulated() != true && !DomainMatcher.isBrowserPackage(callingPkg)
+        ) {
             val pwdMatches = vault.items.filter { item ->
                 item.isActive && !item.isNote &&
                     item.username.isNotBlank() && item.password.isNotBlank() &&

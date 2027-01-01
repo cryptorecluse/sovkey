@@ -38,6 +38,8 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
+import java.security.MessageDigest
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
@@ -54,12 +56,28 @@ object FaviconCache {
         rawHost.trim().lowercase().removePrefix("www.")
 
     private fun safeFileName(host: String): String {
-        val sb = StringBuilder(host.length + 4)
-        for (ch in host) {
-            if (ch in 'a'..'z' || ch in '0'..'9' || ch == '.' || ch == '-') sb.append(ch) else sb.append('_')
+        val digest = MessageDigest.getInstance("SHA-256").digest(host.toByteArray(Charsets.UTF_8))
+        val sb = StringBuilder(digest.size * 2 + 4)
+        for (b in digest) {
+            sb.append(String.format(Locale.US, "%02x", b.toInt() and 0xff))
         }
         sb.append(".img")
         return sb.toString()
+    }
+
+    fun clearMemory() {
+        memCache.evictAll()
+        failedHosts.clear()
+    }
+
+    fun clear(context: Context) {
+        clearMemory()
+        try {
+            val dir = File(context.cacheDir, "favicons")
+            if (dir.exists()) {
+                dir.deleteRecursively()
+            }
+        } catch (_: Exception) {}
     }
 
     fun getMemory(cleanHost: String): ImageBitmap? =

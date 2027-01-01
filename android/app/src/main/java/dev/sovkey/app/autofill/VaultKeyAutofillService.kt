@@ -31,6 +31,7 @@ import dev.sovkey.app.MainActivity
 import dev.sovkey.app.R
 import dev.sovkey.app.model.CardUtils
 import dev.sovkey.app.model.DomainMatcher
+import dev.sovkey.app.model.TrustedBrowsers
 import dev.sovkey.app.model.VaultItem
 import dev.sovkey.app.storage.VaultRepository
 import dev.sovkey.app.storage.VaultSessionHolder
@@ -57,6 +58,7 @@ data class ParsedAutofillFields(
     val pageHasAuthContext: Boolean = false,
     val fallbackEditableId: AutofillId? = null,
     val webDomain: String? = null,
+    val webDomainUnsafe: Boolean = false,
     val packageName: String? = null,
     val editableCount: Int = 0,
     val debugSummary: String = ""
@@ -122,6 +124,11 @@ class VaultKeyAutofillService : AutofillService() {
 
         val isManual = (request.flags and FillRequest.FLAG_MANUAL_REQUEST) != 0
         val parsed = parseStructure(structure, isManual)
+
+        if (parsed.webDomainUnsafe && !isManual) {
+            callback.onSuccess(null)
+            return
+        }
 
         val isNativeApp = !parsed.packageName.isNullOrBlank() && !DomainMatcher.isBrowserPackage(parsed.packageName)
         val hasUnlockedNativeMatch = isNativeApp && VaultSessionHolder.isUnlocked() &&
@@ -793,8 +800,11 @@ class VaultKeyAutofillService : AutofillService() {
     }
 
     private fun parseStructure(structure: AssistStructure, isManual: Boolean): ParsedAutofillFields {
-        var webDomain: String? = null
         val pkgName = structure.activityComponent?.packageName
+        val isVerifiedBrowser = TrustedBrowsers.isTrustedBrowserSignature(this, pkgName)
+        val observedWebDomains = LinkedHashSet<String>()
+        var hasInsecureWebScheme = false
+        var webDomainConflict = false
         val inputs = mutableListOf<CandidateInput>()
         val pageTextBuilder = StringBuilder()
 
@@ -810,8 +820,22 @@ class VaultKeyAutofillService : AutofillService() {
         }
 
         fun visit(node: AssistStructure.ViewNode, parentHint: String) {
-            if (webDomain.isNullOrBlank() && !node.webDomain.isNullOrBlank()) {
-                webDomain = node.webDomain
+            val rawNodeDomain = node.webDomain?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+            if (isVerifiedBrowser && rawNodeDomain != null) {
+                observedWebDomains.add(rawNodeDomain)
+                if (observedWebDomains.size > 1) {
+                    webDomainConflict = true
+                }
+                val scheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    node.webScheme?.trim()?.lowercase().orEmpty()
+                } else {
+                    ""
+                }
+                val schemeAllowed = scheme == "https" ||
+                    (scheme == "http" && DomainMatcher.isLocalHttpHost(rawNodeDomain))
+                if (!schemeAllowed) {
+                    hasInsecureWebScheme = true
+                }
             }
 
             if (node.visibility == View.VISIBLE) {
@@ -1134,6 +1158,13 @@ class VaultKeyAutofillService : AutofillService() {
 
         val summary = inputs.take(5).joinToString("; ") { it.debugTag }
 
+        val webDomainUnsafe = webDomainConflict || hasInsecureWebScheme
+        val webDomain: String? = if (isVerifiedBrowser && !webDomainUnsafe && observedWebDomains.size == 1) {
+            observedWebDomains.first()
+        } else {
+            null
+        }
+
         return ParsedAutofillFields(
             usernameId = usernameNode?.id,
             passwordId = passwordNode?.id,
@@ -1153,6 +1184,7 @@ class VaultKeyAutofillService : AutofillService() {
             pageHasAuthContext = pageHasAuthContext,
             fallbackEditableId = fallbackEditable?.id,
             webDomain = webDomain,
+            webDomainUnsafe = webDomainUnsafe,
             packageName = pkgName,
             editableCount = inputs.size,
             debugSummary = summary

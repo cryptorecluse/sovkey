@@ -319,7 +319,8 @@ object PasskeyEngine {
         clientDataHash: ByteArray? = null
     ): String {
         val req = JSONObject(requestJson)
-        val rpId = req.optString("rpId", record.rpId).trim().lowercase().ifEmpty { record.rpId }
+        val rpId = req.optString("rpId", record.rpId).trim().lowercase().ifEmpty { record.rpId.trim().lowercase() }
+        require(rpId.equals(record.rpId, ignoreCase = true)) { "Passkey rpId mismatch" }
         val challengeB64 = req.optString("challenge", "")
 
         val dBytes = fromBase64Url(record.privateJwk.getString("d"))
@@ -329,7 +330,7 @@ object PasskeyEngine {
         }.getParameterSpec(ECParameterSpec::class.java)
         val privateKey = KeyFactory.getInstance("EC").generatePrivate(ECPrivateKeySpec(dBigInt, params))
 
-        val rpIdHash = sha256(rpId)
+        val rpIdHash = sha256(record.rpId.trim().lowercase())
         val flags = byteArrayOf(0x1d) // UP | UV | BE | BS
         val signCount = byteArrayOf(0, 0, 0, 0)
         val authData = concat(rpIdHash, flags, signCount)
@@ -367,6 +368,7 @@ object PasskeyEngine {
 
     fun findMatchingPasskeys(vault: VaultData, rpId: String, allowIds: Set<String> = emptySet()): List<FoundPasskey> {
         val targetRp = rpId.trim().lowercase()
+        if (targetRp.isEmpty()) return emptyList()
         val found = mutableListOf<FoundPasskey>()
         for (item in vault.items) {
             if (!item.isActive || item.isNote) continue
@@ -374,9 +376,7 @@ object PasskeyEngine {
                 val arr = JSONArray(item.passkeysJson)
                 for (i in 0 until arr.length()) {
                     val rec = PasskeyRecord.fromJson(arr.optJSONObject(i)) ?: continue
-                    val rpMatches = rec.rpId.equals(targetRp, ignoreCase = true) ||
-                        DomainMatcher.domainsMatch(rec.rpId, targetRp)
-                    if (!rpMatches) continue
+                    if (!rec.rpId.equals(targetRp, ignoreCase = true)) continue
                     if (allowIds.isNotEmpty() && !allowIds.contains(rec.id)) continue
                     found.add(FoundPasskey(item, rec))
                 }

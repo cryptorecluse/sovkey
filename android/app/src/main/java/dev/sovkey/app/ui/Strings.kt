@@ -353,6 +353,10 @@ private class JsonAppStrings(
     override val afChooseEntry: String get() = map["afChooseEntry"] ?: fallback.afChooseEntry
     override val afOtherEntries: String get() = map["afOtherEntries"] ?: fallback.afOtherEntries
     override val pkSaveDesc: String get() = map["pkSaveDesc"] ?: fallback.pkSaveDesc
+    override val smartQrGithubConfirmTitle: String get() = map["smartQrGithubConfirmTitle"] ?: fallback.smartQrGithubConfirmTitle
+    override val smartQrGithubConfirmWarn: String get() = map["smartQrGithubConfirmWarn"] ?: fallback.smartQrGithubConfirmWarn
+    override val smartQrGithubNewGist: String get() = map["smartQrGithubNewGist"] ?: fallback.smartQrGithubNewGist
+    override val smartQrGithubConfirmBtn: String get() = map["smartQrGithubConfirmBtn"] ?: fallback.smartQrGithubConfirmBtn
 }
 
 @Immutable
@@ -692,6 +696,10 @@ interface AppStrings {
     val afChooseEntry: String
     val afOtherEntries: String
     val pkSaveDesc: String
+    val smartQrGithubConfirmTitle: String
+    val smartQrGithubConfirmWarn: String
+    val smartQrGithubNewGist: String
+    val smartQrGithubConfirmBtn: String
 
     companion object {
         val SUPPORTED_LANGUAGES: List<LanguageOption> = listOf(
@@ -1069,6 +1077,10 @@ interface AppStrings {
             override val afChooseEntry: String = "Выбрать запись..."
             override val afOtherEntries: String = "Другие записи..."
             override val pkSaveDesc: String = "Сохранить Passkey в SovKey"
+            override val smartQrGithubConfirmTitle: String = "Подключить GitHub Gist синхронизацию?"
+            override val smartQrGithubConfirmWarn: String = "Внимание: текущие настройки облачной синхронизации будут заменены, а база будет синхронизирована с указанным GitHub Gist. Подтверждайте только если вы сами создали этот QR-код."
+            override val smartQrGithubNewGist: String = "Новый секретный Gist (создастся автоматически)"
+            override val smartQrGithubConfirmBtn: String = "Подтвердить и синхронизировать"
         }
 
         val EN: AppStrings = object : AppStrings {
@@ -1408,6 +1420,10 @@ interface AppStrings {
             override val afChooseEntry: String = "Choose entry..."
             override val afOtherEntries: String = "Other entries..."
             override val pkSaveDesc: String = "Save Passkey in SovKey"
+            override val smartQrGithubConfirmTitle: String = "Connect GitHub Gist Sync?"
+            override val smartQrGithubConfirmWarn: String = "Warning: your current cloud sync settings will be replaced and your vault will sync with this GitHub Gist. Only confirm if you generated this QR code yourself."
+            override val smartQrGithubNewGist: String = "New secret Gist (will be created automatically)"
+            override val smartQrGithubConfirmBtn: String = "Confirm & Sync"
         }
 
         private fun matchLocaleCode(raw: String?): String? {

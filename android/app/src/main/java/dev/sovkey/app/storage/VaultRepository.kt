@@ -13,6 +13,7 @@ import dev.sovkey.app.crypto.KdfParams
 import dev.sovkey.app.crypto.VaultCrypto
 import dev.sovkey.app.model.AppSettings
 import dev.sovkey.app.model.VaultData
+import dev.sovkey.app.ui.FaviconCache
 import org.json.JSONObject
 import java.io.File
 import javax.crypto.SecretKey
@@ -150,6 +151,7 @@ class VaultRepository(private val context: Context) {
         VaultSessionHolder.lock()
         if (vaultFile.exists()) vaultFile.delete()
         if (legacyVaultFile.exists()) legacyVaultFile.delete()
+        FaviconCache.clear(context)
         prefs.edit().remove("bio_iv").remove("bio_data").remove("bio_salt").apply()
     }
 
