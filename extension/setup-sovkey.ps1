@@ -69,11 +69,18 @@ foreach ($sz in @(16, 32, 48, 128)) {
 Write-Host "[OK] Icons ready in $IconsDir" -ForegroundColor Green
 
 $JsQrPath = Join-Path $LibDir "jsQR.js"
+$JsQrUrl = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"
+$JsQrExpectedSha256 = "BC40C8A15196236B2314DB0856F72CA0B49980CD5413B8C852A7349F5FEE0859"
 if (-not (Test-Path $JsQrPath)) {
-    Write-Host "Downloading jsQR.js..." -ForegroundColor Cyan
-    Invoke-WebRequest -UseBasicParsing -Uri "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" -OutFile $JsQrPath
+    Write-Host "Downloading official unminified jsQR.js (jsqr@1.4.0)..." -ForegroundColor Cyan
+    Invoke-WebRequest -UseBasicParsing -Uri $JsQrUrl -OutFile $JsQrPath
 }
-Write-Host "[OK] lib/jsQR.js ready" -ForegroundColor Green
+$JsQrActualSha256 = (Get-FileHash -Algorithm SHA256 -Path $JsQrPath).Hash
+if ($JsQrActualSha256 -ne $JsQrExpectedSha256) {
+    Write-Host "[ERROR] lib/jsQR.js SHA-256 mismatch! Expected $JsQrExpectedSha256, got $JsQrActualSha256" -ForegroundColor Red
+    exit 1
+}
+Write-Host "[OK] lib/jsQR.js ready (SHA-256 verified)" -ForegroundColor Green
 
 $FilesToPack = @(
     "manifest.json",

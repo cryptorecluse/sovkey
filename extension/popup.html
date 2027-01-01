@@ -45,7 +45,7 @@
               <span data-i18n="syncGistTokenLabel">GitHub Token (gist scope only)</span>
               <button type="button" class="link-btn" data-toggle-pass="setup-gist-token" data-i18n="showBtn">Show</button>
             </div>
-            <input type="password" id="setup-gist-token" required autocomplete="off" data-i18n-placeholder="setupGistTokenPh" placeholder="GitHub token (ghp_...) or VKGH:... pairing code" />
+            <input type="password" id="setup-gist-token" required autocomplete="off" data-i18n-placeholder="setupGistTokenPh" placeholder="GitHub token (ghp_...) or SKGH:... pairing code" />
           </label>
           <label class="field">
             <span data-i18n="syncGistIdLabel">Gist ID (optional — auto-created)</span>
@@ -847,8 +847,8 @@
             <button type="button" id="btn-open-p2p-send" class="btn btn-primary btn-sm" data-i18n="p2pSendBtn">Send via QR / Code</button>
             <button type="button" id="btn-open-p2p-recv" class="btn btn-secondary btn-sm" data-i18n="p2pReceiveBtn">Receive &amp; Merge</button>
           </div>
-          <button type="button" id="btn-merge-file" class="btn btn-secondary btn-sm btn-full" data-i18n="mergeFileBtn">Smart Merge File (.json/.vkdb)</button>
-          <input type="file" id="input-merge-file" accept=".json,.vkdb" class="hidden" />
+          <button type="button" id="btn-merge-file" class="btn btn-secondary btn-sm btn-full" data-i18n="mergeFileBtn">Smart Merge File (.skdb/.vkdb/.json)</button>
+          <input type="file" id="input-merge-file" accept=".skdb,.vkdb,.json" class="hidden" />
         </div>
 
         <!-- TAB: DATA -->
@@ -986,7 +986,7 @@
           <button type="button" id="btn-p2p-stop-cam" class="btn btn-danger btn-sm btn-full" data-i18n="p2pStopCameraBtn">Stop Camera</button>
         </div>
         <div id="p2p-recv-progress" class="health-summary hidden"></div>
-        <textarea id="input-p2p-code" rows="4" data-i18n-placeholder="p2pPastePh" placeholder="Or paste VK1:... transfer code(s) here"></textarea>
+        <textarea id="input-p2p-code" rows="4" data-i18n-placeholder="p2pPastePh" placeholder="Or paste SK1:/VK1:... transfer code(s) here"></textarea>
         <label class="field">
           <div class="field-head">
             <span data-i18n="masterPassShort">Master password</span>

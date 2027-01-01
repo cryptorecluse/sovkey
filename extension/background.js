@@ -82,14 +82,71 @@ if (typeof importScripts === "function") {
   const SHARED_ROOT_DOMAINS = new Set([
     "github.io", "gitlab.io", "pages.dev", "netlify.app", "vercel.app",
     "herokuapp.com", "appspot.com", "firebaseapp.com", "web.app",
-    "blogspot.com", "wordpress.com", "amazonaws.com", "azurewebsites.net", "workers.dev"
+    "blogspot.com", "wordpress.com", "amazonaws.com", "azurewebsites.net", "workers.dev",
+    "cloudfront.net", "fly.dev", "onrender.com", "railway.app", "supabase.co",
+    "r2.dev", "surge.sh", "replit.app", "repl.co", "glitch.me",
+    "pythonanywhere.com", "myshopify.com", "wixsite.com", "webflow.io", "notion.site",
+    "bitbucket.io", "sourceforge.io", "codeberg.page", "deno.dev", "hf.space",
+    "ngrok.io", "ngrok-free.app", "trycloudflare.com", "ddns.net", "duckdns.org"
   ]);
 
   const MULTI_PART_TLDS = new Set([
-    "co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "net.au", "org.au",
-    "com.br", "com.tr", "com.ua", "com.ru", "net.ru", "org.ru", "spb.ru", "msk.ru",
-    "co.jp", "co.kr", "com.cn", "com.hk", "com.sg", "com.tw", "co.nz", "co.in",
-    "com.mx", "com.ar", "com.pl"
+    // UK / AU / NZ
+    "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk", "ltd.uk", "plc.uk", "net.uk", "nhs.uk", "sch.uk",
+    "com.au", "net.au", "org.au", "gov.au", "edu.au", "asn.au", "id.au",
+    "co.nz", "net.nz", "org.nz", "govt.nz", "ac.nz", "geek.nz", "gen.nz", "school.nz",
+    // East / South / SE Asia
+    "co.jp", "or.jp", "ne.jp", "go.jp", "ac.jp", "ed.jp", "gr.jp", "lg.jp", "ad.jp",
+    "co.kr", "or.kr", "ne.kr", "go.kr", "ac.kr", "re.kr", "pe.kr", "kg.kr",
+    "com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn", "ac.cn",
+    "com.hk", "org.hk", "net.hk", "gov.hk", "edu.hk",
+    "com.tw", "org.tw", "net.tw", "gov.tw", "edu.tw", "idv.tw",
+    "com.sg", "org.sg", "net.sg", "gov.sg", "edu.sg", "com.mo",
+    "co.in", "net.in", "org.in", "gov.in", "ac.in", "edu.in", "res.in", "nic.in", "gen.in", "firm.in", "ind.in",
+    "co.id", "or.id", "ac.id", "go.id", "web.id", "my.id", "biz.id", "sch.id",
+    "co.th", "or.th", "ac.th", "go.th", "in.th", "mi.th",
+    "com.my", "net.my", "org.my", "gov.my", "edu.my",
+    "com.ph", "net.ph", "org.ph", "gov.ph", "edu.ph",
+    "com.vn", "net.vn", "org.vn", "gov.vn", "edu.vn", "biz.vn", "info.vn",
+    "com.pk", "org.pk", "net.pk", "gov.pk", "edu.pk",
+    "com.bd", "org.bd", "gov.bd", "edu.bd", "com.lk", "gov.lk", "com.np",
+    // Africa / Middle East
+    "co.za", "org.za", "net.za", "gov.za", "ac.za", "edu.za", "web.za",
+    "co.il", "org.il", "net.il", "gov.il", "ac.il", "muni.il",
+    "com.sa", "org.sa", "net.sa", "gov.sa", "edu.sa",
+    "co.ae", "net.ae", "org.ae", "gov.ae", "ac.ae",
+    "com.eg", "org.eg", "gov.eg", "edu.eg",
+    "com.ng", "org.ng", "gov.ng", "edu.ng",
+    "co.ke", "or.ke", "go.ke", "ac.ke", "co.tz", "co.ug", "co.ma", "com.gh",
+    "co.ir", "ac.ir", "gov.ir", "com.bh", "com.kw", "com.om", "com.qa", "com.jo", "com.lb",
+    // Americas
+    "com.br", "net.br", "org.br", "gov.br", "edu.br", "adv.br", "eng.br", "ind.br", "inf.br",
+    "com.mx", "org.mx", "net.mx", "gob.mx", "edu.mx",
+    "com.ar", "org.ar", "net.ar", "gob.ar", "gov.ar", "edu.ar",
+    "com.co", "org.co", "net.co", "gov.co", "edu.co",
+    "com.pe", "org.pe", "gob.pe", "edu.pe",
+    "com.ve", "com.uy", "com.ec", "com.py", "com.bo", "com.do", "com.gt",
+    "com.pa", "com.sv", "com.hn", "com.ni", "co.cr", "com.pr", "com.jm", "co.tt",
+    // Europe / CIS
+    "com.ru", "net.ru", "org.ru", "spb.ru", "msk.ru", "pp.ru",
+    "com.ua", "net.ua", "org.ua", "gov.ua", "edu.ua", "in.ua", "kiev.ua", "kyiv.ua",
+    "com.pl", "net.pl", "org.pl", "gov.pl", "edu.pl", "info.pl", "biz.pl", "waw.pl",
+    "com.tr", "org.tr", "net.tr", "gov.tr", "edu.tr", "gen.tr", "biz.tr", "web.tr",
+    "com.es", "nom.es", "org.es", "gob.es", "edu.es",
+    "co.at", "or.at", "gv.at", "ac.at",
+    "com.pt", "org.pt", "edu.pt", "gov.pt",
+    "com.gr", "org.gr", "net.gr", "gov.gr", "edu.gr",
+    "com.ro", "org.ro", "tm.ro", "nt.ro",
+    "com.hr", "co.rs", "org.rs", "gov.rs", "edu.rs",
+    "com.cy", "com.mt", "com.lv", "com.ee", "com.by",
+    "com.kz", "org.kz", "gov.kz", "edu.kz", "co.uz", "com.ge", "com.az", "com.am",
+    "com.al", "com.ba", "com.mk", "eu.org",
+    // 3-label public & multi-tenant cloud suffixes
+    "blogspot.co.uk", "blogspot.com.au", "blogspot.co.jp", "blogspot.com.br",
+    "blogspot.co.nz", "blogspot.co.za", "blogspot.co.id", "blogspot.co.il",
+    "blogspot.com.tr", "blogspot.com.ar", "blogspot.com.co", "blogspot.com.mx",
+    "blogspot.com.es", "blogspot.co.in",
+    "s3.amazonaws.com", "compute.amazonaws.com", "elb.amazonaws.com", "execute-api.amazonaws.com"
   ]);
 
   function isActiveItem(item) {
@@ -146,9 +203,15 @@ if (typeof importScripts === "function") {
     const parts = host.split(".");
     if (parts.length <= 2) return host;
     const last2 = parts.slice(-2).join(".");
-    if (SHARED_ROOT_DOMAINS.has(last2)) return host;
-    if (MULTI_PART_TLDS.has(last2) && parts.length >= 3) {
-      return parts.slice(-3).join(".");
+    const last3 = parts.length >= 3 ? parts.slice(-3).join(".") : "";
+    if (SHARED_ROOT_DOMAINS.has(last2) || (last3 && SHARED_ROOT_DOMAINS.has(last3))) {
+      return host;
+    }
+    if (last3 && MULTI_PART_TLDS.has(last3)) {
+      return parts.length >= 4 ? parts.slice(-4).join(".") : host;
+    }
+    if (MULTI_PART_TLDS.has(last2)) {
+      return parts.length >= 3 ? parts.slice(-3).join(".") : host;
     }
     return last2;
   }
@@ -161,7 +224,17 @@ if (typeof importScripts === "function") {
     if (/^\d+(\.\d+){3}$/.test(cleanHost) || cleanHost.includes(":")) return false;
     if (!cleanRp.includes(".")) return false;
     if (SHARED_ROOT_DOMAINS.has(cleanRp) || MULTI_PART_TLDS.has(cleanRp)) return false;
+    const rpParts = cleanRp.split(".");
+    const rpLast2 = rpParts.slice(-2).join(".");
+    const rpLast3 = rpParts.length >= 3 ? rpParts.slice(-3).join(".") : "";
+    if (SHARED_ROOT_DOMAINS.has(rpLast2) && rpParts.length <= 2) return false;
+    if (rpLast3 && (SHARED_ROOT_DOMAINS.has(rpLast3) || MULTI_PART_TLDS.has(rpLast3)) && rpParts.length <= 3) return false;
     return cleanHost.endsWith(`.${cleanRp}`);
+  }
+
+  function isLocalHttpHost(rawHost) {
+    const h = String(rawHost || "").toLowerCase();
+    return h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]" || h.endsWith(".localhost");
   }
 
   function domainsMatch(hostA, hostB, useEquiv = true) {
@@ -193,8 +266,11 @@ if (typeof importScripts === "function") {
     const pageRawHost = pageUrlObj.hostname.toLowerCase();
     const pageHost = pageRawHost.replace(/^www\./i, "");
     const pageOrigin = pageUrlObj.origin.toLowerCase();
+    const isInsecureHttp = pageUrlObj.protocol === "http:" && !isLocalHttpHost(pageRawHost);
 
     return splitUrls(item.url).some((raw) => {
+      // Запрещаем автозаполнение https:// или бессхемных записей на небезопасных http:// страницах
+      if (isInsecureHttp && !/^http:\/\//i.test(raw)) return false;
       const u = parseUrlSafe(raw);
       if (!u) return false;
       const itemRawHost = u.hostname.toLowerCase();
@@ -708,23 +784,31 @@ if (typeof importScripts === "function") {
   }
 
   // Общее действие заполнения для Ctrl+Shift+L и ПКМ-меню
-  async function triggerAutofillOnTab(tab, frameId = undefined) {
-    if (!tab?.id || !tab.url) return;
-    const urlObj = parseUrlSafe(tab.url);
-    if (!urlObj) return;
+  async function triggerAutofillOnTab(tab, frameId = undefined, frameUrl = undefined) {
+    if (!tab?.id) return;
+    const targetUrl =
+      typeof frameId === "number" && frameId !== 0
+        ? frameUrl || ""
+        : frameUrl || tab.url || "";
+    const urlObj = parseUrlSafe(targetUrl);
+    if (!urlObj || (urlObj.protocol !== "http:" && urlObj.protocol !== "https:")) return;
     const pageHost = urlObj.hostname.replace(/^www\./i, "").toLowerCase();
 
     const settings = await getSettings();
     const ui = await buildUiPayload(settings);
     const ctx = await getUnlockedContext();
-    const sendOpts = typeof frameId === "number" ? { frameId } : undefined;
+    const sendOpts = typeof frameId === "number" ? { frameId } : { frameId: 0 };
 
     if (!ctx) {
-      await ext.tabs.sendMessage(tab.id, {
-        type: "SHOW_PAGE_TOAST",
-        text: ui.pageToastLocked,
-        ui
-      });
+      await ext.tabs.sendMessage(
+        tab.id,
+        {
+          type: "SHOW_PAGE_TOAST",
+          text: ui.pageToastLocked,
+          ui
+        },
+        { frameId: 0 }
+      );
       return;
     }
 
@@ -734,11 +818,15 @@ if (typeof importScripts === "function") {
     );
 
     if (matches.length === 0) {
-      await ext.tabs.sendMessage(tab.id, {
-        type: "SHOW_PAGE_TOAST",
-        text: ui.pageToastNoMatch,
-        ui
-      });
+      await ext.tabs.sendMessage(
+        tab.id,
+        {
+          type: "SHOW_PAGE_TOAST",
+          text: ui.pageToastNoMatch,
+          ui
+        },
+        { frameId: 0 }
+      );
       return;
     }
 
@@ -763,7 +851,8 @@ if (typeof importScripts === "function") {
               ssoProvider: single.ssoProvider
             },
             ui
-          }
+          },
+          { frameId: 0 }
         );
         return;
       }
@@ -1157,6 +1246,9 @@ if (typeof importScripts === "function") {
     // --- Passkey: создание ---
     if (msg?.type === "PASSKEY_PREPARE_CREATE") {
       if (!settings.enablePasskeys) return { fallback: true };
+      if (!(parsedUrl.protocol === "https:" || (parsedUrl.protocol === "http:" && rawHostname === "localhost"))) {
+        return { error: { name: "SecurityError", message: "WebAuthn requires HTTPS or localhost" } };
+      }
 
       const rpId = String(msg.payload?.rpId || rawHostname).toLowerCase().trim();
       if (!isValidRpIdForHost(rpId, rawHostname)) {
@@ -1202,6 +1294,9 @@ if (typeof importScripts === "function") {
 
     if (msg?.type === "PASSKEY_COMPLETE_CREATE") {
       if (!settings.enablePasskeys) return { ok: false };
+      if (!(parsedUrl.protocol === "https:" || (parsedUrl.protocol === "http:" && rawHostname === "localhost"))) {
+        return { ok: false, error: { name: "SecurityError", message: "WebAuthn requires HTTPS or localhost" } };
+      }
 
       const rpId = String(msg.payload?.rpId || rawHostname).toLowerCase().trim();
       if (!isValidRpIdForHost(rpId, rawHostname)) {
@@ -1270,6 +1365,9 @@ if (typeof importScripts === "function") {
     // --- Passkey: вход / подпись ---
     if (msg?.type === "PASSKEY_PREPARE_GET") {
       if (!settings.enablePasskeys) return { fallback: true };
+      if (!(parsedUrl.protocol === "https:" || (parsedUrl.protocol === "http:" && rawHostname === "localhost"))) {
+        return { error: { name: "SecurityError", message: "WebAuthn requires HTTPS or localhost" } };
+      }
 
       const rpId = String(msg.payload?.rpId || rawHostname).toLowerCase().trim();
       if (!isValidRpIdForHost(rpId, rawHostname)) {
@@ -1304,6 +1402,9 @@ if (typeof importScripts === "function") {
 
     if (msg?.type === "PASSKEY_COMPLETE_GET") {
       if (!settings.enablePasskeys) return { ok: false };
+      if (!(parsedUrl.protocol === "https:" || (parsedUrl.protocol === "http:" && rawHostname === "localhost"))) {
+        return { ok: false, error: { name: "SecurityError", message: "WebAuthn requires HTTPS or localhost" } };
+      }
 
       const rpId = String(msg.payload?.rpId || rawHostname).toLowerCase().trim();
       if (!isValidRpIdForHost(rpId, rawHostname)) {
@@ -1354,10 +1455,20 @@ if (typeof importScripts === "function") {
     });
   }
 
+  async function ensurePeriodicAlarms() {
+    if (!ext.alarms) return;
+    try {
+      if (!(await ext.alarms.get(ALARM_AUTOLOCK))) {
+        ext.alarms.create(ALARM_AUTOLOCK, { periodInMinutes: 1 });
+      }
+      if (!(await ext.alarms.get(ALARM_WEBDAV_PERIODIC))) {
+        ext.alarms.create(ALARM_WEBDAV_PERIODIC, { periodInMinutes: 2 });
+      }
+    } catch (_) {}
+  }
+
   // --- Надёжные будильники (MV3 Alarms): очистка буфера, автоблокировка, автосинк ---
   if (ext.alarms?.onAlarm) {
-    ext.alarms.create(ALARM_AUTOLOCK, { periodInMinutes: 1 });
-    ext.alarms.create(ALARM_WEBDAV_PERIODIC, { periodInMinutes: 2 });
     ext.alarms.onAlarm.addListener(async (alarm) => {
       if (alarm.name === ALARM_CLIPBOARD) {
         try {
@@ -1407,7 +1518,7 @@ if (typeof importScripts === "function") {
       if (!tab?.id) return;
       try {
         if (info.menuItemId === CTX_FILL_ID) {
-          await triggerAutofillOnTab(tab, info.frameId);
+          await triggerAutofillOnTab(tab, info.frameId, info.frameUrl);
           return;
         }
         if (info.menuItemId === CTX_GEN_PASS_ID) {
@@ -1441,6 +1552,7 @@ if (typeof importScripts === "function") {
 
   if (ext.runtime?.onInstalled) {
     ext.runtime.onInstalled.addListener(() => {
+      ensurePeriodicAlarms();
       rebuildContextMenus();
       refreshActiveTabBadge();
     });
@@ -1448,6 +1560,7 @@ if (typeof importScripts === "function") {
 
   if (ext.runtime?.onStartup) {
     ext.runtime.onStartup.addListener(() => {
+      ensurePeriodicAlarms();
       rebuildContextMenus();
       refreshActiveTabBadge();
     });
@@ -1482,7 +1595,11 @@ if (typeof importScripts === "function") {
         refreshActiveTabBadge();
       }
       if (changes[STORAGE_SETTINGS]) {
-        rebuildContextMenus();
+        const oldLang = changes[STORAGE_SETTINGS].oldValue?.language;
+        const newLang = changes[STORAGE_SETTINGS].newValue?.language;
+        if (oldLang !== newLang) {
+          rebuildContextMenus();
+        }
       }
     });
   }
@@ -1498,6 +1615,5 @@ if (typeof importScripts === "function") {
     });
   }
 
-  rebuildContextMenus();
   refreshActiveTabBadge();
 })();

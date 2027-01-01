@@ -823,13 +823,13 @@ globalThis.VaultSync = (() => {
   }
 
   function parseTransferChunk(text) {
-    const m = String(text || "").trim().match(/^(VK[12][GR]):([0-9a-f]{4}):(\d+)\/(\d+):([A-Za-z0-9_-]+)$/);
+    const m = String(text || "").trim().match(/^([SV]K[12][GR]):([0-9a-f]{4}):(\d+)\/(\d+):([A-Za-z0-9_-]+)$/);
     if (!m) return null;
     const index = parseInt(m[3], 10);
     const total = parseInt(m[4], 10);
     if (!index || !total || index < 1 || index > total) return null;
     return {
-      version: m[1].startsWith("VK2") ? 2 : 1,
+      version: m[1].charAt(2) === "2" ? 2 : 1,
       gz: m[1].endsWith("G"),
       sid: m[2],
       index,

@@ -49,14 +49,71 @@
   const SHARED_ROOT_DOMAINS = new Set([
     "github.io", "gitlab.io", "pages.dev", "netlify.app", "vercel.app",
     "herokuapp.com", "appspot.com", "firebaseapp.com", "web.app",
-    "blogspot.com", "wordpress.com", "amazonaws.com", "azurewebsites.net", "workers.dev"
+    "blogspot.com", "wordpress.com", "amazonaws.com", "azurewebsites.net", "workers.dev",
+    "cloudfront.net", "fly.dev", "onrender.com", "railway.app", "supabase.co",
+    "r2.dev", "surge.sh", "replit.app", "repl.co", "glitch.me",
+    "pythonanywhere.com", "myshopify.com", "wixsite.com", "webflow.io", "notion.site",
+    "bitbucket.io", "sourceforge.io", "codeberg.page", "deno.dev", "hf.space",
+    "ngrok.io", "ngrok-free.app", "trycloudflare.com", "ddns.net", "duckdns.org"
   ]);
 
   const MULTI_PART_TLDS = new Set([
-    "co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "net.au", "org.au",
-    "com.br", "com.tr", "com.ua", "com.ru", "net.ru", "org.ru", "spb.ru", "msk.ru",
-    "co.jp", "co.kr", "com.cn", "com.hk", "com.sg", "com.tw", "co.nz", "co.in",
-    "com.mx", "com.ar", "com.pl"
+    // UK / AU / NZ
+    "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk", "ltd.uk", "plc.uk", "net.uk", "nhs.uk", "sch.uk",
+    "com.au", "net.au", "org.au", "gov.au", "edu.au", "asn.au", "id.au",
+    "co.nz", "net.nz", "org.nz", "govt.nz", "ac.nz", "geek.nz", "gen.nz", "school.nz",
+    // East / South / SE Asia
+    "co.jp", "or.jp", "ne.jp", "go.jp", "ac.jp", "ed.jp", "gr.jp", "lg.jp", "ad.jp",
+    "co.kr", "or.kr", "ne.kr", "go.kr", "ac.kr", "re.kr", "pe.kr", "kg.kr",
+    "com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn", "ac.cn",
+    "com.hk", "org.hk", "net.hk", "gov.hk", "edu.hk",
+    "com.tw", "org.tw", "net.tw", "gov.tw", "edu.tw", "idv.tw",
+    "com.sg", "org.sg", "net.sg", "gov.sg", "edu.sg", "com.mo",
+    "co.in", "net.in", "org.in", "gov.in", "ac.in", "edu.in", "res.in", "nic.in", "gen.in", "firm.in", "ind.in",
+    "co.id", "or.id", "ac.id", "go.id", "web.id", "my.id", "biz.id", "sch.id",
+    "co.th", "or.th", "ac.th", "go.th", "in.th", "mi.th",
+    "com.my", "net.my", "org.my", "gov.my", "edu.my",
+    "com.ph", "net.ph", "org.ph", "gov.ph", "edu.ph",
+    "com.vn", "net.vn", "org.vn", "gov.vn", "edu.vn", "biz.vn", "info.vn",
+    "com.pk", "org.pk", "net.pk", "gov.pk", "edu.pk",
+    "com.bd", "org.bd", "gov.bd", "edu.bd", "com.lk", "gov.lk", "com.np",
+    // Africa / Middle East
+    "co.za", "org.za", "net.za", "gov.za", "ac.za", "edu.za", "web.za",
+    "co.il", "org.il", "net.il", "gov.il", "ac.il", "muni.il",
+    "com.sa", "org.sa", "net.sa", "gov.sa", "edu.sa",
+    "co.ae", "net.ae", "org.ae", "gov.ae", "ac.ae",
+    "com.eg", "org.eg", "gov.eg", "edu.eg",
+    "com.ng", "org.ng", "gov.ng", "edu.ng",
+    "co.ke", "or.ke", "go.ke", "ac.ke", "co.tz", "co.ug", "co.ma", "com.gh",
+    "co.ir", "ac.ir", "gov.ir", "com.bh", "com.kw", "com.om", "com.qa", "com.jo", "com.lb",
+    // Americas
+    "com.br", "net.br", "org.br", "gov.br", "edu.br", "adv.br", "eng.br", "ind.br", "inf.br",
+    "com.mx", "org.mx", "net.mx", "gob.mx", "edu.mx",
+    "com.ar", "org.ar", "net.ar", "gob.ar", "gov.ar", "edu.ar",
+    "com.co", "org.co", "net.co", "gov.co", "edu.co",
+    "com.pe", "org.pe", "gob.pe", "edu.pe",
+    "com.ve", "com.uy", "com.ec", "com.py", "com.bo", "com.do", "com.gt",
+    "com.pa", "com.sv", "com.hn", "com.ni", "co.cr", "com.pr", "com.jm", "co.tt",
+    // Europe / CIS
+    "com.ru", "net.ru", "org.ru", "spb.ru", "msk.ru", "pp.ru",
+    "com.ua", "net.ua", "org.ua", "gov.ua", "edu.ua", "in.ua", "kiev.ua", "kyiv.ua",
+    "com.pl", "net.pl", "org.pl", "gov.pl", "edu.pl", "info.pl", "biz.pl", "waw.pl",
+    "com.tr", "org.tr", "net.tr", "gov.tr", "edu.tr", "gen.tr", "biz.tr", "web.tr",
+    "com.es", "nom.es", "org.es", "gob.es", "edu.es",
+    "co.at", "or.at", "gv.at", "ac.at",
+    "com.pt", "org.pt", "edu.pt", "gov.pt",
+    "com.gr", "org.gr", "net.gr", "gov.gr", "edu.gr",
+    "com.ro", "org.ro", "tm.ro", "nt.ro",
+    "com.hr", "co.rs", "org.rs", "gov.rs", "edu.rs",
+    "com.cy", "com.mt", "com.lv", "com.ee", "com.by",
+    "com.kz", "org.kz", "gov.kz", "edu.kz", "co.uz", "com.ge", "com.az", "com.am",
+    "com.al", "com.ba", "com.mk", "eu.org",
+    // 3-label public & multi-tenant cloud suffixes
+    "blogspot.co.uk", "blogspot.com.au", "blogspot.co.jp", "blogspot.com.br",
+    "blogspot.co.nz", "blogspot.co.za", "blogspot.co.id", "blogspot.co.il",
+    "blogspot.com.tr", "blogspot.com.ar", "blogspot.com.co", "blogspot.com.mx",
+    "blogspot.com.es", "blogspot.co.in",
+    "s3.amazonaws.com", "compute.amazonaws.com", "elb.amazonaws.com", "execute-api.amazonaws.com"
   ]);
 
   const urlParams = new URLSearchParams(location.search);
@@ -490,11 +547,22 @@
     const parts = host.split(".");
     if (parts.length <= 2) return host;
     const last2 = parts.slice(-2).join(".");
-    if (SHARED_ROOT_DOMAINS.has(last2)) return host;
-    if (MULTI_PART_TLDS.has(last2) && parts.length >= 3) {
-      return parts.slice(-3).join(".");
+    const last3 = parts.length >= 3 ? parts.slice(-3).join(".") : "";
+    if (SHARED_ROOT_DOMAINS.has(last2) || (last3 && SHARED_ROOT_DOMAINS.has(last3))) {
+      return host;
+    }
+    if (last3 && MULTI_PART_TLDS.has(last3)) {
+      return parts.length >= 4 ? parts.slice(-4).join(".") : host;
+    }
+    if (MULTI_PART_TLDS.has(last2)) {
+      return parts.length >= 3 ? parts.slice(-3).join(".") : host;
     }
     return last2;
+  }
+
+  function isLocalHttpHost(rawHost) {
+    const h = String(rawHost || "").toLowerCase();
+    return h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]" || h.endsWith(".localhost");
   }
 
   function domainsMatch(hostA, hostB) {
@@ -527,8 +595,10 @@
     const pageRawHost = tabUrlObj.hostname.toLowerCase();
     const pageHost = pageRawHost.replace(/^www\./i, "");
     const pageOrigin = tabUrlObj.origin.toLowerCase();
+    const isInsecureHttp = tabUrlObj.protocol === "http:" && !isLocalHttpHost(pageRawHost);
 
     return splitUrls(item.url).some((raw) => {
+      if (isInsecureHttp && !/^http:\/\//i.test(raw)) return false;
       const u = parseUrlSafe(raw);
       if (!u) return false;
       const itemRawHost = u.hostname.toLowerCase();
@@ -1231,21 +1301,52 @@
   async function mergeImportedItems(items, formatName) {
     let added = 0;
     let skipped = 0;
-    const current = activeItems();
+    const current = [...activeItems()];
+
+    const itemType = (it) =>
+      it?.type === "card" || it?.type === "identity" || it?.type === "note" ? it.type : "login";
+    const normCardNum = (n) => String(n || "").replace(/\D/g, "");
+    const normExpMonth = (v) => String(v || "").trim().replace(/^0+(?=\d)/, "");
+    const normExpYear = (v) => String(v || "").trim().slice(-2);
 
     for (const incoming of items) {
-      const exists = current.some(
-        (ex) =>
+      const inType = itemType(incoming);
+      const exists = current.some((ex) => {
+        if (itemType(ex) !== inType) return false;
+        if (inType === "card") {
+          return (
+            normCardNum(ex.card?.number) === normCardNum(incoming.card?.number) &&
+            normExpMonth(ex.card?.expMonth) === normExpMonth(incoming.card?.expMonth) &&
+            normExpYear(ex.card?.expYear) === normExpYear(incoming.card?.expYear)
+          );
+        }
+        if (inType === "identity") {
+          return (
+            (ex.name || "").trim() === (incoming.name || "").trim() &&
+            (ex.identity?.fullName || "").trim() === (incoming.identity?.fullName || "").trim() &&
+            (ex.identity?.email || "").trim().toLowerCase() === (incoming.identity?.email || "").trim().toLowerCase() &&
+            (ex.identity?.idNumber || "").trim() === (incoming.identity?.idNumber || "").trim()
+          );
+        }
+        if (inType === "note") {
+          return (
+            (ex.name || "").trim() === (incoming.name || "").trim() &&
+            (ex.notes || "") === (incoming.notes || "")
+          );
+        }
+        return (
           extractHost(ex.url) === extractHost(incoming.url) &&
           (ex.username || "") === (incoming.username || "") &&
           (ex.password || "") === (incoming.password || "") &&
           (ex.totp?.secret || "") === (incoming.totp?.secret || "")
-      );
+        );
+      });
       if (exists) {
         skipped++;
         continue;
       }
       state.vault.items.push(incoming);
+      current.push(incoming);
       added++;
     }
 
@@ -1339,11 +1440,15 @@
       return;
     }
     try {
-      const res = await ext.tabs.sendMessage(state.currentTab.id, {
-        type: "FILL_IDENTITY",
-        identity: item.identity,
-        ui: { pageToastFilled: t("pageToastFilled") }
-      });
+      const res = await ext.tabs.sendMessage(
+        state.currentTab.id,
+        {
+          type: "FILL_IDENTITY",
+          identity: item.identity,
+          ui: { pageToastFilled: t("pageToastFilled") }
+        },
+        { frameId: 0 }
+      );
       if (res?.filled > 0) {
         await markItemUsed(item);
         showToast(t("toastIdentityFilled"));
@@ -1386,13 +1491,17 @@
           ? prevHist.value
           : "";
 
-      const res = await ext.tabs.sendMessage(state.currentTab.id, {
-        type: "MANUAL_FILL",
-        username: item.username || "",
-        password: item.password || "",
-        previousPassword: recentPrevPw,
-        totpCode
-      });
+      const res = await ext.tabs.sendMessage(
+        state.currentTab.id,
+        {
+          type: "MANUAL_FILL",
+          username: item.username || "",
+          password: item.password || "",
+          previousPassword: recentPrevPw,
+          totpCode
+        },
+        { frameId: 0 }
+      );
       if (res?.filled > 0) {
         await markItemUsed(item);
         showToast(t("toastFilled"));
@@ -3911,7 +4020,7 @@
     if (!file) return;
     try {
       const bundle = JSON.parse(await file.text());
-      if (!bundle || bundle.format !== "vaultkey-encrypted") {
+      if (!window.VaultCrypto.isValidBundle(bundle)) {
         showToast(t("toastNotBackup"));
         return;
       }

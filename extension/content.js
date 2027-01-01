@@ -605,16 +605,21 @@
     const opacity = parseFloat(style.opacity);
     const rect = el.getBoundingClientRect();
 
-    if (opacity === 0) {
-      return allowTransparentOverlay && rect.width >= 40 && rect.height >= 20;
+    if (!Number.isNaN(opacity) && opacity < 0.2) {
+      if (!(allowTransparentOverlay && opacity === 0 && rect.width >= 40 && rect.height >= 20)) {
+        return false;
+      }
     }
     if (rect.width < 14 || rect.height < 14) return false;
     if (rect.right <= 0 || rect.left >= window.innerWidth) return false;
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return false;
 
     let parent = el.parentElement;
     for (let i = 0; i < 8 && parent && parent !== document.body; i++) {
       const ps = window.getComputedStyle(parent);
       if (ps.display === "none" || ps.visibility === "hidden") return false;
+      const pop = parseFloat(ps.opacity);
+      if (!Number.isNaN(pop) && pop < 0.2) return false;
       if (
         ps.display !== "contents" &&
         (ps.overflow === "hidden" || ps.overflowX === "hidden" || ps.overflowY === "hidden")
@@ -1356,7 +1361,7 @@
     let count = 0;
     for (const el of fields) {
       if (!el) continue;
-      if (force || canAutoFillInput(el)) {
+      if (force || (canAutoFillInput(el) && isInputSafeFromClickjacking(el))) {
         autoFilledOnce.add(el);
         setNativeValue(el, value, true);
         count++;
@@ -1388,7 +1393,7 @@
       if (!curVal) {
         // Текущий пароль пуст
         const oldVal = previousPassword || password;
-        if (force || canAutoFillInput(curEl)) {
+        if (force || (canAutoFillInput(curEl) && isInputSafeFromClickjacking(curEl))) {
           autoFilledOnce.add(curEl);
           setNativeValue(curEl, oldVal, true);
           filled++;
@@ -1474,6 +1479,14 @@
     return pool.length === 1 ? pool[0] : null;
   }
 
+  function isOtpTargetSafe(otpTarget) {
+    if (!otpTarget) return false;
+    if (otpTarget.splitGroup) {
+      return otpTarget.splitGroup.length > 0 && otpTarget.splitGroup.every((b) => isInputSafeFromClickjacking(b));
+    }
+    return isInputSafeFromClickjacking(otpTarget.singleInput);
+  }
+
   async function runAutoFill() {
     if (pageState.locked || pageState.matches.length === 0) return;
     if (isCrossOriginSubframe()) return;
@@ -1501,14 +1514,17 @@
       const wantUser =
         Boolean(forms.usernameInput && loginItem.username) &&
         !(loginItem.username.includes("@") && isPhoneOnlyField(forms.usernameInput)) &&
-        canAutoFillInput(forms.usernameInput);
+        canAutoFillInput(forms.usernameInput) &&
+        isInputSafeFromClickjacking(forms.usernameInput);
 
       const wantPass = forms.isChangePasswordForm
         ? Boolean(loginItem.hasPassword) &&
-          (canAutoFillInput(forms.currentPasswordInput) ||
-            (Boolean(forms.currentPasswordInput?.value) && forms.newPasswordInputs.some(canAutoFillInput)))
+          ((canAutoFillInput(forms.currentPasswordInput) && isInputSafeFromClickjacking(forms.currentPasswordInput)) ||
+            (Boolean(forms.currentPasswordInput?.value) &&
+              forms.newPasswordInputs.some((el) => canAutoFillInput(el) && isInputSafeFromClickjacking(el))))
         : Boolean(forms.primaryPassword && loginItem.hasPassword) &&
-          canAutoFillInput(forms.primaryPassword);
+          canAutoFillInput(forms.primaryPassword) &&
+          isInputSafeFromClickjacking(forms.primaryPassword);
 
       if (wantUser || wantPass) {
         try {
@@ -1536,9 +1552,11 @@
     const totpItem = pickTotpCandidate(pageState.matches);
     const target = forms.autoTotpTarget;
     if (pageState.settings.autoFillTotp && target && totpItem && totpAutoFilledOnUrl !== location.href) {
-      const otpReady = target.splitGroup
-        ? !target.splitGroup.some((b) => userEditedInputs.has(b) || autoFilledOnce.has(b) || b.value.trim() !== "")
-        : canAutoFillInput(target.singleInput);
+      const otpReady =
+        isOtpTargetSafe(target) &&
+        (target.splitGroup
+          ? !target.splitGroup.some((b) => userEditedInputs.has(b) || autoFilledOnce.has(b) || b.value.trim() !== "")
+          : canAutoFillInput(target.singleInput));
 
       if (otpReady && !totpDelayTimer) {
         const scheduledUrl = location.href;
@@ -1547,7 +1565,7 @@
           if (location.href !== scheduledUrl || totpAutoFilledOnUrl === scheduledUrl) return;
           const freshForms = detectForms();
           const freshTarget = freshForms.autoTotpTarget;
-          if (!freshTarget) return;
+          if (!freshTarget || !isOtpTargetSafe(freshTarget)) return;
 
           const stillReady = freshTarget.splitGroup
             ? !freshTarget.splitGroup.some((b) => userEditedInputs.has(b) || autoFilledOnce.has(b) || b.value.trim() !== "")
@@ -2299,6 +2317,7 @@
     }
 
     if (msg?.type === "FILL_IDENTITY" && msg.identity) {
+      if (isCrossOriginSubframe()) return null;
       const filled = fillIdentityOnPage(msg.identity);
       if (filled > 0) {
         showPageToast(msg.ui?.pageToastFilled || "Filled by SovKey", msg.ui);
@@ -2307,6 +2326,7 @@
     }
 
     if (msg?.type !== "MANUAL_FILL" && msg?.type !== "HOTKEY_FILL") return null;
+    if (isCrossOriginSubframe()) return null;
     const focused = document.activeElement instanceof HTMLInputElement ? document.activeElement : null;
     const forms = detectForms(focused);
     let filled = 0;

@@ -34,7 +34,7 @@ If you do not enable these features, SovKey operates **100% offline**.
 
 ### Browser Extension (`manifest.json`)
 - `storage`: Stores your encrypted vault (`.skdb`) and preferences locally; keeps the unlocked session key in RAM (`storage.session`).
-- `activeTab` & `scripting`: Required to detect login/2FA/card fields and insert credentials only when you interact with a page.
+- `activeTab`: Grants access to the active tab (URL/title and QR screenshot scanning) only when you interact with the extension.
 - `clipboardWrite`: Copies passwords, 2FA codes, and card fields with automatic clearing.
 - `contextMenus`: Adds right-click "Fill login / Generate password" menu items.
 - `alarms` & `idle`: Enforces auto-lock timers and debounced background sync.
